@@ -1,8 +1,8 @@
-name: Auto Football Research Pipeline (V2.0)
+name: Auto Football Research Pipeline (V4.3 + V2.5)
 
 on:
   schedule:
-    # 每 1 小时自动运行一次（60分钟间隔 < 120分钟赛前锁单窗口 [T-180m, T-60m]，杜绝漏单）
+    # 每 1 小时自动运行一次（60分钟间隔 < 120分钟赛前锁单窗口，杜绝漏单）
     - cron: "15 * * * *"
   workflow_dispatch:
 
@@ -24,18 +24,19 @@ jobs:
       - name: Install openpyxl for Chinese Excel Report
         run: pip install --quiet openpyxl
 
-      - name: Run Automated Collect -> Lock -> Settle -> Report
+      - name: Run V4.3 Automated Collect -> Verify -> Lock -> Report (Full Step Logs)
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
         run: |
-          python3 auto_runner.py --all
+          python3 -u run_v43_pipeline.py --mode full --verify --auto-mode all
 
-      - name: Commit Immutable Vault, SQLite DB & HTML Dashboard
+      - name: Commit Immutable Vault, SQLite DB, Logs & HTML Dashboard
         run: |
           git config user.name "football-auto-bot"
           git config user.email "football-auto-bot@users.noreply.github.com"
-          git add data/ vault/ reports/ index.html
+          git add data/ vault/ reports/ logs/ index.html
           if ! git diff --cached --quiet; then
-            git commit -m "auto: sync odds, lock pre-match signals & settle results"
+            git commit -m "auto: v4.3 sync odds, lock pre-match signals & logs"
             git push
           fi

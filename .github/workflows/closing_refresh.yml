@@ -1,8 +1,8 @@
-name: Pre-Match Closing Line Refresh (V2.3)
+name: Pre-Match Closing Line Refresh (V4.3 + T-15m)
 
 on:
   schedule:
-    # 每 15 分钟检查一次：仅当有已锁单命中比赛处于赛前 60 分钟内时才调用单场 /odds?fixture= 刷新临盘（平时 0 次 API 消耗）
+    # 每 15 分钟检查一次：仅当有比赛处于 T-15m 窗口时触发单场实时抓取（平时 0 次 API 消耗）
     - cron: "*/15 * * * *"
   workflow_dispatch:
 
@@ -24,18 +24,19 @@ jobs:
       - name: Install openpyxl for Excel export
         run: pip install --quiet openpyxl
 
-      - name: Refresh Pre-Match Closing Lines (Zero API calls if no match in T-60m window)
+      - name: Refresh Pre-Match T-15m Closing Lines (Full Step Logs)
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
         run: |
-          python3 auto_runner.py --closing
+          python3 -u run_v43_pipeline.py --mode t15 --auto-mode closing
 
-      - name: Commit Updated Closing Evidence & Dashboard
+      - name: Commit Updated Closing Evidence, Logs & Dashboard
         run: |
           git config user.name "football-auto-bot"
           git config user.email "football-auto-bot@users.noreply.github.com"
-          git add data/ reports/ index.html
+          git add data/ reports/ logs/ index.html
           if ! git diff --cached --quiet; then
-            git commit -m "auto: refresh pre-match closing line evidence"
+            git commit -m "auto: v4.3 refresh T-15m closing line evidence"
             git push
           fi

@@ -467,6 +467,27 @@ def generate_reports(
         for rc in rule_cal
     )
 
+    # 读取 V4.1 采集台账摘要（如已运行过一键采集）
+    v41_db_path = Path(rep_dir).parent / "data" / "prematch_snapshots_v41.sqlite"
+    v41_xlsx_exists = (Path(rep_dir) / "Prematch_latest_v4_1.xlsx").exists()
+    v41_total = 0
+    v41_collecting = 0
+    v41_frozen = 0
+    if v41_db_path.exists():
+        try:
+            import sqlite3 as _sq
+            _vc = _sq.connect(v41_db_path)
+            for _st, _cnt in _vc.execute("SELECT lifecycle_state, COUNT(*) FROM prematch_snapshots GROUP BY lifecycle_state").fetchall():
+                v41_total += int(_cnt)
+                if _st == "COLLECTING":
+                    v41_collecting += int(_cnt)
+                elif _st == "FROZEN":
+                    v41_frozen += int(_cnt)
+            _vc.close()
+        except Exception:
+            pass
+    v41_badge_txt = f"V4.1 已登记 {v41_total} 场 · 采集中 {v41_collecting} · 冻结 {v41_frozen}" if v41_total else "V4.3 采集器就绪"
+
     html_doc = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -629,6 +650,17 @@ def generate_reports(
     border-radius: 10px; padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px; line-height: 1.6; overflow-x: auto; white-space: pre; max-height: 560px; overflow-y: auto;
   }}
+  .action-btn:disabled {{ opacity: 0.6; cursor: wait; }}
+  .collect-banner {{
+    display: none; background: var(--panel); border: 1px solid rgba(56,189,248,0.45);
+    border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; font-size: 13px;
+  }}
+  .collect-banner.show {{ display: block; }}
+  .collect-banner-head {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }}
+  .collect-log-pre {{
+    margin-top: 8px; background: #070b14; color: #cbd5e1; border-radius: 8px; padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; max-height: 140px; overflow-y: auto; white-space: pre-wrap;
+  }}
   footer {{ margin-top: 24px; font-size: 12px; color: var(--muted); text-align: center; }}
 </style>
 </head>
@@ -642,10 +674,19 @@ def generate_reports(
     <div class="status-bar">
       <span class="status-pill"><span class="dot"></span>上次同步：{_esc(last_sync_bj)}</span>
       <span class="status-pill">API 今日剩余：<b>{_esc(api_rem_str)}</b></span>
-      <span class="status-pill">规则版本：V1.0 冻结（T1→M1严→G1→G2新）</span>
-      <a class="action-btn" href="{_esc(manual_action_url)}" target="_blank" rel="noopener">🎯 主动筛选比赛</a>
+      <span class="status-pill">{_esc(v41_badge_txt)}</span>
+      {('<a class="status-pill" href="/reports/Prematch_latest_v4_1.xlsx" style="color:var(--green);border-color:rgba(16,185,129,0.45)">📥 下载 V4.1 采集表</a>' if v41_xlsx_exists else '')}
+      <button id="collect-btn" class="action-btn" onclick="triggerCollect()">⚡ 一键自动采集</button>
+      <a class="action-btn" style="background:linear-gradient(135deg,#334155,#1e293b);color:#e2e8f0" href="{_esc(manual_action_url)}" target="_blank" rel="noopener">☁️ GitHub 筛选</a>
     </div>
   </header>
+  <div id="collect-banner" class="collect-banner">
+    <div class="collect-banner-head">
+      <strong id="collect-msg">就绪</strong>
+      <span id="collect-meta" style="color:var(--muted);font-size:12px"></span>
+    </div>
+    <pre id="collect-log" class="collect-log-pre" style="display:none"></pre>
+  </div>
 
   <section class="kpi-grid">
     <div class="{radar_card_cls}">
@@ -859,6 +900,74 @@ function copyLog() {{
     navigator.clipboard.writeText(text).then(() => alert('已复制完整复现日志到剪贴板'));
   }}
 }}
+let _collectPollTimer = null;
+async function triggerCollect() {{
+  const btn = document.getElementById('collect-btn');
+  const banner = document.getElementById('collect-banner');
+  const msgEl = document.getElementById('collect-msg');
+  const logEl = document.getElementById('collect-log');
+  if (window.location.protocol === 'file:') {{
+    banner.classList.add('show');
+    msgEl.textContent = '当前为本地静态文件预览模式：请双击 start_mac.command / start_windows.bat（或运行 python3 dashboard_server.py）启动本地看板服务后点击采集。';
+    return;
+  }}
+  btn.disabled = true;
+  btn.textContent = '⏳ 正在自动采集...';
+  banner.classList.add('show');
+  msgEl.textContent = '正在启动 V4.3 自动采集任务...';
+  logEl.style.display = 'block';
+  try {{
+    const resp = await fetch('/api/collect', {{
+      method: 'POST',
+      headers: {{ 'Content-Type': 'application/json' }},
+      body: JSON.stringify({{}})
+    }});
+    if (!resp.ok && resp.status !== 409) {{
+      throw new Error('HTTP ' + resp.status);
+    }}
+    if (_collectPollTimer) clearInterval(_collectPollTimer);
+    _collectPollTimer = setInterval(pollCollectStatus, 1200);
+    await pollCollectStatus();
+  }} catch (err) {{
+    btn.disabled = false;
+    btn.textContent = '⚡ 一键自动采集';
+    msgEl.textContent = '未检测到本地采集服务：请运行 python3 dashboard_server.py 启动服务后重试 (' + err.message + ')';
+  }}
+}}
+
+async function pollCollectStatus() {{
+  const btn = document.getElementById('collect-btn');
+  const banner = document.getElementById('collect-banner');
+  const msgEl = document.getElementById('collect-msg');
+  const metaEl = document.getElementById('collect-meta');
+  const logEl = document.getElementById('collect-log');
+  try {{
+    const r = await fetch('/api/status');
+    const st = await r.json();
+    banner.classList.add('show');
+    msgEl.textContent = st.message || '';
+    metaEl.textContent = st.last_started ? ('开始: ' + st.last_started + (st.last_finished ? ' · 完成: ' + st.last_finished : '')) : '';
+    if (st.log_tail && st.log_tail.length) {{
+      logEl.style.display = 'block';
+      logEl.textContent = st.log_tail.join('\n');
+      logEl.scrollTop = logEl.scrollHeight;
+    }}
+    if (!st.running) {{
+      if (_collectPollTimer) {{ clearInterval(_collectPollTimer); _collectPollTimer = null; }}
+      btn.disabled = false;
+      btn.textContent = '⚡ 一键自动采集';
+      if (st.last_status === 'success') {{
+        msgEl.textContent = '✅ ' + (st.message || '采集完成！') + ' 即将自动刷新看板...';
+        setTimeout(() => window.location.reload(), 1200);
+      }}
+    }}
+  }} catch (e) {{
+    if (_collectPollTimer) {{ clearInterval(_collectPollTimer); _collectPollTimer = null; }}
+    btn.disabled = false;
+    btn.textContent = '⚡ 一键自动采集';
+  }}
+}}
+
 function downloadLog() {{
   const text = document.getElementById('repro-log-pre').textContent || '';
   const blob = new Blob([text], {{ type: 'text/plain;charset=utf-8' }});

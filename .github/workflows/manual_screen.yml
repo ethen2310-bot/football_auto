@@ -1,4 +1,4 @@
-name: 🎯 主动筛选比赛并打印复现日志 (Manual Screen)
+name: 🎯 主动筛选比赛并打印复现日志 (V4.3 Manual Screen)
 
 on:
   workflow_dispatch:
@@ -8,8 +8,8 @@ on:
         required: false
         default: "24"
         type: string
-      run_settle:
-        description: "同时检查并结算已完赛场次（true/false）"
+      run_verify:
+        description: "采集前先运行 V4.1/V4.2/V4.3 回归自检（true/false）"
         required: false
         default: "true"
         type: boolean
@@ -32,11 +32,16 @@ jobs:
       - name: Install openpyxl for Chinese Excel Report
         run: pip install --quiet openpyxl
 
-      - name: 🎯 执行主动筛选并打印完整复现日志
+      - name: 🎯 执行 V4.3 主动筛选并打印完整排查日志
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
         run: |
-          python3 auto_runner.py --screen-now --hours-ahead "${{ github.event.inputs.hours_ahead || '24' }}"
+          VERIFY_FLAG=""
+          if [ "${{ github.event.inputs.run_verify }}" != "false" ]; then
+            VERIFY_FLAG="--verify"
+          fi
+          python3 -u run_v43_pipeline.py --mode full $VERIFY_FLAG --hours-ahead "${{ github.event.inputs.hours_ahead || '24' }}"
 
       - name: Commit Reproducible Logs, Vault & Updated Dashboard
         run: |
@@ -44,6 +49,6 @@ jobs:
           git config user.email "football-auto-bot@users.noreply.github.com"
           git add data/ vault/ reports/ logs/ index.html
           if ! git diff --cached --quiet; then
-            git commit -m "manual: active match screening & reproducible log"
+            git commit -m "manual: v4.3 active match screening & step-by-step log"
             git push
           fi
