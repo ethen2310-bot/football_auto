@@ -1101,8 +1101,8 @@ class AutomatedResearchRunner:
         if not radar_items:
             lines.append("  （当前窗口内无比赛记录）")
         for idx, it in enumerate(radar_items, 1):
-            p_s = f"{float(it['m0_prop_P'])*100:.2f}%" if it.get("m0_prop_P") is not None else "—"
-            o_s = f"{float(it['m0_prop_O25'])*100:.2f}%" if it.get("m0_prop_O25") is not None else "—"
+            p_s = f"{float(it['m0_prop_P'])*100:.2f}%" if it.get("m0_prop_P") not in (None, "") else "—"
+            o_s = f"{float(it['m0_prop_O25'])*100:.2f}%" if it.get("m0_prop_O25") not in (None, "") else "—"
             bet_desc = f"{it.get('rule_code')} {it.get('bet_side')} {it.get('exec_bet_line') or ''}".strip() if it.get("rule_code") else "—"
             lines.append(
                 f"  #{idx:02d} [{it['kickoff_iso'][:16]} UTC] fid={it['fixture_id']} | {it['league_name']} | {it['match_name']} "
