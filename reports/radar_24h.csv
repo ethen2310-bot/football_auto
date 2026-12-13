@@ -1,1 +1,814 @@
 ﻿fixture_id,league_name,match_name,kickoff_iso,status_short,m0_prop_P,m0_fav_side,m0_prop_O25,books_1x2,books_ou,crown_init_h,crown_init_t,pin_init_t,asian_source_tag,is_locked,bet_signal,rule_code,bet_market,bet_side,exec_bet_line,exec_hk_odds,rule_reason,updated_utc_iso
+1607353,Premier League,Shatin vs Southern District,2026-12-13T07:00:00+00:00,FT,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1639401,Taiwan Football Premier League,Hang Yuen vs Kaohsiung,2026-12-13T07:00:00+00:00,FT,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1593719,A-League,Western Sydney Wanderers vs Wellington Phoenix,2026-12-13T08:00:00+00:00,2H,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1639402,Taiwan Football Premier League,Taichung Futuro vs Taipower,2026-12-13T08:00:00+00:00,2H,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1641955,Lao League,Champasak United vs Lao Army,2026-12-13T08:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1641956,Lao League,Ezra vs Luangprabang FC,2026-12-13T08:00:00+00:00,2H,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1641957,Lao League,Namtha United vs Lao Toyota,2026-12-13T08:00:00+00:00,2H,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1607354,Premier League,Hong Kong FC vs Kowloon City,2026-12-13T08:30:00+00:00,1H,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1610680,C-League,Kirivong Sok Sen Chey vs Boeung Ket,2026-12-13T08:30:00+00:00,1H,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1622873,Liga 1,Java United vs PSM Makassar,2026-12-13T08:30:00+00:00,1H,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1637749,Liga 2,PSBS Biak Numfor vs Persiba Balikpapan,2026-12-13T08:30:00+00:00,1H,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650748,Liga Nusantara,Donggala United vs Persipani Paniai,2026-12-13T08:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650749,Liga Nusantara,Ngada vs Pasuruan United,2026-12-13T08:30:00+00:00,1H,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650750,Liga Nusantara,Persekat vs Pesik,2026-12-13T08:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650751,Liga Nusantara,Persikota Tangerang vs Pekanbaru,2026-12-13T08:30:00+00:00,1H,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650752,Liga Nusantara,Putra Sang Fajar vs Persipa Pati,2026-12-13T08:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650821,Liga Nusantara,Persekabpas Pasuruan vs Persikutim,2026-12-13T08:30:00+00:00,1H,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1602593,Liga II,FC Politehnica Timisoara vs Slatina,2026-12-13T09:00:00+00:00,1H,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1634879,National League,Hantharwady United vs Ayeyawady United,2026-12-13T09:00:00+00:00,1H,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1634880,National League,Yangon Royals vs Dagon,2026-12-13T09:00:00+00:00,1H,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1637251,Super League Women,Mamelodi Sundowns W vs Copperbelt Ladies W,2026-12-13T09:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655343,Premier League,LMPS vs Manonyane,2026-12-13T09:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1567986,2. Liga,WSPG Wels vs SKN ST. Polten,2026-12-13T09:30:00+00:00,NS,0.506129632706,客队,0.545290308106,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1569469,Campionato Primavera - 1,Internazionale U20 vs Hellas Verona U20,2026-12-13T09:45:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1572771,Segunda División RFEF - Group 3,Deportiva Minera vs Atlético Baleares,2026-12-13T10:00:00+00:00,NS,0.436339354165,主队,0.452034120735,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1590504,3. Lig - Group 1,Amasyaspor 1968 vs Tokat Bld Plevnespor,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1590810,3. Lig - Group 2,Akşehirspor vs Denizli İYG,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1590813,3. Lig - Group 2,Bigaspor vs Alanya 1221 FK,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1591118,3. Lig - Group 3,Diyarbekirspor vs Adana Adaletgucu,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1591119,3. Lig - Group 3,Talasgücü Belediyespor vs Yeşilyurt Belediyespor,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1591120,3. Lig - Group 3,Kırıkkale Büyük Anadolu vs Niğde Belediyesispor,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1591121,3. Lig - Group 3,Osmaniyespor vs Kırşehir Belediyespor,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1591123,3. Lig - Group 3,Yeni Mersin Idmanyurdu vs Karaköprü Belediyespor,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1591124,3. Lig - Group 3,Yozgat Bld Bozokspor vs Silifke Belediyespor,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1591423,2. Lig,Çorluspor 1947 vs Aliağa FAŞ,2026-12-13T10:00:00+00:00,NS,0.422035159022,主队,0.535144861487,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1591424,2. Lig,Elazığspor vs Muş Sport Klübü,2026-12-13T10:00:00+00:00,NS,0.468227332457,主队,0.566553667141,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1591425,2. Lig,Erbaaspor vs 68 Aksaray Belediyespor,2026-12-13T10:00:00+00:00,NS,0.424581102957,主队,0.542642323967,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1591427,2. Lig,Isparta 32 Spor vs Ankaraspor,2026-12-13T10:00:00+00:00,NS,0.389175527264,客队,0.590628030354,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1591430,2. Lig,Şanlıurfaspor vs İnegöl Kafkas Gençlik,2026-12-13T10:00:00+00:00,NS,0.600613118388,主队,0.601475489097,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1591713,2. Lig,Adana 01 FK vs İskenderunspor,2026-12-13T10:00:00+00:00,NS,0.872433406135,主队,0.751016260163,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1591716,2. Lig,İnegölspor vs Yeni Orduspor,2026-12-13T10:00:00+00:00,NS,0.553218721021,客队,0.580911178242,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1591718,2. Lig,Kahramanmaraş İstiklal Spor vs Kırklarelispor,2026-12-13T10:00:00+00:00,NS,0.630419767014,主队,0.570652567247,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1591719,2. Lig,Serik Spor vs 12 Bingölspor,2026-12-13T10:00:00+00:00,NS,0.427037504794,主队,0.538241905577,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1591720,2. Lig,1461 Trabzon FK vs Beyoğlu Yeni Çarşı,2026-12-13T10:00:00+00:00,NS,0.373220564616,主队,0.518636901063,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1607355,Premier League,Eastern vs Kitchee,2026-12-13T10:00:00+00:00,NS,0.658686239866,客队,0.645901163143,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1629515,U19 league,Goztepe U19 vs Konyaspor U19,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1629516,U19 league,Kocaelispor U19 vs Genclerbirligi U19,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1629517,U19 league,Rizespor U19 vs İstanbul Başakşehir U19,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1633961,V.League 1,Thanh Hóa vs Ho Chi Minh,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1635042,V.League 2,Ho Chi Minh vs Long An,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648217,Cup,Spartak Varna vs Dobrudzha,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648218,DFB Junioren Pokal,Bayern München U19 vs Hoffenheim U19,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648221,DFB Junioren Pokal,Kaiserslautern U19 vs Magdeburg U19,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648827,Premier League,Marsaxlokk vs Floriana,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654422,Erovnuli Liga 2,FC Iberia 1999 II vs Kolkheti Poti,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654423,Erovnuli Liga 2,Odishi 1919 vs Gonio,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654603,Super League,Talanta vs Kibera Black Stars,2026-12-13T10:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1572162,Segunda División RFEF - Group 1,Eibar II vs Sestao River,2026-12-13T10:30:00+00:00,NS,0.355777341293,主队,0.463067390699,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1572769,Segunda División RFEF - Group 3,Castellonense vs Peña Deportiva,2026-12-13T10:30:00+00:00,NS,0.526441055038,主队,0.543414428078,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1573077,Segunda División RFEF - Group 4,Don Benito vs Tamaraceite,2026-12-13T10:30:00+00:00,NS,0.575428067038,主队,0.511869952659,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1573082,Segunda División RFEF - Group 4,Sevilla Atletico vs Xerez,2026-12-13T10:30:00+00:00,NS,0.371154919745,客队,0.412910573004,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1573382,Segunda División RFEF - Group 5,Getafe II vs A Madrid III,2026-12-13T10:30:00+00:00,NS,0.534437660712,主队,0.553360644355,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1573387,Segunda División RFEF - Group 5,SS Reyes vs Atlético Paso,2026-12-13T10:30:00+00:00,NS,0.594022518544,主队,0.447958616859,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1584500,Süper Lig,Kocaelispor vs Gençlerbirliği S.K.,2026-12-13T10:30:00+00:00,NS,0.535619242377,主队,0.493015138204,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1585860,1. Lig,Bandırmaspor vs Kayserispor,2026-12-13T10:30:00+00:00,NS,0.539062630938,客队,0.544928038253,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1585862,1. Lig,Boluspor vs İstanbulspor,2026-12-13T10:30:00+00:00,NS,0.47642145632,客队,0.494262592221,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1591715,2. Lig,Fethiyespor vs 24 Erzincanspor,2026-12-13T10:30:00+00:00,NS,0.406251291384,客队,0.550640113798,Bet365|BetVictor,Bet365|BetVictor,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1613139,Tercera División RFEF - Group 2,Sporting Gijón II vs Ceares,2026-12-13T10:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614365,Tercera División RFEF - Group 6,SC Torrevieja vs Atzeneta,2026-12-13T10:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614665,Tercera División RFEF - Group 7,Torrejón vs RC Alcobendas,2026-12-13T10:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614667,Tercera División RFEF - Group 7,Parla Escuela vs Cala Pozuelo,2026-12-13T10:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614672,Tercera División RFEF - Group 7,Villanueva Pardillo vs Leganés II,2026-12-13T10:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1616505,Tercera División RFEF - Group 13,SFC Minerva vs Algar,2026-12-13T10:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617423,Tercera División RFEF - Group 16,Casalarreina vs River Ebro,2026-12-13T10:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1629765,Challenge League,St. Andrews vs Zurrieq,2026-12-13T10:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1637015,Super League 2,Apollon Pontou vs Larisa,2026-12-13T10:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1639403,Taiwan Football Premier League,Tainan City vs Tatung,2026-12-13T10:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614666,Tercera División RFEF - Group 7,Móstoles vs Colonia Moscardó,2026-12-13T10:45:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1551512,First League,Sileks vs Aresimi,2026-12-13T11:00:00+00:00,NS,0.677859075141,主队,0.591338892417,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1558309,I Liga,Stal Mielec vs Unia Skierniewice,2026-12-13T11:00:00+00:00,NS,0.43253399909,主队,0.635702614379,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1565554,Premier League,Kolos Kovalivka vs Zorya Luhansk,2026-12-13T11:00:00+00:00,NS,0.422586931997,客队,0.494736842105,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1565558,Premier League,Polessya vs Chornomorets,2026-12-13T11:00:00+00:00,NS,0.781398040454,主队,0.631806930693,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1565560,Premier League,Veres Rivne vs FC Kharkiv,2026-12-13T11:00:00+00:00,NS,0.620906513084,客队,0.461133870296,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1570866,Primera División RFEF - Group 1,Athletic Club II vs UD Ourense,2026-12-13T11:00:00+00:00,NS,0.662401432347,主队,0.545462435773,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1570871,Primera División RFEF - Group 1,Racing Ferrol vs Cacereño,2026-12-13T11:00:00+00:00,NS,0.559474217965,主队,0.526992778781,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1572156,Segunda División RFEF - Group 1,Amorebieta vs Real Oviedo II,2026-12-13T11:00:00+00:00,NS,0.425740603351,主队,0.511869952659,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1572463,Segunda División RFEF - Group 2,Barbastro vs Calamocha,2026-12-13T11:00:00+00:00,NS,0.60161238997,主队,0.465789473684,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1572468,Segunda División RFEF - Group 2,Tudelano vs Olot,2026-12-13T11:00:00+00:00,NS,0.35379678754,客队,0.424675324675,Bet365|Pinnacle,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1572469,Segunda División RFEF - Group 2,UD Logroñés II vs Osasuna II,2026-12-13T11:00:00+00:00,NS,0.377717773737,主队,0.484845854742,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1572772,Segunda División RFEF - Group 3,La Nucía vs Cieza,2026-12-13T11:00:00+00:00,NS,0.401714618167,主队,0.435863874346,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1572773,Segunda División RFEF - Group 3,Castellón II vs Mallorca II,2026-12-13T11:00:00+00:00,NS,0.555996259674,主队,0.630907960199,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1572775,Segunda División RFEF - Group 3,Poblense vs Elche II,2026-12-13T11:00:00+00:00,NS,0.437811816797,主队,0.471052631579,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1573074,Segunda División RFEF - Group 4,Antoniano vs Las Palmas II,2026-12-13T11:00:00+00:00,NS,0.484255461247,主队,0.544143174559,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1573075,Segunda División RFEF - Group 4,Atlético Central vs Badajoz,2026-12-13T11:00:00+00:00,NS,0.356751545898,客队,0.461744639376,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1573078,Segunda División RFEF - Group 4,Marbella vs Ciudad de Lucena,2026-12-13T11:00:00+00:00,NS,0.423511493259,主队,0.448684210526,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1573080,Segunda División RFEF - Group 4,Recreativo Huelva vs Tenerife II,2026-12-13T11:00:00+00:00,NS,0.657478252127,主队,0.59080615942,Bet365|Pinnacle,Bet365|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1573380,Segunda División RFEF - Group 5,Atlético Tordesillas vs RSD Alcalá,2026-12-13T11:00:00+00:00,NS,0.386813025544,客队,0.501978891821,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1573385,Segunda División RFEF - Group 5,Numancia vs Conquense,2026-12-13T11:00:00+00:00,NS,0.502972416496,主队,0.403179876602,Bet365|Pinnacle,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1573388,Segunda División RFEF - Group 5,Real Valladolid II vs Salamanca UDS,2026-12-13T11:00:00+00:00,NS,0.409019015799,客队,0.587329798771,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1573668,Primera División Femenina,Granada vs Athletic Club W,2026-12-13T11:00:00+00:00,NS,0.543285075559,客队,0.512832519771,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1573670,Primera División Femenina,Real Sociedad W vs Atletico Madrid W,2026-12-13T11:00:00+00:00,NS,0.454085785377,客队,0.54377659643,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1576564,Segunda Liga,Farense vs Amarante,2026-12-13T11:00:00+00:00,NS,0.528955616579,主队,0.444706660381,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1576565,Segunda Liga,Sporting CP B vs Academica,2026-12-13T11:00:00+00:00,NS,0.479672473835,主队,0.502629937655,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1591717,2. Lig,Karacabey Belediyespor vs Ankara Demirspor,2026-12-13T11:00:00+00:00,NS,0.39804854827,客队,0.55661200844,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1592096,Júniores U19,Rio Ave U19 vs Porto U19,2026-12-13T11:00:00+00:00,NS,0.468486104856,客队,0.563470319297,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1597845,Liga 3,Varzim vs Pacos Ferreira,2026-12-13T11:00:00+00:00,NS,0.451757345666,主队,0.470351340092,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1598104,Thai League 1,Bangkok United vs Chonburi FC,2026-12-13T11:00:00+00:00,NS,0.602939417527,主队,0.55287737948,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1598105,Thai League 1,Pattani vs Rayong FC,2026-12-13T11:00:00+00:00,NS,0.413374428775,客队,0.552883728212,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1602776,Thai League 2,Chainat vs Mahasarakham United,2026-12-13T11:00:00+00:00,NS,0.397965603822,主队,0.527648353912,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1602777,Thai League 2,Muang Loei United vs Nakhon Pathom,2026-12-13T11:00:00+00:00,NS,0.436903465821,主队,0.490256341594,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605627,Campeonato de Portugal Prio - Group B,Castro Daire vs Machico,2026-12-13T11:00:00+00:00,NS,0.399993777311,客队,0.409376153562,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1610681,C-League,Svay Rieng vs Kompong Dewa,2026-12-13T11:00:00+00:00,NS,0.708572111318,主队,0.692512323999,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1610682,C-League,National Defense vs Dangkor Senchey,2026-12-13T11:00:00+00:00,NS,0.610277583881,客队,0.676560969092,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1612831,Tercera División RFEF - Group 1,Arenteiro vs Celta de Vigo III,2026-12-13T11:00:00+00:00,NS,0.405017186568,主队,0.485442329227,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1613135,Tercera División RFEF - Group 2,Avilés Stadium vs Andes,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1613137,Tercera División RFEF - Group 2,Colunga vs Mosconia,2026-12-13T11:00:00+00:00,NS,0.477979986077,客队,,Pinnacle|William Hill,Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,缺少 M0 直接2.5大球率 O，M1严/G1/G2新 待核,2026-12-13T09:11:26.531913+00:00
+1613141,Tercera División RFEF - Group 2,Lealtad vs Astur,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1613142,Tercera División RFEF - Group 2,Llanes vs L'Entregu,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1613445,Tercera División RFEF - Group 3,Escobedo vs Cayón,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614054,Tercera División RFEF - Group 5,Cerdanyola del Vallès vs Vilanova,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614058,Tercera División RFEF - Group 5,Mollerussa vs Montañesa,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614060,Tercera División RFEF - Group 5,Pobla Mafumet vs L'Escala,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614362,Tercera División RFEF - Group 6,Levante II vs Acero,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614668,Tercera División RFEF - Group 7,Fuenlabrada vs Trival Valderas,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614670,Tercera División RFEF - Group 7,Pozuelo Alarcón vs Rayo Vallecano II,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614673,Tercera División RFEF - Group 7,Unión Adarve vs Galapagar,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614976,Tercera División RFEF - Group 8,Mirandés II vs Turégano,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614978,Tercera División RFEF - Group 8,Unionistas II vs Cultural Leonesa II,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615289,Tercera División RFEF - Group 9,Huétor Vega vs Almería II,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615292,Tercera División RFEF - Group 9,Torre del Mar vs Granada II,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615294,Tercera División RFEF - Group 9,UD San Pedro vs Atlético Porcuna,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615596,Tercera División RFEF - Group 10,Dos Hermanas vs Conil,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615599,Tercera División RFEF - Group 10,Tomares vs Pozoblanco,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615891,Tercera División RFEF - Group 11,Cardassar vs Ibiza Islas Pitiusas,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615892,Tercera División RFEF - Group 11,Formentera vs Santanyí,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615895,Tercera División RFEF - Group 11,Migjorn vs Mercadal,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615897,Tercera División RFEF - Group 11,Sineu vs Alcúdia,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1616507,Tercera División RFEF - Group 13,Atlético Pulpileño vs Mazarrón FC,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1616807,Tercera División RFEF - Group 14,Azuaga vs Atlético Pueblonuevo,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1616813,Tercera División RFEF - Group 14,Montijo vs Llerenense,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1616815,Tercera División RFEF - Group 14,Villanovense vs Plasencia,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617419,Tercera División RFEF - Group 16,Alfaro vs La Calzada,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617420,Tercera División RFEF - Group 16,Anguiano vs San Marcial,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617425,Tercera División RFEF - Group 16,Varea vs Comillas,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617727,Tercera División RFEF - Group 17,Binéfar vs Belchite 97,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617728,Tercera División RFEF - Group 17,Cuarte vs Brea,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617731,Tercera División RFEF - Group 17,Huesca II vs CD Sietamo,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1618031,Tercera División RFEF - Group 18,Almansa vs Socuéllamos,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1618034,Tercera División RFEF - Group 18,Illescas vs Torrijos,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1618036,Tercera División RFEF - Group 18,San Clemente vs Tarancón,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1618037,Tercera División RFEF - Group 18,Toledo vs Guadalajara II,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620573,Gamma Ethniki - Group 6,Preveza vs Pallixouriakos,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1629166,FKF Premier League,Shabana vs Bandari,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1635043,V.League 2,Binh Duong vs Hung Yen,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1635044,V.League 2,Pho Hien vs Binh Dinh,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1635045,V.League 2,Thai Nguyen vs Sanna Khanh Hoa,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1639404,Taiwan Football Premier League,Taichung Rock FC vs AC Taipei,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648220,DFB Junioren Pokal,Heidenheim U19 vs Wolfsburg U19,2026-12-13T11:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1552256,Eredivisie,PSV Eindhoven vs Telstar,2026-12-13T11:15:00+00:00,NS,0.835030824944,主队,0.780832215545,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1553256,Ekstraklasa,Korona Kielce vs Jagiellonia,2026-12-13T11:15:00+00:00,NS,0.420364389852,主队,0.563084464247,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1573081,Segunda División RFEF - Group 4,Sanluqueño vs Estepona,2026-12-13T11:15:00+00:00,NS,0.410263506123,客队,0.582346410067,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1614056,Tercera División RFEF - Group 5,Cornellà vs San Cristóbal,2026-12-13T11:15:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615288,Tercera División RFEF - Group 9,Alhaurino vs Cantoria,2026-12-13T11:15:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1616809,Tercera División RFEF - Group 14,CD Zafra vs Puebla Calzada,2026-12-13T11:15:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1550232,Serie A,Lazio vs AS Roma,2026-12-13T11:30:00+00:00,NS,0.46323969109,客队,0.590629018816,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1598106,Thai League 1,Uthai Thani vs BG Pathum United,2026-12-13T11:30:00+00:00,NS,0.403274724161,客队,0.555357142857,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1601301,Serie A Women,Sassuolo W vs Lazio W,2026-12-13T11:30:00+00:00,NS,0.443750049311,客队,0.574893651832,Bet365|BetVictor|Pinnacle,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1602778,Thai League 2,Esan Pattaya vs Uttaradit,2026-12-13T11:30:00+00:00,NS,0.375199397071,主队,0.527600946167,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1608403,Serie C - Girone A,Athletic Carpi vs Trento,2026-12-13T11:30:00+00:00,NS,0.417610771607,客队,0.498668674411,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1608405,Serie C - Girone A,Juventus U23 vs Folgore Caratese,2026-12-13T11:30:00+00:00,NS,0.499780677153,主队,0.489803527893,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1612837,Tercera División RFEF - Group 1,Silva vs Somozas,2026-12-13T11:30:00+00:00,NS,0.390356105173,主队,0.450350877193,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1614057,Tercera División RFEF - Group 5,L'Hospitalet vs Vilassar Mar,2026-12-13T11:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615286,Tercera División RFEF - Group 9,Arenas Armilla vs Melilla,2026-12-13T11:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615287,Tercera División RFEF - Group 9,Atletico de Marbella vs Marbelli,2026-12-13T11:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1616198,Tercera División RFEF - Group 12,Lanzarote vs Villa Santa Brígida,2026-12-13T11:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1616501,Tercera División RFEF - Group 13,Águilas II vs Olímpico Totana,2026-12-13T11:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1616812,Tercera División RFEF - Group 14,Jerez vs Villafranca,2026-12-13T11:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642217,Indian Super League,Mumbai City vs East Bengal II,2026-12-13T11:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1651445,Premier League 2,Lion City II vs Tanjong P. II,2026-12-13T11:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655344,Premier League,Limkokwing University vs Lioli,2026-12-13T11:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1551510,First League,Bregalnica Štip vs Tikveš,2026-12-13T12:00:00+00:00,NS,0.503936958037,客队,0.54208243425,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1556735,Premiership,ST Johnstone vs Rangers,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1560101,Czech Liga,Sigma Olomouc vs Slovácko,2026-12-13T12:00:00+00:00,NS,0.556948776362,主队,0.567554972257,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1569467,Campionato Primavera - 1,Como U20 vs Cesena U20,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1573076,Segunda División RFEF - Group 4,Real Betis II vs Puente Genil,2026-12-13T12:00:00+00:00,NS,0.609093308883,主队,0.470437905788,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1577073,Oberliga - Nordost-Nord,BAK '07 vs Siedenbollentin,2026-12-13T12:00:00+00:00,PST,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1577074,Oberliga - Nordost-Nord,Hertha Zehlendorf vs Tennis Borussia,2026-12-13T12:00:00+00:00,PST,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1577077,Oberliga - Nordost-Nord,Neustrelitz vs Hansa Rostock II,2026-12-13T12:00:00+00:00,PST,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1577080,Oberliga - Nordost-Nord,FC Lok Stendal vs Makkabi,2026-12-13T12:00:00+00:00,PST,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1577314,Oberliga - Nordost-Süd,Dresden II vs FC Frankfurt,2026-12-13T12:00:00+00:00,PST,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1577316,Oberliga - Nordost-Süd,Einheit Rudolstadt vs VfL Halle,2026-12-13T12:00:00+00:00,PST,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1577318,Oberliga - Nordost-Süd,SC Freital vs Budissa Bautzen,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1577319,Oberliga - Nordost-Süd,Empor Glauchau vs Union Sandersdorf,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1577320,Oberliga - Nordost-Süd,Krieschow vs Weissenfels,2026-12-13T12:00:00+00:00,PST,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1581583,Premier League,Pyunik Yerevan vs Syunik,2026-12-13T12:00:00+00:00,NS,0.731829422092,主队,0.609269582818,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1590506,3. Lig - Group 1,Kartal Bulvarspor vs Gölcükspor,2026-12-13T12:00:00+00:00,NS,,,,Bet365,Bet365,,,,NONE,1,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1590511,3. Lig - Group 1,Silivrispor vs Düzcespor,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1590817,3. Lig - Group 2,Gaziemirspor vs Kepezspor,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1590818,3. Lig - Group 2,Uşak Spor vs Bucaspor 1928,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1591422,2. Lig,Arnavutköy Belediyespor vs Sebat Gençlikspor,2026-12-13T12:00:00+00:00,NS,0.795424378524,客队,,Bet365|Pinnacle|William Hill,Bet365,,,,NONE,1,待核·缺皇冠初盘,,,,,,缺少 M0 直接2.5大球率 O，M1严/G1/G2新 待核,2026-12-13T09:11:26.531913+00:00
+1591429,2. Lig,Menemen FK vs Somaspor,2026-12-13T12:00:00+00:00,NS,0.429044356535,主队,0.539070175439,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1598107,Thai League 1,Rasi Salai United vs Sisaket United,2026-12-13T12:00:00+00:00,NS,0.487788314011,客队,0.579832765468,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1601953,Premyer Liqa,Qarabag vs Zira,2026-12-13T12:00:00+00:00,NS,0.62678617591,主队,0.526854846614,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1602779,Thai League 2,Kanchanaburi vs Muangthong United,2026-12-13T12:00:00+00:00,NS,0.438995500803,主队,0.583348593054,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1605973,Campeonato de Portugal Prio - Group D,Lajense vs Imortal Albufeira,2026-12-13T12:00:00+00:00,NS,0.458498721593,客队,0.466788629327,Bet365|Pinnacle|William Hill,Bet365|Pinnacle,,,,NONE,1,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1607741,FA WSL,Manchester United W vs Brighton W,2026-12-13T12:00:00+00:00,NS,0.44106119189,主队,0.556454328977,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor|Pinnacle,,,,NONE,1,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1607744,FA WSL,Crystal Palace W vs Manchester City W,2026-12-13T12:00:00+00:00,NS,0.834863788477,客队,0.76179245283,Bet365|BetVictor|Pinnacle|William Hill,Bet365|BetVictor,,,,NONE,1,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1616195,Tercera División RFEF - Group 12,Marino vs San Bartolomé,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1621110,Premier League 2 Division One,Arsenal U21 vs Newcastle United U21,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1622874,Liga 1,Pusamania Borneo vs Persebaya Surabaya,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1622875,Liga 1,Garudayaksa vs Dewa United,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1629513,U19 league,Fenerbahce U19 vs Trabzonspor U19,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1635123,Premijer Liga,BSK Banja Luka vs Borac Banja Luka,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1637020,Super League 2,Zakynthos vs Panthrakikos,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1641611,Liga 2,Persis Solo vs Barito Putera,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642547,Gamma Ethniki - Group 8,Apollon Kalyt. vs Vyrona,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1646233,Ligue 1,Novakin vs FC Mk de Kinshasa,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650443,FA Women's Cup,Norwich City W vs Bristol City W,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650753,Liga Nusantara,Perseden Denpasar vs Persinab Nabire,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1653820,Superliga,Dukagjini vs Prishtina,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1653821,Superliga,Malisheva vs Drita,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654604,Super League,Kabati Youth FC vs Kariobangi Sharks,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654605,Super League,Kisumu All Stars vs Naivas,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654606,Super League,Luanda Villa vs Fortune Sacco,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654607,Super League,MOFA vs Spitfire FC,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654608,Super League,Nairobi City Stars vs Sofapaka,2026-12-13T12:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1560302,NB I,Zalaegerszegi TE vs Budapest Honved,2026-12-13T12:15:00+00:00,NS,0.466831740945,主队,0.53833856321,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1601175,Super League,DPMM FC Brunei vs Melaka,2026-12-13T12:15:00+00:00,NS,0.626985912148,主队,0.648543738154,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1633962,V.League 1,Công An Nhân Dân vs Hoang Anh Gia Lai,2026-12-13T12:15:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642093,Premier League,Safa vs Al Hikma,2026-12-13T12:15:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1538750,Super League,CIVO United vs Chitipa United,2026-12-13T12:30:00+00:00,NS,0.487994077929,主队,0.333517057655,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1538752,Super League,Masters FC vs Silver Strikers,2026-12-13T12:30:00+00:00,NS,0.479839183191,客队,0.365804239401,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1538753,Super League,Moyale Barracks vs Ekhaya,2026-12-13T12:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1538757,Super League,Red Lions vs Nyasa Big Bullets,2026-12-13T12:30:00+00:00,NS,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1558698,Jupiler Pro League,Anderlecht vs Charleroi,2026-12-13T12:30:00+00:00,NS,0.489233952648,主队,0.541690969946,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1576261,2. Bundesliga,VfL Bochum vs 1. FC Heidenheim,2026-12-13T12:30:00+00:00,NS,0.436938972803,主队,0.623506444339,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1576263,2. Bundesliga,SpVgg Greuther Fürth vs VfL Wolfsburg,2026-12-13T12:30:00+00:00,NS,0.486505800204,客队,0.629347542374,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1576268,2. Bundesliga,VfL Osnabrück vs FC St. Pauli,2026-12-13T12:30:00+00:00,NS,0.461171409698,客队,0.514950001174,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1584104,3. Liga,SG Sonnenhof Grossaspach vs Alemannia Aachen,2026-12-13T12:30:00+00:00,NS,0.417627334338,客队,0.606223102311,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1590508,3. Lig - Group 1,Karabük İdman Yurdu vs Fatsa Belediyespor,2026-12-13T12:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1590812,3. Lig - Group 2,Balıkesirspor vs Karsiyaka,2026-12-13T12:30:00+00:00,NS,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1590815,3. Lig - Group 2,Eskişehirspor vs Nilüfer Belediye,2026-12-13T12:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1591714,2. Lig,Ankaragücü vs Sakaryaspor,2026-12-13T12:30:00+00:00,NS,0.39058853623,主队,0.553389159688,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1604329,Oberliga - Bremen,Eiche Horn vs Leher TS,2026-12-13T12:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1609575,2. Division,Digenis Morphou vs Spartakos Kitiou,2026-12-13T12:30:00+00:00,NS,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1654609,Super League,BB FC vs Nzoia Sugar,2026-12-13T12:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1656435,World Cup - U17,Senegal U17 vs France U17,2026-12-13T12:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1644310,Division 1,Al Thaid vs Palm City,2026-12-13T12:40:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1637018,Super League 2,Panionios vs Ellas Syros,2026-12-13T12:45:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1643079,Pro League,Al-Ittihad Kalba vs Al Wahda FC,2026-12-13T12:45:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1643080,Pro League,Khorfakkan vs Ajman,2026-12-13T12:45:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1643145,Pro League U23,Al Sharjah U23 vs Al Wasl U23,2026-12-13T12:45:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1643146,Pro League U23,Hatta U23 vs Al Ain U23,2026-12-13T12:45:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1643147,Pro League U23,Shabab Al-Ahli Dubai U23 vs Bani Yas U23,2026-12-13T12:45:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1644311,Division 1,Gulf United vs Al Bataeh,2026-12-13T12:45:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648829,Premier League,Hibernians vs Sliema Wanderers,2026-12-13T12:45:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654235,Friendlies Clubs,Tampere United vs Haka,2026-12-13T12:45:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654599,Professional League,Al-Nahda vs Smail,2026-12-13T12:45:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1555100,Challenge League,Neuchatel Xamax FC vs FC WIL 1900,2026-12-13T13:00:00+00:00,NS,0.413401907266,主队,0.568373238416,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1555444,Super League,FC Luzern vs Servette FC,2026-12-13T13:00:00+00:00,NS,0.473248551976,主队,0.636445279866,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1570061,Segunda División,Eibar vs Sporting Gijon,2026-12-13T13:00:00+00:00,NS,0.470168117634,主队,0.474960807314,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1570483,La Liga,Atletico Madrid vs Valencia,2026-12-13T13:00:00+00:00,NS,0.685050145706,主队,0.540721100728,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1578425,Second Amateur Division - VFV B,Rupel Boom vs Tongeren,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1584499,Süper Lig,Göztepe vs Konyaspor,2026-12-13T13:00:00+00:00,NS,0.491032721034,主队,0.486865269651,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1584501,Süper Lig,Rizespor vs Başakşehir,2026-12-13T13:00:00+00:00,NS,0.440227775553,主队,0.650885475914,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥65% 但缺皇冠初盘，G2新 待核,2026-12-13T09:11:26.531913+00:00
+1585867,1. Lig,Ümraniyespor vs Batman Petrolspor,2026-12-13T13:00:00+00:00,NS,0.386423212921,主队,0.510128850168,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1586642,Regionalliga - Nord,St. Pauli II vs Atlas Delmenhorst,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1586959,Regionalliga - Nordost,Altglienicke vs SV Babelsberg 03,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1586966,Regionalliga - Nordost,Tasmania Berlin vs FC Rot-Weiß Erfurt,2026-12-13T13:00:00+00:00,PST,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1587575,Regionalliga - West,Paderborn II vs SV Rodinghausen,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1588985,Oberliga - Niedersachsen,Borussia Hildesheim vs Wilhelmshaven,2026-12-13T13:00:00+00:00,PST,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1589009,Oberliga - Niedersachsen,Germania Egestorf vs Vorsfelde,2026-12-13T13:00:00+00:00,PST,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1593189,Frauen Bundesliga,Union Berlin W vs Mainz 05 W,2026-12-13T13:00:00+00:00,NS,0.744801652289,主队,0.731265356265,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1600850,Ligi kuu Bara,Mashujaa vs Namungo,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1604330,Oberliga - Bremen,Hemelingen vs Brinkumer SV,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1607059,2. Frauen Bundesliga,Eintracht Frankfurt II W vs SGS Essen W,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1607060,2. Frauen Bundesliga,Hertha Berlin W vs Bochum W,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1607061,2. Frauen Bundesliga,Carl Zeiss Jena  W vs Borussia Monchengladbach W,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1607062,2. Frauen Bundesliga,Meppen W vs Andernach W,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1607063,2. Frauen Bundesliga,Turbine Potsdam W vs Ingolstadt W,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1607064,2. Frauen Bundesliga,Viktoria Berlin W vs Hoffenheim II W,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1607150,2. Frauen Bundesliga,SC Sand W vs FC Koln II W,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1607485,Ligue 1,CS Sfaxien vs CS Hammam-Lif,2026-12-13T13:00:00+00:00,NS,0.671612110072,主队,0.383316076058,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1607489,Ligue 1,Stade Tunisien vs ES Tunis,2026-12-13T13:00:00+00:00,NS,0.37265623363,客队,0.292133515518,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1610382,Oberliga - Mittelrhein,Bornheim vs Eintracht Hohkeppel,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1618542,Derde Divisie,Blauw Geel vs Gemert,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1619577,Ligue A,Vital'O vs Rukinzo,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1619581,Ligue A,Aigle Noir vs Inter Star,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1619584,Ligue A,Le Messager Ngozi vs Olympic Star,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1619958,Gamma Ethniki - Group 1,Aetos Orfani vs Eleftheroupolis,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1619959,Gamma Ethniki - Group 1,MAS Ardas Kastanion vs Kavala,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1619960,Gamma Ethniki - Group 1,Pontion Nea Amisos vs Xanthi FC,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1619961,Gamma Ethniki - Group 1,Doxa Neo Sidirochori vs Apollon Paralimniou,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1619962,Gamma Ethniki - Group 1,Thrakis vs Doxa Dramas,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620025,Gamma Ethniki - Group 2,Makedonikos Neapolis vs Kilkisiakos,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620026,Gamma Ethniki - Group 2,Poseidon Nea Michaniona vs Akrites Sykeon,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620082,Gamma Ethniki - Group 2,Panedessaikos vs Iraklis Therm.,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620083,Gamma Ethniki - Group 2,PAO Kristoni vs Mpam,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620226,Gamma Ethniki - Group 3,Doxa Mascholouriou vs Eordaikos,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620227,Gamma Ethniki - Group 3,PAS Giannina vs Thyella Katsikas,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620228,Gamma Ethniki - Group 3,Makedonikos Siatista vs Kastoria,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620229,Gamma Ethniki - Group 3,Naousa vs Anagennisi Artas,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620446,Gamma Ethniki - Group 5,A. Schimatari vs Katsantonis Agrafon,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620448,Gamma Ethniki - Group 5,Fokikos vs Tamynaikos Aliveriou,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620449,Gamma Ethniki - Group 5,Kifissos vs Thiva,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620450,Gamma Ethniki - Group 5,Nea Artaki vs Karystos,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620568,Gamma Ethniki - Group 6,Agios Matthaios vs Tilikratis,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620569,Gamma Ethniki - Group 6,Lefkimmi vs Atromitos Patras,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620570,Gamma Ethniki - Group 6,Panachaiki FC vs Panagriniakos,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620571,Gamma Ethniki - Group 6,Panegialios vs Aris Filiates,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626613,Serie D - Girone G,Città di Anagni vs Monastir,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626618,Serie D - Girone G,Sarrabus Ogliastra vs Aranova,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1629159,FKF Premier League,AFC Leopards vs APS Bomet,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1629766,Challenge League,Mgarr United vs Gudja United,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1629767,Challenge League,Pietà Hotspurs vs Attard,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1630683,Super League,Green Buffaloes vs Mutondo Stars,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1632573,National Soccer League,Mukura vs Marines,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1632576,National Soccer League,Gicumbi vs APR,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1632577,National Soccer League,Gorilla vs Musanze,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1635359,Premier League,Blacks Power vs Lugazi,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1635360,Premier League,Maroons vs Mbarara City,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1637014,Super League 2,Kallithea vs PAOK II,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1637017,Super League 2,Olympiakos Piraeus II vs Pyrgos 1968,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1641378,Premier League,Gamo Chencha vs Kedus Giorgis,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642414,Gamma Ethniki - Group 7,Asteras Amaliadas vs Iraklis Xylokastro,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642415,Gamma Ethniki - Group 7,Miltiadis Pyrgos vs Korinthos,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642416,Gamma Ethniki - Group 7,Panargiakos vs Asteras Vlachioti,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642417,Gamma Ethniki - Group 7,Panthouriakos vs Telos Agras,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642418,Gamma Ethniki - Group 7,Panthyreatikos vs Ermis Kiveriou,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642419,Gamma Ethniki - Group 7,Pelopas Kiatou vs Loutraki,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642546,Gamma Ethniki - Group 8,Amfiali vs Ethnikos Piraeus,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642548,Gamma Ethniki - Group 8,Diagoras vs Ionikos,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642549,Gamma Ethniki - Group 8,Egaleo vs Ialysos,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642550,Gamma Ethniki - Group 8,Proodeftiki vs Apollon Smirnis,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642551,Gamma Ethniki - Group 8,PAO Rouf vs Afantou,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642666,Gamma Ethniki - Group 9,Acharnaikos vs Nea Ionia,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642667,Gamma Ethniki - Group 9,Ethnikos Asteras vs Asteras Magoula,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642668,Gamma Ethniki - Group 9,Asteras Varis vs Ilioupoli,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642788,Gamma Ethniki - Group 10,Agios Nikolaos vs Platanias,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642789,Gamma Ethniki - Group 10,Atsalenios vs AE Neapolis,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642790,Gamma Ethniki - Group 10,Chersonissos vs Rethymniakos,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642791,Gamma Ethniki - Group 10,Episkopi vs Panakrotiriakos,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642792,Gamma Ethniki - Group 10,Giouchtas vs Tympaki,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642793,Gamma Ethniki - Group 10,Kissamikos vs Ergotelis,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1646648,I-League,Samaleswari SC vs Shillong Lajong,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648212,Cup,CSKA 1948 vs Botev Vratsa,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648219,DFB Junioren Pokal,Hannover 96 U19 vs Hertha BSC U19,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1649311,Premier League,Darnes vs Military Union SC,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1649745,Ligue 1,Jeunesse Unie de Kintélé vs Red Stars,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650435,FA Women's Cup,Chester-le-Street Town W vs Halifax W,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650436,FA Women's Cup,Derby County W vs Leeds W,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650438,FA Women's Cup,Durham W vs Stoke City W,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650447,FA Women's Cup,Sheffield United W vs Burnley W,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654349,Erovnuli Liga,Spaeri vs Samtredia,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654592,Premier League,Mbabane Swallows vs Rangers FC,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655345,Premier League,Lifofane vs Majantja,2026-12-13T13:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1552254,Eredivisie,Groningen vs Feyenoord,2026-12-13T13:30:00+00:00,NS,0.45663693067,客队,0.651778731711,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥65% 但缺皇冠初盘，G2新 待核,2026-12-13T09:11:26.531913+00:00
+1552259,Eredivisie,Willem II vs ADO Den Haag,2026-12-13T13:30:00+00:00,NS,0.419553310284,客队,0.567585307961,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1558307,I Liga,Polonia Warszawa vs Puszcza Niepołomice,2026-12-13T13:30:00+00:00,NS,0.564251699062,主队,0.550130332132,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1561985,Bundesliga,Grazer AK vs Sturm Graz,2026-12-13T13:30:00+00:00,NS,0.559231400789,客队,0.580011642582,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1561987,Bundesliga,Red Bull Salzburg vs Wolfsberger AC,2026-12-13T13:30:00+00:00,NS,0.785568841473,主队,0.711396914885,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1566387,Oberliga - Hamburg,Nikola Tesla vs Harksheide,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1582966,Second Amateur Division - ACFF,Aywaille vs Jette,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1582968,Second Amateur Division - ACFF,Entité Manageoise vs Union Namur,2026-12-13T13:30:00+00:00,NS,0.478238474429,主队,0.577271013946,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1592315,Oberliga - Westfalen,Hiltrup vs ASC Dortmund,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1602585,Liga II,CS Afumati vs Bihor Oradea,2026-12-13T13:30:00+00:00,NS,0.435121813804,客队,0.542186828272,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1608402,Serie C - Girone A,Arzignano Valchiampo vs Dolomiti Bellunesi,2026-12-13T13:30:00+00:00,NS,0.551551361497,主队,0.489356830675,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1608404,Serie C - Girone A,Cittadella vs Alcione,2026-12-13T13:30:00+00:00,NS,0.59194206802,主队,0.54676951683,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1608407,Serie C - Girone A,Novara vs Union Brescia,2026-12-13T13:30:00+00:00,NS,0.526344070221,客队,0.446688257586,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1608409,Serie C - Girone A,Pergolettese vs Desenzano Calvina,2026-12-13T13:30:00+00:00,NS,0.432501809668,主队,0.403127153578,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1608783,Serie C - Girone B,Gubbio vs Sambenedettese,2026-12-13T13:30:00+00:00,NS,0.436541044006,主队,0.441467567962,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1609168,Serie C - Girone C,Potenza vs Giugliano,2026-12-13T13:30:00+00:00,NS,0.675599410964,主队,0.655267374918,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥65% 但缺皇冠初盘，G2新 待核,2026-12-13T09:11:26.531913+00:00
+1610386,Oberliga - Mittelrhein,Siegburger SV vs Düren Merzenich,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624134,Serie D - Girone A,Bra vs Asti,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624135,Serie D - Girone A,Celle Varazze vs Biellese,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624136,Serie D - Girone A,Gozzano vs Alessandria,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624137,Serie D - Girone A,Ligorna vs Borgosesia,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624140,Serie D - Girone A,Valenzana vs Imperia,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624297,Serie D - Girone A,Chisola vs Lascaris,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624298,Serie D - Girone A,Sestri Levante vs Millesimo,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624439,Serie D - Girone B,Milan II vs Scanzorosciate,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624441,Serie D - Girone B,Virtus Ciserano Bergamo vs Piacenza,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624442,Serie D - Girone B,Club Milano vs Rovato Vertovese,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624443,Serie D - Girone B,Leon vs Pro Palazzolo,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624444,Serie D - Girone B,Real Calepina vs Fiorenzuola,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624445,Serie D - Girone B,Tritium vs Caldiero Terme,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624446,Serie D - Girone B,Virtus Verona vs Brusaporto,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624604,Serie D - Girone B,Pavonese vs Nibbiano & Valtidone,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624733,Serie D - Girone C,Altavilla vs Conegliano,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624734,Serie D - Girone C,Bassano Virtus vs Cjarlins Muzane,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624735,Serie D - Girone C,Campodarsego vs FC Obermais,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624736,Serie D - Girone C,Luparense vs Triestina,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624737,Serie D - Girone C,Clodiense vs Legnago Salus,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624892,Serie D - Girone C,Brian Lignano vs Schio,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624893,Serie D - Girone C,Calvi Noale vs LME,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624894,Serie D - Girone C,Sandona vs Mestre,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625041,Serie D - Girone I,Reggina vs Milazzo,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625043,Serie D - Girone I,Trapani 1905 vs Vigor Lamezia,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625044,Serie D - Girone I,Ragusa vs Gela,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625199,Serie D - Girone I,CastrumFavara vs Digiesse PraiaTortora,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625200,Serie D - Girone I,Nissa vs Modica,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625387,Serie D - Girone D,Castellanzese vs Città di Varese,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625388,Serie D - Girone D,Correggese vs Solbiatese,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625389,Serie D - Girone D,Pavia vs Pontedera,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625390,Serie D - Girone D,Pistoiese vs Oltrepò,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625391,Serie D - Girone D,Pro Patria vs Lentigione,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625393,Serie D - Girone D,Sant'Angelo vs Cittadella Vis Modena,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625394,Serie D - Girone D,USD Casatese vs Crema,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625693,Serie D - Girone E,Flaminia vs Ternana,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625694,Serie D - Girone E,Gavorrano vs Rondinella,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625695,Serie D - Girone E,Mezzolara vs Progresso,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625696,Serie D - Girone E,Prato vs Robur Siena,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625697,Serie D - Girone E,San Donato Tavarnelle vs Ghivizzano Borgo Mozzano,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625698,Serie D - Girone E,Sasso Marconi Zola vs Seravezza,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625699,Serie D - Girone E,Scandicci vs Montevarchi Calcio,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625700,Serie D - Girone E,Tau Altopascio vs Lucchese,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625701,Serie D - Girone E,Terranuova Traiana vs Grassina,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625999,Serie D - Girone H,Nardò vs Nocerina,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626001,Serie D - Girone H,Francavilla vs Ebolitana,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626002,Serie D - Girone H,Gladiator vs Brindisi,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626003,Serie D - Girone H,Gravina vs Manfredonia,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626004,Serie D - Girone H,Real Forio 2014 vs USD Palmese,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626005,Serie D - Girone H,Real Aversa vs Bisceglie,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626305,Serie D - Girone F,Angelana vs Fossombrone,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626306,Serie D - Girone F,Foligno Calcio vs Santegidiese,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626307,Serie D - Girone F,Real Giulianova vs Sporting Trestina,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626308,Serie D - Girone F,L'Aquila vs Vigor Senigallia,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626309,Serie D - Girone F,Maceratese vs Termoli Calcio,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626310,Serie D - Girone F,Montecchio Gallo vs Teramo,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626311,Serie D - Girone F,Notaresco vs Atletico Ascoli,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626312,Serie D - Girone F,Pietralunga vs Lanciano FC,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626313,Serie D - Girone F,Recanatese vs Ancona,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626611,Serie D - Girone G,Afragolese vs Budoni,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626612,Serie D - Girone G,Atletico Lodigiani vs Anzio,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626614,Serie D - Girone G,Gelbison vs Unipomezia,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626616,Serie D - Girone G,Paganese vs Certosa V. Campagnano,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626617,Serie D - Girone G,Sarnese vs Trastevere,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1649303,Premier League,Al Watan vs Al Ahli Tripoli,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650440,FA Women's Cup,Ipswich Town W vs Southampton W,2026-12-13T13:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1553254,Ekstraklasa,Cracovia Krakow vs Lech Poznan,2026-12-13T13:45:00+00:00,NS,0.445526925488,客队,0.573564707816,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1548578,HNL,HNK Hajduk Split vs HNK Rijeka,2026-12-13T14:00:00+00:00,NS,0.484559427377,主队,0.489008571753,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1550230,Serie A,Inter vs Torino,2026-12-13T14:00:00+00:00,NS,0.754996498177,主队,0.668404964892,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥65% 但缺皇冠初盘，G2新 待核,2026-12-13T09:11:26.531913+00:00
+1552850,Ligue 1,Lorient vs Lille,2026-12-13T14:00:00+00:00,NS,0.377959565461,客队,0.402950624578,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1557507,Premier League,Arsenal vs Bournemouth,2026-12-13T14:00:00+00:00,NS,0.577328467987,主队,0.525968031386,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1557508,Premier League,Brighton vs Everton,2026-12-13T14:00:00+00:00,NS,0.544258762416,主队,0.544144385398,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1557516,Premier League,Sunderland vs Nottingham Forest,2026-12-13T14:00:00+00:00,NS,0.443530936325,客队,0.390538423581,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1558568,First League,Buducnost Podgorica vs Mladost DG,2026-12-13T14:00:00+00:00,NS,0.497755242059,主队,0.504840097519,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1560098,Czech Liga,FK Jablonec vs Bohemians 1905,2026-12-13T14:00:00+00:00,NS,0.448265384469,主队,0.52699775353,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1563327,Championship,Lincoln vs Norwich,2026-12-13T14:00:00+00:00,NS,0.44545191658,客队,0.498686760864,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1569471,Campionato Primavera - 1,Lazio U20 vs Fiorentina U20,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1576557,Segunda Liga,AVS vs Portimonense,2026-12-13T14:00:00+00:00,NS,0.44540231711,客队,0.484542187525,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1578180,Second Amateur Division - VFV A,Oostkamp vs Diksmuide,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1578184,Second Amateur Division - VFV A,VW Hamme vs RFC Wetteren,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1578185,Second Amateur Division - VFV A,Londerzeel vs FC Lebbeke,2026-12-13T14:00:00+00:00,NS,0.449392751977,主队,0.627331104856,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1578186,Second Amateur Division - VFV A,Torhout vs HO Kalken,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1578421,Second Amateur Division - VFV B,Racing Mechelen vs Eendracht Termien,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1578426,Second Amateur Division - VFV B,Sint-Truiden II vs De Kempen,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1579890,First Amateur Division,Standard Liège II vs Habay-la-Neuve,2026-12-13T14:00:00+00:00,NS,0.407325793065,主队,0.499323010693,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1580046,First Amateur Division,Harelbeke vs Merelbeke,2026-12-13T14:00:00+00:00,NS,0.487147579297,客队,0.598713970124,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1580047,First Amateur Division,Oud-Heverlee Leuven II vs Dessel Sport,2026-12-13T14:00:00+00:00,NS,0.5213845455,主队,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 直接2.5大球率 O，M1严/G1/G2新 待核,2026-12-13T09:11:26.531913+00:00
+1580048,First Amateur Division,Zelzate vs Cercle Brugge II,2026-12-13T14:00:00+00:00,NS,0.427739687929,主队,0.626506252368,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1581582,Premier League,Gandzasar vs FC Noah,2026-12-13T14:00:00+00:00,NS,0.854583978929,客队,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 直接2.5大球率 O，M1严/G1/G2新 待核,2026-12-13T09:11:26.531913+00:00
+1582967,Second Amateur Division - ACFF,RUS Binche vs SG-Tertre-Hautrage,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1582969,Second Amateur Division - ACFF,AS Eupen II vs Acren-Lessines,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1582970,Second Amateur Division - ACFF,Ganshoren vs Braine,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1592313,Oberliga - Westfalen,Erkenschwick vs Lippstadt 08,2026-12-13T14:00:00+00:00,PST,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1592596,Oberliga - Niederrhein,Holzheimer SG vs Sonsbeck,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1592598,Oberliga - Niederrhein,BW Dingden vs KFC Uerdingen 05,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1601298,Serie A Women,Como 1907 W vs Parma W,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1601300,Serie A Women,Napoli W vs Ternana W,2026-12-13T14:00:00+00:00,NS,0.474679719228,主队,0.478244657966,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1601655,Serie B,Cremonese vs Carrarese,2026-12-13T14:00:00+00:00,NS,0.448620020709,主队,0.460712431726,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1601656,Serie B,Virtus Entella vs Arezzo,2026-12-13T14:00:00+00:00,NS,0.484784691733,主队,0.413286345459,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1601662,Serie B,Sudtirol vs Hellas Verona,2026-12-13T14:00:00+00:00,NS,0.482547191552,客队,0.478948978254,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1603634,1. Division,Anorthosis vs AEL,2026-12-13T14:00:00+00:00,NS,0.366160244659,主队,0.487140876715,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1607742,FA WSL,Birmingham City W vs Liverpool W,2026-12-13T14:00:00+00:00,NS,0.566276288599,客队,0.635277717599,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1607746,FA WSL,West Ham W vs Aston Villa W,2026-12-13T14:00:00+00:00,NS,0.442612524828,主队,0.570766488414,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1624138,Serie D - Girone A,Saluzzo vs Fezzanese,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624139,Serie D - Girone A,Sanremese vs Derthona,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1624738,Serie D - Girone C,Virtus Bolzano vs Este,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625040,Serie D - Girone I,Igea Virtus vs Licata,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625042,Serie D - Girone I,Sambiase vs AC Palermo,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625198,Serie D - Girone I,Calcio Avola vs Vibonese,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1625392,Serie D - Girone D,Pro Sesto vs Coriano,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626006,Serie D - Girone H,Turris vs Melfi,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626007,Serie D - Girone H,Virtus Francavilla vs Ischia,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626615,Serie D - Girone G,Ossese vs Albalonga,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1628078,Iraqi League,Erbil vs Naft,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1628631,NPFL,Doma United vs Kwara United,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1635126,Premijer Liga,Zeljeznicar Sarajevo vs Radnik Bijeljina,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642094,Premier League,Al Ahed vs Jwaaya FC,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1642218,Indian Super League,Churchill Brothers vs Goa,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1644967,Ligue 1,Saint-Luc vs TP Mazembe,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1646230,Ligue 1,New Jack vs Maniema Union,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1646234,Ligue 1,Étoile du Congo vs FC Renaissance,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648053,DBU Pokalen,Aarhus vs Brabrand,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648143,Campionato,Murata vs Faetano,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648146,Campionato,San Giovanni vs Folgore,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648147,Campionato,Tre Penne vs Libertas,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650433,FA Women's Cup,AFC Wimbledon W vs Lewes W,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650434,FA Women's Cup,Brentford W vs Leicester City FC W,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650437,FA Women's Cup,Dulwich Hamlet W vs Moneyfields W,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650439,FA Women's Cup,Fulham W vs Watford W,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650441,FA Women's Cup,Mancunian Unity W vs Newcastle United W,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650442,FA Women's Cup,Middlesbrough W vs Crewe Alexandra W,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650445,FA Women's Cup,Oxford United W vs Keynsham Town W,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650446,FA Women's Cup,Portsmouth W vs Milton Keynes Dons W,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650448,FA Women's Cup,Stockport County W vs Loughborough Lightning W,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650449,FA Women's Cup,Wolverhampton W vs Cambridge United W,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1653288,Sudani Premier League,Al Hilal Port Sudan vs Dabrosa Halfa,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655346,Premier League,Lijabatho vs Machokha,2026-12-13T14:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1634800,Premier League,Al Sulaibikhat vs Al Tadhamon,2026-12-13T14:20:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1551617,Super Liga,Dukla Banská Bystrica vs FK Košice,2026-12-13T14:30:00+00:00,NS,0.4304423098,客队,0.631617647059,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1575252,Bundesliga,FSV Mainz 05 vs SC Freiburg,2026-12-13T14:30:00+00:00,NS,0.375829183426,主队,0.509527524919,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1592318,Oberliga - Westfalen,Ennepetal vs Maaslingen,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1592760,Oberliga - Niederrhein,Büderich vs Solingen-Wald,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1601954,Premyer Liqa,Sabah FA vs Safa Baku,2026-12-13T14:30:00+00:00,NS,0.785658785305,主队,0.710359049005,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1610384,Oberliga - Mittelrhein,Lindenthal-Hohenlind vs Hennef 05,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1610385,Oberliga - Mittelrhein,Neunkirchen-Seelscheid vs SSV Merten,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1610513,Oberliga - Mittelrhein,Fortuna Köln II vs Chlodwig Zulpich,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617732,Tercera División RFEF - Group 17,Robres vs La Almunia,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617733,Tercera División RFEF - Group 17,Real Zaragoza II vs Illueca,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1627348,Girabola,Recreativo da Caála vs São Salvador,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1627354,Girabola,1º de Maio vs Wiliete,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1627358,Girabola,FC Luanda vs Petro de Luanda,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1628635,NPFL,Katsina United vs Abia Warriors,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1641243,Botola 2,Olympique Dcheïra vs Chabab Ben Guerir,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1641245,Botola 2,Riadi Salmi vs Mouloudia Oujda,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1641246,Botola 2,KAC Kenitra vs Chabab Mohammédia,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1645904,Elite One,Cotonsport vs Aigle Royal,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1646493,Elite Two,Avion Academy vs FAP,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1646494,Elite Two,Bamboutos vs Sable,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1646498,Elite Two,Mintack vs Fortuna Mfou,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1652091,Championnat D1,Vautour Club vs Mounana,2026-12-13T14:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1560299,NB I,MTK Budapest vs Debreceni VSC,2026-12-13T14:45:00+00:00,NS,0.491609800211,客队,0.606971802844,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1610387,Oberliga - Mittelrhein,VfL Vichttal vs TuS BW Königsdorf,2026-12-13T14:45:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1613143,Tercera División RFEF - Group 2,Praviano vs Covadonga,2026-12-13T14:45:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1556730,Premiership,Celtic vs Hibernian,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1556733,Premiership,Heart Of Midlothian vs Motherwell,2026-12-13T15:00:00+00:00,NS,0.6335712624,主队,0.62072704696,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1558700,Jupiler Pro League,Club Brugge KV vs KVC Westerlo,2026-12-13T15:00:00+00:00,NS,0.792477748544,主队,0.795155386863,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1559218,Challenger Pro League,Dender vs K. Lierse S.K.,2026-12-13T15:00:00+00:00,NS,0.613663626443,主队,0.601763440284,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1570868,Primera División RFEF - Group 1,Extremadura 1924 vs Arenas Getxo,2026-12-13T15:00:00+00:00,NS,0.599454365603,主队,0.531022596706,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1571251,Primera División RFEF - Group 2,Real Murcia vs Real Jaén,2026-12-13T15:00:00+00:00,NS,0.526147732,主队,0.528409884127,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1573667,Primera División Femenina,Espanyol W vs Sevilla W,2026-12-13T15:00:00+00:00,NS,0.376023531573,客队,0.481395320385,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1590117,Superliga,Partizani vs Vora,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1590119,Superliga,Vllaznia Shkodër vs Egnatia Rrogozhinë,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1593186,Frauen Bundesliga,SC Freiburg W vs VfL Wolfsburg W,2026-12-13T15:00:00+00:00,NS,0.761616372978,客队,0.703260569218,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1593381,Super League 1,Atromitos vs Olympiakos Piraeus,2026-12-13T15:00:00+00:00,NS,0.668259095109,客队,0.521493125156,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1597840,Liga 3,Louletano vs Caldas,2026-12-13T15:00:00+00:00,NS,0.400323736466,主队,0.423588039867,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1597846,Liga 3,Guimaraes B vs Fafe,2026-12-13T15:00:00+00:00,NS,0.383646051705,主队,0.432316957383,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1597847,Liga 3,Vitória de Sernache vs Oliveirense,2026-12-13T15:00:00+00:00,NS,0.487849900914,客队,0.411866428145,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1602219,Premier League,Bechem United vs Young Apostles,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1602220,Premier League,Berekum Chelsea vs Medeama,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1602221,Premier League,Bibiani Gold Stars vs Ashanti Gold,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1602222,Premier League,Dreams vs Asante Kotoko,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1602224,Premier League,Basake Holy Stars vs Heart of Lions,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1602225,Premier League,Karela vs Debibi United,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1602226,Premier League,Port City vs Aduana Stars,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1605444,Campeonato de Portugal Prio - Group A,SC Braga B vs Celoricense,2026-12-13T15:00:00+00:00,NS,0.592515840543,主队,0.521179285111,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1605445,Campeonato de Portugal Prio - Group A,Montalegre vs Os Limianos,2026-12-13T15:00:00+00:00,NS,0.373157698894,客队,0.456198986772,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605446,Campeonato de Portugal Prio - Group A,Bragança vs Rebordosa,2026-12-13T15:00:00+00:00,NS,0.419021330886,主队,0.408494337109,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605447,Campeonato de Portugal Prio - Group A,Maia Lidador vs Vinhais,2026-12-13T15:00:00+00:00,NS,0.712079430503,主队,0.632580625421,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1605449,Campeonato de Portugal Prio - Group A,Ponte da Barca vs Brito,2026-12-13T15:00:00+00:00,NS,0.36884485118,主队,0.505242048973,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605450,Campeonato de Portugal Prio - Group A,Tirsense vs Chaves II,2026-12-13T15:00:00+00:00,NS,0.536509861587,主队,0.485399662257,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605626,Campeonato de Portugal Prio - Group B,Beira-Mar vs Florgrade,2026-12-13T15:00:00+00:00,NS,0.477681971116,主队,0.449700787402,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605629,Campeonato de Portugal Prio - Group B,Ovarense vs Sanjoanense,2026-12-13T15:00:00+00:00,NS,0.5111276949,主队,0.486,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605630,Campeonato de Portugal Prio - Group B,Salgueiros vs Alpendorada,2026-12-13T15:00:00+00:00,NS,0.428729647105,主队,0.385065228623,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605631,Campeonato de Portugal Prio - Group B,Sousense vs Camacha,2026-12-13T15:00:00+00:00,NS,0.524744084308,客队,0.454263157895,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605632,Campeonato de Portugal Prio - Group B,União Lamas vs Cinfães,2026-12-13T15:00:00+00:00,NS,0.375941636628,主队,0.388454230468,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605808,Campeonato de Portugal Prio - Group C,Fátima vs FC Alverca II,2026-12-13T15:00:00+00:00,NS,0.421874314123,主队,0.470884658455,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605809,Campeonato de Portugal Prio - Group C,Fazendense vs UD da Serra,2026-12-13T15:00:00+00:00,NS,0.563294046461,客队,0.560564823856,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1605810,Campeonato de Portugal Prio - Group C,Atlético Malveira vs Mortágua,2026-12-13T15:00:00+00:00,NS,0.383616461897,主队,0.387504387504,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605811,Campeonato de Portugal Prio - Group C,Nazarenos vs Naval 1893,2026-12-13T15:00:00+00:00,NS,0.505158581926,客队,0.493315508021,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605812,Campeonato de Portugal Prio - Group C,Oliveira Hospital vs O Elvas,2026-12-13T15:00:00+00:00,NS,0.425631123347,主队,0.438001281052,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605813,Campeonato de Portugal Prio - Group C,Os Marialvas vs AD Nogueirense,2026-12-13T15:00:00+00:00,NS,0.612995363092,主队,0.478653415454,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1605814,Campeonato de Portugal Prio - Group C,Sertanense vs Benfica Castelo Branco,2026-12-13T15:00:00+00:00,NS,0.403282205096,主队,0.50049122807,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605971,Campeonato de Portugal Prio - Group D,Juventude Évora vs FC Serpa,2026-12-13T15:00:00+00:00,NS,0.466968302327,主队,0.448381888141,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605972,Campeonato de Portugal Prio - Group D,Lagoa vs Sintrense,2026-12-13T15:00:00+00:00,NS,0.479352242067,客队,0.454306848008,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1605975,Campeonato de Portugal Prio - Group D,Vitoria Setubal vs Aljustrelense,2026-12-13T15:00:00+00:00,NS,0.700943329347,主队,0.525084435688,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1606061,Campeonato de Portugal Prio - Group D,Amora vs Santa Clara B,2026-12-13T15:00:00+00:00,NS,0.499691387023,主队,0.452082469954,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1615290,Tercera División RFEF - Group 9,Malaga City vs Málaga II,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617421,Tercera División RFEF - Group 16,Calahorra vs Cenicero,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617422,Tercera División RFEF - Group 16,Calasancio vs Oyonesa,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617725,Tercera División RFEF - Group 17,Almudévar vs Caspe,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617729,Tercera División RFEF - Group 17,Épila vs Ejea,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617730,Tercera División RFEF - Group 17,Fraga vs CDJ Tamarite,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620766,Championnat National,ASPAC vs Buffles,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620767,Championnat National,Djeffa vs Dragons,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620768,Championnat National,Dynamo Abomey vs Bani Gansè,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1620769,Championnat National,Hodio vs Cavaliers,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1626000,Serie D - Girone H,Fidelis Andria vs Martina Franca,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1628632,NPFL,Enyimba vs Enugu Rangers,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1628634,NPFL,Kano Pillars vs Bendel Insurance,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1628636,NPFL,Kun Khalifat FC vs Sporting Lagos,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1628637,NPFL,Nasarawa United vs Ranchers Bees,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1628638,NPFL,Plateau United vs Barau FC,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1628640,NPFL,Warri Wolves vs Ikorodu City,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1628864,Campeonato de Portugal Prio - Group D,1º Dezembro vs Alcochetense,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1631021,Division One League,Berekum City vs Steadfast,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1631022,Division One League,Eleven Wonders vs Dormaa,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1631023,Division One League,Elmina Sharks vs King Faisal,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1631024,Division One League,Future Stars FC vs New Edubiase,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1631029,Division One League,Kalibi SC vs Wa Power,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1631034,Division One League,Nukunu vs 7th Wave,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1631035,Division One League,Okwawu vs Accra Lions,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1631039,Division One League,Sefwi All Stars vs Ebony FC,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1631040,Division One League,Koforidua vs Home Stars,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1631041,Division One League,Soccer Intellectuals vs Nsuopun Fidelity,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648359,League Cup,Hibernian vs Rangers,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1649642,League,Doqarah vs Al Faisaly,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1649746,Ligue 1,CARA Brazzaville vs Diables Noirs,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1651694,Cup,Avenir Beggen vs Union Titus Petange,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1651696,Cup,Daring Echternach vs Rodange 91,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1651697,Cup,Jeunesse Canach vs Feulen,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1651698,Cup,Minerva Lintgen vs Sporting Bertrange,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1651700,Cup,US Mondorf-les-bains vs Wiltz,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1651701,Cup,The Belval Belvaux vs FC Differdange 03,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1653513,FA Women's Cup,Leafield Athletic W vs Rugby Borough W,2026-12-13T15:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654600,Professional League,Al Seeb vs Dhofar,2026-12-13T15:10:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1570063,Segunda División,Granada CF vs Girona,2026-12-13T15:15:00+00:00,NS,0.397155419228,客队,0.458824629862,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1570485,La Liga,Deportivo La Coruna vs Athletic Club,2026-12-13T15:15:00+00:00,NS,0.432336287609,客队,0.49863760218,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1555101,Challenge League,Yverdon Sport vs Rapperswil,2026-12-13T15:30:00+00:00,NS,0.59307242665,主队,0.64438611078,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1555443,Super League,FC Lugano vs FC Thun,2026-12-13T15:30:00+00:00,NS,0.599396273181,主队,0.719842546065,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1555445,Super League,FC Sion vs FC Basel 1893,2026-12-13T15:30:00+00:00,NS,0.582607375719,主队,0.656314054171,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1572462,Segunda División RFEF - Group 2,Arnedo vs Girona II,2026-12-13T15:30:00+00:00,NS,0.550359762417,客队,0.555843348529,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1575565,Primeira Liga,Casa Pia vs Nacional,2026-12-13T15:30:00+00:00,NS,0.428003851438,主队,0.4331621832,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1575570,Primeira Liga,Moreirense vs Famalicao,2026-12-13T15:30:00+00:00,NS,0.393722687489,客队,0.411486400384,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1584106,3. Liga,FC Ingolstadt 04 vs Fortuna Köln,2026-12-13T15:30:00+00:00,NS,0.427943130578,主队,0.523583998692,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1612829,Tercera División RFEF - Group 1,Pontevedra II vs Villalbés,2026-12-13T15:30:00+00:00,NS,0.396470460938,主队,0.451633051216,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1612830,Tercera División RFEF - Group 1,Antela vs Boiro,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614059,Tercera División RFEF - Group 5,Peralada vs Martinenc,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614359,Tercera División RFEF - Group 6,Buñol vs Roda,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614972,Tercera División RFEF - Group 8,Bembibre vs Salamanca II,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614973,Tercera División RFEF - Group 8,Guijuelo vs UD Santa Marta,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1616506,Tercera División RFEF - Group 13,Unión Molinense vs Bullas Deportivo,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1616810,Tercera División RFEF - Group 14,Guadiana vs Quintana,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1616811,Tercera División RFEF - Group 14,Jaraíz vs Castuera,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1616814,Tercera División RFEF - Group 14,Santa Amalia vs Gévora,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1618039,Tercera División RFEF - Group 18,Villarrobledo vs CD Villa,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1619784,Premier Division,St Joseph S Fc vs Lincoln Red Imps FC,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1629768,Challenge League,Melita vs Vittoriosa Stars,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1643081,Pro League,Al-Dhafra vs Al Nasr,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1643082,Pro League,Dubai United vs Al-Jazira,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648548,Ligue 1,ASFB vs Sporting Cascades,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648552,Ligue 1,Réal du Faso vs Douanes,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648553,Ligue 1,Vitesse vs Rahimo,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1649304,Premier League,Assabah SC vs Alittihad Misurata,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655349,Ligue 1,Bouaké vs ES Agboville,2026-12-13T15:30:00+00:00,PST,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655350,Ligue 1,ISCA vs Korhogo,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655351,Ligue 1,San-Pédro vs Yamoussoukro,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655352,Ligue 1,SOA vs SOL,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655353,Ligue 1,Stella vs Stade d'Abidjan,2026-12-13T15:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655354,Ligue 1,US Tchologo vs Zoman,2026-12-13T15:30:00+00:00,PST,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1552253,Eredivisie,AZ Alkmaar vs NEC Nijmegen,2026-12-13T15:45:00+00:00,NS,0.582217619045,主队,0.639924198059,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1565332,Liga I,FC Voluntari vs Dinamo Bucuresti,2026-12-13T15:45:00+00:00,NS,0.575148595053,客队,0.556979620651,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1494828,Eliteserien,Bodo/Glimt vs Sarpsborg 08 FF,2026-12-13T16:00:00+00:00,NS,0.871221142759,主队,0.793178464562,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1494829,Eliteserien,Brann vs Aalesund,2026-12-13T16:00:00+00:00,NS,0.6425211891,主队,0.786032633835,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1494830,Eliteserien,Fredrikstad vs Molde,2026-12-13T16:00:00+00:00,NS,0.440960071382,客队,0.737275000283,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1494831,Eliteserien,Lillestrom vs Tromso,2026-12-13T16:00:00+00:00,NS,0.431327678648,客队,0.589795870285,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1494832,Eliteserien,Rosenborg vs KFUM Oslo,2026-12-13T16:00:00+00:00,NS,0.813379629879,主队,0.744195275837,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1494833,Eliteserien,Sandefjord vs Valerenga,2026-12-13T16:00:00+00:00,NS,0.564772161299,主队,0.731128506808,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1494834,Eliteserien,Start vs Kristiansund BK,2026-12-13T16:00:00+00:00,NS,0.527708890412,客队,0.644686102821,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1494835,Eliteserien,Viking vs Ham-Kam,2026-12-13T16:00:00+00:00,NS,0.813367511802,主队,0.768011049256,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1552257,Eredivisie,Twente vs Sparta Rotterdam,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1558305,I Liga,ŁKS Łódź vs Pogoń Siedlce,2026-12-13T16:00:00+00:00,NS,0.586281226549,主队,0.535328699561,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1561986,Bundesliga,Lask Linz vs Austria Vienna,2026-12-13T16:00:00+00:00,NS,0.676235310126,主队,0.623029843888,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1565555,Premier League,Livyi Bereh vs Dynamo Kyiv,2026-12-13T16:00:00+00:00,TBD,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1572158,Segunda División RFEF - Group 1,Arosa vs Gimnástica Torrelavega,2026-12-13T16:00:00+00:00,NS,0.50602170676,主队,0.525,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1572160,Segunda División RFEF - Group 1,Bergantiños vs Marino de Luanco,2026-12-13T16:00:00+00:00,NS,0.55451106024,主队,0.486165115956,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1572161,Segunda División RFEF - Group 1,Compostela vs Racing Santander II,2026-12-13T16:00:00+00:00,NS,0.450292349684,主队,0.509877100403,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1572163,Segunda División RFEF - Group 1,Ourense CF vs Deportivo Alavés II,2026-12-13T16:00:00+00:00,NS,0.398936828151,客队,0.441877870735,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1572467,Segunda División RFEF - Group 2,Terrassa vs Náxara,2026-12-13T16:00:00+00:00,NS,0.643660722723,主队,0.460455871398,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1572768,Segunda División RFEF - Group 3,Alcoyano vs Yeclano,2026-12-13T16:00:00+00:00,NS,0.404419687358,主队,0.364404176904,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1572774,Segunda División RFEF - Group 3,Lorca Deportiva vs Ucam Murcia,2026-12-13T16:00:00+00:00,NS,0.368498752442,客队,0.432128054101,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1573381,Segunda División RFEF - Group 5,CF Talavera vs Navalcarnero,2026-12-13T16:00:00+00:00,NS,0.484045501179,主队,0.437172774869,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1573383,Segunda División RFEF - Group 5,Gimnástica Segoviana vs Real Madrid III,2026-12-13T16:00:00+00:00,NS,0.49245193992,主队,0.437172774869,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1573384,Segunda División RFEF - Group 5,Guadalajara vs Real Ávila,2026-12-13T16:00:00+00:00,NS,0.496170498553,主队,0.567438504878,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1573386,Segunda División RFEF - Group 5,Calvo Sotelo vs Albacete II,2026-12-13T16:00:00+00:00,NS,0.44617505744,主队,0.475516543348,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1584497,Süper Lig,Fenerbahçe vs Trabzonspor,2026-12-13T16:00:00+00:00,NS,0.546339494437,主队,0.64761571244,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1585865,1. Lig,Sarıyer vs Bursaspor,2026-12-13T16:00:00+00:00,NS,0.619844201472,客队,0.576979156547,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1600851,Ligi kuu Bara,Geita Gold vs JKT Tanzania,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 强队胜率 P，无法判定 T1,2026-12-13T09:11:26.531913+00:00
+1605448,Campeonato de Portugal Prio - Group A,Maria da Fonte vs Vila Meã,2026-12-13T16:00:00+00:00,NS,0.388280940871,客队,0.464114832536,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1612833,Tercera División RFEF - Group 1,Barco vs Alondras,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1612835,Tercera División RFEF - Group 1,Portonovo SD vs Viveiro,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1612836,Tercera División RFEF - Group 1,Sarriana vs Celtiga,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1613138,Tercera División RFEF - Group 2,Siero vs San Martín,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1613140,Tercera División RFEF - Group 2,Langreo vs Condal,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1613443,Tercera División RFEF - Group 3,Castro vs Torina,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1613444,Tercera División RFEF - Group 3,Barquereño vs Vimenor,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1613449,Tercera División RFEF - Group 3,Tropezón vs Velarde,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1613748,Tercera División RFEF - Group 4,Amurrio Club vs R. Union B,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614053,Tercera División RFEF - Group 5,Atlètic Lleida vs Tona,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614363,Tercera División RFEF - Group 6,Ontinyent 1931 vs Vall de Uxó,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614364,Tercera División RFEF - Group 6,Saguntino vs Soneja,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1614366,Tercera División RFEF - Group 6,Utiel vs Eldense B,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615593,Tercera División RFEF - Group 10,Betis C vs Ceuta II,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615594,Tercera División RFEF - Group 10,Bollullos vs Portuense,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615595,Tercera División RFEF - Group 10,Chiclana vs Utrera,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615597,Tercera División RFEF - Group 10,Egabrense vs Cádiz II,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615598,Tercera División RFEF - Group 10,San Roque Lepe vs Linense,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615600,Tercera División RFEF - Group 10,Xerez Deportivo vs Córdoba II,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1616504,Tercera División RFEF - Group 13,Cotillas CD vs Cartagena LU II,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617119,Tercera División RFEF - Group 15,Txantrea vs Huarte,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617424,Tercera División RFEF - Group 16,Haro Deportivo vs Pradejón,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617426,Tercera División RFEF - Group 16,Vianés vs Berceo,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1618033,Tercera División RFEF - Group 18,Huracán Balazote vs Villarrubia,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1645902,Elite One,APEJES Academy vs Dynamo de Douala,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648215,Cup,Lokomotiv G. Oryahovitsa vs Botev Plovdiv,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1649397,Premier League,Al Jadida vs Al-Nasr,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1651271,Premier League,Al Riffa vs Muharraq,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1651272,Premier League,East Riffa vs Khalidiya,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1651699,Cup,Mondercange vs UN Kaerjeng 97,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1651758,Botola Pro,Ittihad Tanger vs Renaissance Berkane,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655327,Première Division,Stade Malien Bamako vs USFAS Bamako,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1656436,World Cup - U17,Spain U17 vs Italy U17,2026-12-13T16:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1552853,Ligue 1,Rennes vs Monaco,2026-12-13T16:15:00+00:00,NS,0.40648269423,主队,0.594266784358,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1601653,Serie B,Avellino vs Empoli,2026-12-13T16:15:00+00:00,NS,0.541480159312,主队,0.487772275263,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1553255,Ekstraklasa,GKS Katowice vs Wisla Krakow,2026-12-13T16:30:00+00:00,NS,0.382659345864,主队,0.554273662982,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1557509,Premier League,Coventry vs Aston Villa,2026-12-13T16:30:00+00:00,NS,0.505143041664,客队,0.589208398399,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1573665,Primera División Femenina,Granad. Tenerife W vs Eibar W,2026-12-13T16:30:00+00:00,NS,0.507332789656,主队,0.415125075109,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1575248,Bundesliga,1899 Hoffenheim vs Bayern München,2026-12-13T16:30:00+00:00,NS,0.494482157151,客队,0.706275783247,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1608787,Serie C - Girone B,Ravenna vs Grosseto,2026-12-13T16:30:00+00:00,NS,0.696803512268,主队,0.657151762109,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥65% 但缺皇冠初盘，G2新 待核,2026-12-13T09:11:26.531913+00:00
+1608788,Serie C - Girone B,Reggiana vs Pescara,2026-12-13T16:30:00+00:00,NS,0.379288861551,客队,0.550820443319,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1608789,Serie C - Girone B,Spezia vs Guidonia Montecelio 1937,2026-12-13T16:30:00+00:00,NS,0.631206976319,主队,0.540663602865,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1608790,Serie C - Girone B,Vis Pesaro vs Vado,2026-12-13T16:30:00+00:00,NS,0.376145196156,主队,0.497791481428,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1609161,Serie C - Girone C,Bari vs SS Monopoli,2026-12-13T16:30:00+00:00,NS,0.453941286279,主队,0.404777092262,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1609170,Serie C - Girone C,Savoia vs Catania,2026-12-13T16:30:00+00:00,NS,0.411983257688,客队,0.519907739376,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1613136,Tercera División RFEF - Group 2,Caudal vs Gijón Industrial,2026-12-13T16:30:00+00:00,NS,0.677195442463,主队,0.565624138881,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1614360,Tercera División RFEF - Group 6,Crevillente vs Torrent,2026-12-13T16:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615889,Tercera División RFEF - Group 11,Andratx vs Constància,2026-12-13T16:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1628075,Iraqi League,Al Zawra'a vs Newroz,2026-12-13T16:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1635124,Premijer Liga,FK Sarajevo vs Čelik,2026-12-13T16:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1656433,Ligue 1,AJEL vs Teungueth,2026-12-13T16:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1622678,Premier League,Kazma vs Al Nasar,2026-12-13T16:35:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1548580,HNL,NK Osijek vs NK Varazdin,2026-12-13T17:00:00+00:00,NS,0.405949368932,主队,0.499165546114,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1550235,Serie A,Parma vs Fiorentina,2026-12-13T17:00:00+00:00,NS,0.587701187212,客队,0.539464464185,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1551620,Super Liga,Slovan Bratislava vs Dunajska Streda,2026-12-13T17:00:00+00:00,NS,0.430383164033,主队,0.596044697021,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1560102,Czech Liga,Slavia Praha vs Slovan Liberec,2026-12-13T17:00:00+00:00,NS,0.606131301003,主队,0.533155116365,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1572464,Segunda División RFEF - Group 2,Barcelona B vs Reddis,2026-12-13T17:00:00+00:00,NS,0.575057498825,主队,0.544129900429,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1593380,Super League 1,AEK Athens FC vs Volos NFC,2026-12-13T17:00:00+00:00,NS,0.832929423199,主队,0.679722910654,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥65% 但缺皇冠初盘，G2新 待核,2026-12-13T09:11:26.531913+00:00
+1603636,1. Division,Apollon Limassol vs Aris,2026-12-13T17:00:00+00:00,NS,0.404089982571,主队,0.518132208588,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1603637,1. Division,Nea Salamis vs Olympiakos,2026-12-13T17:00:00+00:00,NS,0.43033101059,主队,0.462797467279,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1614055,Tercera División RFEF - Group 5,Badalona vs Grama,2026-12-13T17:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615291,Tercera División RFEF - Group 9,Mancha Real vs Motril,2026-12-13T17:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1615293,Tercera División RFEF - Group 9,Ciudad de Torredonjimeno vs Churriana Vega,2026-12-13T17:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1617121,Tercera División RFEF - Group 15,Subiza vs Aoiz,2026-12-13T17:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1618035,Tercera División RFEF - Group 18,Marchamalo vs La Solana,2026-12-13T17:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1641250,Botola 2,Yacoub El Mansour vs Chabab Atl. Khenifra,2026-12-13T17:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1648055,DBU Pokalen,FC Midtjylland vs FC Copenhagen,2026-12-13T17:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650499,Welsh Cup,Penybont vs Holyhead Hotspur,2026-12-13T17:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1653512,Primera División,CS Cartagines vs Sporting San Jose,2026-12-13T17:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1653686,Liga de Ascenso,ADR Jicaral vs AD Sarchí,2026-12-13T17:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1656434,Ligue 1,Jaraaf vs DSC,2026-12-13T17:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1570872,Primera División RFEF - Group 1,Real Avilés vs Mérida AD,2026-12-13T17:15:00+00:00,NS,0.372080298182,客队,0.583025716747,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1558704,Jupiler Pro League,KV Mechelen vs Union St. Gilloise,2026-12-13T17:30:00+00:00,NS,0.667087822934,客队,0.58375654556,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1570060,Segunda División,Cordoba vs Castellón,2026-12-13T17:30:00+00:00,NS,0.383540043882,客队,0.621507248281,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1570066,Segunda División,Mallorca vs Burgos,2026-12-13T17:30:00+00:00,NS,0.562377691246,主队,0.403410316429,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1570491,La Liga,Real Sociedad vs Getafe,2026-12-13T17:30:00+00:00,NS,0.612774575362,主队,0.526374275559,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1572164,Segunda División RFEF - Group 1,Portugalete vs Llanera,2026-12-13T17:30:00+00:00,NS,0.55255984972,主队,0.55249343832,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1573666,Primera División Femenina,Edf Logrono W vs Deportivo de La Coruña W,2026-12-13T17:30:00+00:00,NS,0.415324581261,主队,0.509984941919,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1593188,Frauen Bundesliga,Stuttgart W vs RB Leipzig W,2026-12-13T17:30:00+00:00,NS,0.406393115085,客队,0.581839477439,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1593386,Super League 1,PAOK vs Panathinaikos,2026-12-13T17:30:00+00:00,NS,0.370460823259,客队,0.503955300571,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1617115,Tercera División RFEF - Group 15,Bidezarra vs Cirbonero,2026-12-13T17:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1572776,Segunda División RFEF - Group 3,Real Murcia II vs Valencia II,2026-12-13T17:45:00+00:00,NS,0.466066936325,客队,0.501322751323,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1575571,Primeira Liga,Vitória SC vs Alverca,2026-12-13T18:00:00+00:00,NS,0.477970954295,主队,0.484158628093,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1651759,Botola Pro,Wydad AC vs Maghreb Fès,2026-12-13T18:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1558702,Jupiler Pro League,Gent vs St. Truiden,2026-12-13T18:15:00+00:00,NS,0.409852388884,主队,0.551188245723,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1559223,Challenger Pro League,Lokeren-Temse vs Club Brugge II,2026-12-13T18:15:00+00:00,NS,0.594458418023,主队,0.666616799715,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1565330,Liga I,Rapid vs Uta Arad,2026-12-13T18:30:00+00:00,NS,0.536711367342,主队,0.502641359203,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1575255,Bundesliga,Werder Bremen vs Bayer Leverkusen,2026-12-13T18:30:00+00:00,NS,0.507003572504,客队,0.682347429928,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1584105,3. Liga,Hansa Rostock vs Verl,2026-12-13T18:30:00+00:00,NS,0.56762482935,主队,0.641198715295,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1601659,Serie B,Modena vs Catanzaro,2026-12-13T18:30:00+00:00,NS,0.633296213777,主队,0.544394386883,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1619785,Premier Division,College 1975 vs Hound Dogs,2026-12-13T18:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1552252,Eredivisie,Ajax vs Cambuur,2026-12-13T19:00:00+00:00,NS,0.70866497507,主队,0.735866669103,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1557510,Premier League,Crystal Palace vs Manchester United,2026-12-13T19:00:00+00:00,NS,0.442925190061,客队,0.62531497147,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1639815,Liga Pro,Independiente del Valle vs Barcelona SC,2026-12-13T19:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655699,Pro League,Club Sando vs Carnbee/Mt. Pleasant,2026-12-13T19:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1571250,Primera División RFEF - Group 2,Hércules vs Ibiza,2026-12-13T19:30:00+00:00,NS,0.386242361232,主队,0.482207332315,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1550234,Serie A,Napoli vs AC Milan,2026-12-13T19:45:00+00:00,NS,0.414989488444,主队,0.531949679185,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1552854,Ligue 1,Lyon vs Marseille,2026-12-13T19:45:00+00:00,NS,0.433429588093,主队,0.545091486345,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1570068,Segunda División,Valladolid vs Tenerife,2026-12-13T20:00:00+00:00,NS,0.511813146752,主队,0.457552966218,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O<52% 但缺平博初大小 T，M1严 待核,2026-12-13T09:11:26.531913+00:00
+1570490,La Liga,Real Madrid vs Osasuna,2026-12-13T20:00:00+00:00,NS,0.85109962996,主队,0.731483066282,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,O≥68% 但缺皇冠初盘，G1 待核,2026-12-13T09:11:26.531913+00:00
+1651760,Botola Pro,UTS Rabat vs FAR Rabat,2026-12-13T20:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1653498,Liga Mayor,Vega Real vs Moca,2026-12-13T20:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1653500,Primera C,Berazategui vs Estrella Del Sur,2026-12-13T20:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1653508,Torneo Federal A,Cipolletti vs Olimpo Bahia Blanca,2026-12-13T20:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654206,Primera División,Real Potosí vs Always Ready,2026-12-13T20:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654207,Primera División,San Antonio Bulo Bulo vs Bolívar,2026-12-13T20:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654431,Primera B Metropolitana,Deportivo Camioneros vs Arsenal Sarandi,2026-12-13T20:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655338,Segunda División,Deportiva Agropecuaria vs Carlos A. Mannucci,2026-12-13T20:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655355,Premier League,Tivoli Gardens vs Portmore United,2026-12-13T20:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655356,Premier League,Treasure Beach vs Mount Pleasant Academy,2026-12-13T20:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1575567,Primeira Liga,FC Porto vs Estrela,2026-12-13T20:30:00+00:00,NS,0.82683815117,主队,0.630804804897,,,,,,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1650874,Friendlies,USA vs Jamaica,2026-12-13T20:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650028,Premier Division,All Saints United vs Pigotts Bullets,2026-12-13T21:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654466,Liga Nacional,CD Marathon vs CD Motagua,2026-12-13T21:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1656653,Copa Chile,Colo Colo vs Universidad de Chile,2026-12-13T21:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1639816,Liga Pro,Macara vs Aucas,2026-12-13T21:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1639817,Liga Pro,Universidad Catolica vs LDU de Quito,2026-12-13T21:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654322,Primera División,Alianza Lima vs Universitario,2026-12-13T22:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655700,Pro League,Central vs Morvant Caledonia United,2026-12-13T22:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1650029,Premier Division,Freemansville vs Old Road,2026-12-13T23:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654481,Primera Nacional,Colon Santa Fe vs Deportivo Madryn,2026-12-13T23:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654584,Primera B,San Luis vs Antofagasta,2026-12-13T23:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1655703,Primera A,Santa Fe vs Bucaramanga,2026-12-13T23:30:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1647146,Division di Honor,Britannia vs Dakota,2026-12-14T00:00:00+00:00,NS,0.462566523049,主队,,,,,,,NONE,0,待核·缺皇冠初盘,,,,,,缺少 M0 直接2.5大球率 O，M1严/G1/G2新 待核,2026-12-13T09:11:26.531913+00:00
+1654430,Liga Nacional,Antigua GFC vs Xelajú,2026-12-14T00:00:00+00:00,NS,0.647113716019,主队,0.573849198331,,,,,2.75,NONE,0,待核·缺皇冠初盘,,,,,,"P∈[55%,65%) 但缺皇冠初让 H，T1 待核",2026-12-13T09:11:26.531913+00:00
+1655701,Pro League,Point Fortin vs Defence Force,2026-12-14T00:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1654581,Liga MX,Guadalajara Chivas vs Cruz Azul,2026-12-14T02:07:00+00:00,NS,0.434182185647,主队,0.489514341833,,,,,2.5,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1622876,Liga 1,Persita vs Bhayangkara FC,2026-12-14T08:30:00+00:00,NS,0.422537016077,主队,0.534482464938,,,,,2.75,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1622877,Liga 1,PSIM Yogyakarta vs Arema FC,2026-12-14T08:30:00+00:00,NS,0.405740441875,主队,0.546332707775,,,,,2.75,NONE,0,观望·未触发,,,,,,未满足 V1.0 四规则任一条件,2026-12-13T09:11:26.531913+00:00
+1634878,National League,Thitsar Arman vs GFA,2026-12-14T09:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1634881,National League,Myawady vs I.S.P.E,2026-12-14T09:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00
+1634882,National League,Yangon United vs Shan United,2026-12-14T09:00:00+00:00,NS,,,,,,,,,NONE,0,待出赔率,,,,,,赛程已入库，等待六家欧赔报价更新,2026-12-13T09:11:26.531913+00:00

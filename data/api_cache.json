@@ -1,0 +1,187 @@
+{
+  "fetched_at_utc": "2026-12-13T09:11:27.217551+00:00",
+  "bookmakers_total": 33,
+  "bookmakers_mapped": {
+    "10Bet": {
+      "id": 1,
+      "raw_name": "10Bet",
+      "canonical": "10Bet"
+    },
+    "Marathonbet": {
+      "id": 2,
+      "raw_name": "Marathonbet",
+      "canonical": "Marathonbet"
+    },
+    "Betfair": {
+      "id": 3,
+      "raw_name": "Betfair",
+      "canonical": "Betfair"
+    },
+    "Pinnacle": {
+      "id": 4,
+      "raw_name": "Pinnacle",
+      "canonical": "Pinnacle"
+    },
+    "SBO": {
+      "id": 5,
+      "raw_name": "SBO",
+      "canonical": "SBO"
+    },
+    "Bwin": {
+      "id": 6,
+      "raw_name": "Bwin",
+      "canonical": "Bwin"
+    },
+    "William Hill": {
+      "id": 7,
+      "raw_name": "William Hill",
+      "canonical": "William Hill"
+    },
+    "Bet365": {
+      "id": 8,
+      "raw_name": "Bet365",
+      "canonical": "Bet365"
+    },
+    "Dafabet": {
+      "id": 9,
+      "raw_name": "Dafabet",
+      "canonical": "Dafabet"
+    },
+    "Ladbrokes": {
+      "id": 10,
+      "raw_name": "Ladbrokes",
+      "canonical": "Ladbrokes"
+    },
+    "1xBet": {
+      "id": 11,
+      "raw_name": "1xBet",
+      "canonical": "1xBet"
+    },
+    "BetFred": {
+      "id": 12,
+      "raw_name": "BetFred",
+      "canonical": "BetFred"
+    },
+    "188Bet": {
+      "id": 13,
+      "raw_name": "188Bet",
+      "canonical": "188Bet"
+    },
+    "Interwetten": {
+      "id": 15,
+      "raw_name": "Interwetten",
+      "canonical": "Interwetten"
+    },
+    "Unibet": {
+      "id": 16,
+      "raw_name": "Unibet",
+      "canonical": "Unibet"
+    },
+    "5Dimes": {
+      "id": 17,
+      "raw_name": "5Dimes",
+      "canonical": "5Dimes"
+    },
+    "Intertops": {
+      "id": 18,
+      "raw_name": "Intertops",
+      "canonical": "Intertops"
+    },
+    "Bovada": {
+      "id": 19,
+      "raw_name": "Bovada",
+      "canonical": "Bovada"
+    },
+    "Betcris": {
+      "id": 20,
+      "raw_name": "Betcris",
+      "canonical": "Betcris"
+    },
+    "888Sport": {
+      "id": 21,
+      "raw_name": "888Sport",
+      "canonical": "888Sport"
+    },
+    "Tipico": {
+      "id": 22,
+      "raw_name": "Tipico",
+      "canonical": "Tipico"
+    },
+    "Sportingbet": {
+      "id": 23,
+      "raw_name": "Sportingbet",
+      "canonical": "Sportingbet"
+    },
+    "Betway": {
+      "id": 24,
+      "raw_name": "Betway",
+      "canonical": "Betway"
+    },
+    "Expekt": {
+      "id": 25,
+      "raw_name": "Expekt",
+      "canonical": "Expekt"
+    },
+    "Betsson": {
+      "id": 26,
+      "raw_name": "Betsson",
+      "canonical": "Betsson"
+    },
+    "NordicBet": {
+      "id": 27,
+      "raw_name": "NordicBet",
+      "canonical": "NordicBet"
+    },
+    "ComeOn": {
+      "id": 28,
+      "raw_name": "ComeOn",
+      "canonical": "ComeOn"
+    },
+    "Netbet": {
+      "id": 30,
+      "raw_name": "Netbet",
+      "canonical": "Netbet"
+    },
+    "Betano": {
+      "id": 32,
+      "raw_name": "Betano",
+      "canonical": "Betano"
+    },
+    "Fonbet": {
+      "id": 33,
+      "raw_name": "Fonbet",
+      "canonical": "Fonbet"
+    },
+    "Superbet": {
+      "id": 34,
+      "raw_name": "Superbet",
+      "canonical": "Superbet"
+    },
+    "BetVictor": {
+      "id": 36,
+      "raw_name": "BetVictor",
+      "canonical": "BetVictor"
+    },
+    "": {
+      "id": 37,
+      "raw_name": null,
+      "canonical": ""
+    }
+  },
+  "prematch_bet_ids": {
+    "1X2": 1,
+    "OU": 5,
+    "AH": 4
+  },
+  "m0_six_present": [
+    "Bet365",
+    "BetVictor",
+    "Interwetten",
+    "Ladbrokes",
+    "Pinnacle",
+    "William Hill"
+  ],
+  "m0_six_missing": [],
+  "crown_present": false,
+  "pinnacle_present": true
+}
