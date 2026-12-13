@@ -39,7 +39,8 @@ from apifootball_client import (
     parse_odds_response_item,
 )
 from auto_store import AutoStore
-from m0_kernel_v1_1 import QUOTE_FIELDS
+from m0_kernel_v1_1 import QUOTE_FIELDS, calculate_m0_and_m1
+from rules_v1_frozen import evaluate_four_rules_v1
 from report_html import generate_reports
 from vault_and_lock_v1_1 import ResearchSystemV1_1
 
@@ -1292,6 +1293,16 @@ def main(argv: Optional[List[str]] = None) -> int:
             "prematch_bet_ids": ref["prematch_bet_ids"],
         }
         print(json.dumps(summary, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.screen_now:
+        runner.run_active_screen(hours_ahead=args.hours_ahead, print_stdout=True)
+        return 0
+
+    if args.closing:
+        c_res = runner.stage_refresh_execution()
+        rep = runner.stage_report()
+        print(json.dumps({"closing_refresh": c_res, "report": rep}, ensure_ascii=False, indent=2))
         return 0
 
     if args.daemon:
