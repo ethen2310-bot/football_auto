@@ -1,0 +1,510 @@
+[2026-12-14 01:03:40 BJ] ========================================================================
+[2026-12-14 01:03:40 BJ] 🚀 启动足球量化 V4.3 流水线 | mode=full | verify=True
+[2026-12-14 01:03:40 BJ] ========================================================================
+[2026-12-14 01:03:40 BJ] [STEP 1/5] 环境与配置自检...
+[2026-12-14 01:03:40 BJ]   Python=3.11.18 | ROOT=football_auto
+[2026-12-14 01:03:40 BJ]   输入赛程=Prematch_34.xlsx (exists=True) | 皇冠覆盖=manual_crown_overrides.csv (exists=True)
+[2026-12-14 01:03:40 BJ]   快照库=prematch_snapshots_v43.sqlite | 导出表=Prematch_latest_v4_3.xlsx
+[2026-12-14 01:03:40 BJ]   API_FOOTBALL_KEY: 已配置(len=32, d936****3e)
+[2026-12-14 01:03:40 BJ]   ODDSPAPI_KEY    : 未配置(走免费公开源/离线回归)
+[2026-12-14 01:03:40 BJ] [STEP 2/5] 运行 V4.1 / V4.2 / V4.3 回归自检套件...
+[2026-12-14 01:03:40 BJ]   -> 执行 test_v41_regression.py ...
+    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 1 | T15拒 0
+    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 1 | T15拒 0
+    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 1 | 代理 0 | T15锁 0 | T15拒 0
+    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 1 | 代理 0 | T15锁 0 | T15拒 0
+    | ALL V4.1 REGRESSION TESTS PASSED!
+[2026-12-14 01:03:41 BJ]   -> 执行 test_v42_regression.py ...
+    | [T15-TICK] 轻量巡检触发单场 T-15m 锁定: 1 场
+    | [T15-TICK] 轻量巡检触发单场 T-15m 锁定: 1 场
+    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 0 | T15拒 0
+    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 0 | T15拒 0
+    | ALL V4.2 REGRESSION TESTS PASSED!
+[2026-12-14 01:03:42 BJ]   -> 执行 test_v43_regression.py ...
+    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 0 | T15拒 0
+    | ALL V4.3 REGRESSION TESTS PASSED!
+[2026-12-14 01:03:42 BJ] [STEP 2/5] 全部回归自检通过 ✅
+[2026-12-14 01:03:42 BJ] [STEP 3/5] 执行 V4.3 赔率采集引擎 (backfill_odds_crawler.py, mode=full)...
+    | [DONE] 匹配 10/34 | 有效 10 | 严格命中 0 | 代理 7 | T15锁 0 | T15拒 0
+[2026-12-14 01:04:10 BJ] [STEP 3/5] 采集进程结束，退出码 rc=0
+[2026-12-14 01:04:10 BJ] [DIAG] SQLite 总登记=34 | 状态分布={'COLLECTING': 8, 'FROZEN': 2, 'REGISTERED': 24} | 严格四规则冻结=2
+[2026-12-14 01:04:10 BJ] [DIAG] 独立研究组(G3/P2)冻结统计: 暂无冻结记录
+[2026-12-14 01:04:10 BJ] [DIAG] T-15 同轮报价冲突记录: 0 条
+[2026-12-14 01:04:10 BJ] [STEP 4/5] 检测到有效 API-Football 密钥，联动执行 auto_runner.py (screen)...
+    | ========================================================================
+    |   足球量化 V2.3 主动筛选与可复现审计日志 | 20261213_170410Z
+    | ========================================================================
+    | 运行时间 (北京时间): 2026-12-14 01:04:10 UTC+8
+    | 运行时间 (UTC)     : 2026-12-13T17:04:10.135124+00:00
+    | 扫描窗口           : 过去 3 小时 ~ 未来 48 小时
+    | API 请求消耗       : 本轮 75 次 | 今日剩余 7121
+    | 分页完整性         : 完整 (fetched=8/8)
+    | [1] 核心引擎代码 SHA-256 指纹（用于严格复现核验）
+    |   - m0_kernel_v1_1.py: 8172e7b618a882dc2c3fa7d54f7446ceaf8de0fccff275175d6c4c3e1e6436bf
+    |   - rules_v1_frozen.py: 24fa23f3f91f2ba10df57567ca4751a43d4ab375599bfe88843752e42b31027f
+    |   - settlement_5state.py: 63be23cc112fa592ee3d91fdba9fe762adfbd78faf4e745a2cbc64403f3b7d19
+    |   - vault_and_lock_v1_1.py: 13b176608c279f1b9feb5e149a52867c52ba7d424b1e2dca62cf347a345d0c6b
+    | [2] 本轮运行参数快照（已脱敏）
+    |   {"league_ids": [], "lookahead_days": 1, "lock_window_min_minutes": 5, "lock_window_max_minutes": 180, "cutoff_minutes": 5, "max_exec_quote_age_minutes": 90, "min_opening_lead_hours": 12.0, "closing_refresh_window_minutes": 60, "require_early_opening_snapshot": true, "settle_delay_minutes": 120, "stake_rmb": 1000.0, "max_daily_requests": 7000, "odds_max_pages_per_date": 100, "poll_interval_minutes": 60, "strict_crown_required": true, "strict_exec_crown_only": true, "allow_pinnacle_exec_for_m1": false, "asian_proxy_bookmaker": null, "data_dir": "data", "vault_dir": "vault", "reports_dir": "reports", "logs_dir": "logs", "github_repo": "ethen2310-bot/football_auto", "manual_crown_csv": "manual_crown_overrides.csv"}
+    | [3] 阶段执行结果汇总
+    |   - 赛程拉取: 969 场 | 赔率快照入库: 59794 条
+    |   - 赛前锁单: 36 场 | 锁单ID: ['LOCK_APIFB_1550234_017b7a68fb', 'LOCK_APIFB_1552252_5c58d77821', 'LOCK_APIFB_1552854_cb44b371e1', 'LOCK_APIFB_1557510_f95c5975e4', 'LOCK_APIFB_1558702_0821884010', 'LOCK_APIFB_1558704_86a2bf1062', 'LOCK_APIFB_1559223_e193184692', 'LOCK_APIFB_1565330_3f27db7511', 'LOCK_APIFB_1570060_251e533950', 'LOCK_APIFB_1570066_67d788707a', 'LOCK_APIFB_1570068_f59fd819cb', 'LOCK_APIFB_1570490_c6292090df', 'LOCK_APIFB_1570491_c43cd558ac', 'LOCK_APIFB_1570872_0d7622b45a', 'LOCK_APIFB_1571250_f3e8803f53', 'LOCK_APIFB_1572164_7e6e934942', 'LOCK_APIFB_1572776_d1b78f589c', 'LOCK_APIFB_1573666_ad6dcd3ad8', 'LOCK_APIFB_1575255_b3adc93793', 'LOCK_APIFB_1575571_994b084239', 'LOCK_APIFB_1584105_5f68a391a4', 'LOCK_APIFB_1593188_76ac495580', 'LOCK_APIFB_1593386_ccf150ae94', 'LOCK_APIFB_1601659_55b5943cd8', 'LOCK_APIFB_1617115_a170a4f534', 'LOCK_APIFB_1639815_d2367c0578', 'LOCK_APIFB_1651759_301baad2ef', 'LOCK_APIFB_1651760_2619cce27f', 'LOCK_APIFB_1653500_8d3c34d1e7', 'LOCK_APIFB_1653508_ed263bb3fe', 'LOCK_APIFB_1654206_e3cf783ae2', 'LOCK_APIFB_1654207_b669d64d16', 'LOCK_APIFB_1654431_8b6d8fd996', 'LOCK_APIFB_1655338_dcef6f0e28', 'LOCK_APIFB_1655355_ff3dfdb2a0', 'LOCK_APIFB_1655356_6bf6fdde52']
+    |   - 存证目录: /home/runner/work/football_auto/football_auto/vault/LOCK_20261213T170410Z_a4a329e20b | Manifest SHA256: e597640224bab11cc27f4c2ee7ee71c137325a0f88dd01cb54de66b5e0a70a7b
+    |   - 临盘刷新: 检查 0 场 | 更新 0 场
+    |   - 赛果结算: 70 场
+    |   - 48h 雷达扫描: 共 431 场 | 可下注命中 0 场 | 待核 238 场
+    | [4] 逐场筛选明细（共 431 场）
+    |   #01 [2026-12-13T14:20 UTC] fid=1634800 | Premier League | Al Sulaibikhat vs Al Tadhamon | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #02 [2026-12-13T14:30 UTC] fid=1551617 | Super Liga | Dukla Banská Bystrica vs FK Košice | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #03 [2026-12-13T14:30 UTC] fid=1575252 | Bundesliga | FSV Mainz 05 vs SC Freiburg | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #04 [2026-12-13T14:30 UTC] fid=1592318 | Oberliga - Westfalen | Ennepetal vs Maaslingen | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #05 [2026-12-13T14:30 UTC] fid=1592760 | Oberliga - Niederrhein | Büderich vs Solingen-Wald | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #06 [2026-12-13T14:30 UTC] fid=1601954 | Premyer Liqa | Sabah FA vs Safa Baku | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #07 [2026-12-13T14:30 UTC] fid=1610384 | Oberliga - Mittelrhein | Lindenthal-Hohenlind vs Hennef 05 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #08 [2026-12-13T14:30 UTC] fid=1610385 | Oberliga - Mittelrhein | Neunkirchen-Seelscheid vs SSV Merten | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #09 [2026-12-13T14:30 UTC] fid=1610513 | Oberliga - Mittelrhein | Fortuna Köln II vs Chlodwig Zulpich | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #10 [2026-12-13T14:30 UTC] fid=1617732 | Tercera División RFEF - Group 17 | Robres vs La Almunia | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #11 [2026-12-13T14:30 UTC] fid=1617733 | Tercera División RFEF - Group 17 | Real Zaragoza II vs Illueca | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #12 [2026-12-13T14:30 UTC] fid=1627348 | Girabola | Recreativo da Caála vs São Salvador | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #13 [2026-12-13T14:30 UTC] fid=1627354 | Girabola | 1º de Maio vs Wiliete | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #14 [2026-12-13T14:30 UTC] fid=1627358 | Girabola | FC Luanda vs Petro de Luanda | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #15 [2026-12-13T14:30 UTC] fid=1628635 | NPFL | Katsina United vs Abia Warriors | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #16 [2026-12-13T14:30 UTC] fid=1641243 | Botola 2 | Olympique Dcheïra vs Chabab Ben Guerir | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #17 [2026-12-13T14:30 UTC] fid=1641245 | Botola 2 | Riadi Salmi vs Mouloudia Oujda | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #18 [2026-12-13T14:30 UTC] fid=1641246 | Botola 2 | KAC Kenitra vs Chabab Mohammédia | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #19 [2026-12-13T14:30 UTC] fid=1645904 | Elite One | Cotonsport vs Aigle Royal | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #20 [2026-12-13T14:30 UTC] fid=1646493 | Elite Two | Avion Academy vs FAP | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #21 [2026-12-13T14:30 UTC] fid=1646494 | Elite Two | Bamboutos vs Sable | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #22 [2026-12-13T14:30 UTC] fid=1646498 | Elite Two | Mintack vs Fortuna Mfou | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #23 [2026-12-13T14:30 UTC] fid=1652091 | Championnat D1 | Vautour Club vs Mounana | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #24 [2026-12-13T14:45 UTC] fid=1560299 | NB I | MTK Budapest vs Debreceni VSC | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #25 [2026-12-13T14:45 UTC] fid=1610387 | Oberliga - Mittelrhein | VfL Vichttal vs TuS BW Königsdorf | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #26 [2026-12-13T14:45 UTC] fid=1613143 | Tercera División RFEF - Group 2 | Praviano vs Covadonga | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #27 [2026-12-13T15:00 UTC] fid=1556730 | Premiership | Celtic vs Hibernian | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #28 [2026-12-13T15:00 UTC] fid=1556733 | Premiership | Heart Of Midlothian vs Motherwell | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #29 [2026-12-13T15:00 UTC] fid=1558700 | Jupiler Pro League | Club Brugge KV vs KVC Westerlo | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #30 [2026-12-13T15:00 UTC] fid=1559218 | Challenger Pro League | Dender vs K. Lierse S.K. | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #31 [2026-12-13T15:00 UTC] fid=1570868 | Primera División RFEF - Group 1 | Extremadura 1924 vs Arenas Getxo | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #32 [2026-12-13T15:00 UTC] fid=1571251 | Primera División RFEF - Group 2 | Real Murcia vs Real Jaén | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #33 [2026-12-13T15:00 UTC] fid=1573667 | Primera División Femenina | Espanyol W vs Sevilla W | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #34 [2026-12-13T15:00 UTC] fid=1590117 | Superliga | Partizani vs Vora | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #35 [2026-12-13T15:00 UTC] fid=1590119 | Superliga | Vllaznia Shkodër vs Egnatia Rrogozhinë | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #36 [2026-12-13T15:00 UTC] fid=1593186 | Frauen Bundesliga | SC Freiburg W vs VfL Wolfsburg W | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #37 [2026-12-13T15:00 UTC] fid=1593381 | Super League 1 | Atromitos vs Olympiakos Piraeus | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #38 [2026-12-13T15:00 UTC] fid=1597840 | Liga 3 | Louletano vs Caldas | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #39 [2026-12-13T15:00 UTC] fid=1597846 | Liga 3 | Guimaraes B vs Fafe | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #40 [2026-12-13T15:00 UTC] fid=1597847 | Liga 3 | Vitória de Sernache vs Oliveirense | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #41 [2026-12-13T15:00 UTC] fid=1602219 | Premier League | Bechem United vs Young Apostles | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #42 [2026-12-13T15:00 UTC] fid=1602220 | Premier League | Berekum Chelsea vs Medeama | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #43 [2026-12-13T15:00 UTC] fid=1602221 | Premier League | Bibiani Gold Stars vs Ashanti Gold | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #44 [2026-12-13T15:00 UTC] fid=1602222 | Premier League | Dreams vs Asante Kotoko | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #45 [2026-12-13T15:00 UTC] fid=1602224 | Premier League | Basake Holy Stars vs Heart of Lions | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #46 [2026-12-13T15:00 UTC] fid=1602225 | Premier League | Karela vs Debibi United | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #47 [2026-12-13T15:00 UTC] fid=1602226 | Premier League | Port City vs Aduana Stars | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #48 [2026-12-13T15:00 UTC] fid=1605444 | Campeonato de Portugal Prio - Group A | SC Braga B vs Celoricense | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #49 [2026-12-13T15:00 UTC] fid=1605445 | Campeonato de Portugal Prio - Group A | Montalegre vs Os Limianos | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #50 [2026-12-13T15:00 UTC] fid=1605446 | Campeonato de Portugal Prio - Group A | Bragança vs Rebordosa | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #51 [2026-12-13T15:00 UTC] fid=1605447 | Campeonato de Portugal Prio - Group A | Maia Lidador vs Vinhais | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #52 [2026-12-13T15:00 UTC] fid=1605449 | Campeonato de Portugal Prio - Group A | Ponte da Barca vs Brito | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #53 [2026-12-13T15:00 UTC] fid=1605450 | Campeonato de Portugal Prio - Group A | Tirsense vs Chaves II | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #54 [2026-12-13T15:00 UTC] fid=1605626 | Campeonato de Portugal Prio - Group B | Beira-Mar vs Florgrade | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #55 [2026-12-13T15:00 UTC] fid=1605629 | Campeonato de Portugal Prio - Group B | Ovarense vs Sanjoanense | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #56 [2026-12-13T15:00 UTC] fid=1605630 | Campeonato de Portugal Prio - Group B | Salgueiros vs Alpendorada | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #57 [2026-12-13T15:00 UTC] fid=1605631 | Campeonato de Portugal Prio - Group B | Sousense vs Camacha | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #58 [2026-12-13T15:00 UTC] fid=1605632 | Campeonato de Portugal Prio - Group B | União Lamas vs Cinfães | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #59 [2026-12-13T15:00 UTC] fid=1605808 | Campeonato de Portugal Prio - Group C | Fátima vs FC Alverca II | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #60 [2026-12-13T15:00 UTC] fid=1605809 | Campeonato de Portugal Prio - Group C | Fazendense vs UD da Serra | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #61 [2026-12-13T15:00 UTC] fid=1605810 | Campeonato de Portugal Prio - Group C | Atlético Malveira vs Mortágua | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #62 [2026-12-13T15:00 UTC] fid=1605811 | Campeonato de Portugal Prio - Group C | Nazarenos vs Naval 1893 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #63 [2026-12-13T15:00 UTC] fid=1605812 | Campeonato de Portugal Prio - Group C | Oliveira Hospital vs O Elvas | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #64 [2026-12-13T15:00 UTC] fid=1605813 | Campeonato de Portugal Prio - Group C | Os Marialvas vs AD Nogueirense | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #65 [2026-12-13T15:00 UTC] fid=1605814 | Campeonato de Portugal Prio - Group C | Sertanense vs Benfica Castelo Branco | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #66 [2026-12-13T15:00 UTC] fid=1605971 | Campeonato de Portugal Prio - Group D | Juventude Évora vs FC Serpa | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #67 [2026-12-13T15:00 UTC] fid=1605972 | Campeonato de Portugal Prio - Group D | Lagoa vs Sintrense | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #68 [2026-12-13T15:00 UTC] fid=1605975 | Campeonato de Portugal Prio - Group D | Vitoria Setubal vs Aljustrelense | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #69 [2026-12-13T15:00 UTC] fid=1606061 | Campeonato de Portugal Prio - Group D | Amora vs Santa Clara B | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #70 [2026-12-13T15:00 UTC] fid=1615290 | Tercera División RFEF - Group 9 | Malaga City vs Málaga II | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #71 [2026-12-13T15:00 UTC] fid=1617421 | Tercera División RFEF - Group 16 | Calahorra vs Cenicero | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #72 [2026-12-13T15:00 UTC] fid=1617422 | Tercera División RFEF - Group 16 | Calasancio vs Oyonesa | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #73 [2026-12-13T15:00 UTC] fid=1617725 | Tercera División RFEF - Group 17 | Almudévar vs Caspe | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #74 [2026-12-13T15:00 UTC] fid=1617729 | Tercera División RFEF - Group 17 | Épila vs Ejea | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #75 [2026-12-13T15:00 UTC] fid=1617730 | Tercera División RFEF - Group 17 | Fraga vs CDJ Tamarite | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #76 [2026-12-13T15:00 UTC] fid=1620766 | Championnat National | ASPAC vs Buffles | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #77 [2026-12-13T15:00 UTC] fid=1620767 | Championnat National | Djeffa vs Dragons | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #78 [2026-12-13T15:00 UTC] fid=1620768 | Championnat National | Dynamo Abomey vs Bani Gansè | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #79 [2026-12-13T15:00 UTC] fid=1620769 | Championnat National | Hodio vs Cavaliers | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #80 [2026-12-13T15:00 UTC] fid=1626000 | Serie D - Girone H | Fidelis Andria vs Martina Franca | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #81 [2026-12-13T15:00 UTC] fid=1628632 | NPFL | Enyimba vs Enugu Rangers | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #82 [2026-12-13T15:00 UTC] fid=1628634 | NPFL | Kano Pillars vs Bendel Insurance | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #83 [2026-12-13T15:00 UTC] fid=1628636 | NPFL | Kun Khalifat FC vs Sporting Lagos | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #84 [2026-12-13T15:00 UTC] fid=1628637 | NPFL | Nasarawa United vs Ranchers Bees | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #85 [2026-12-13T15:00 UTC] fid=1628638 | NPFL | Plateau United vs Barau FC | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #86 [2026-12-13T15:00 UTC] fid=1628640 | NPFL | Warri Wolves vs Ikorodu City | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #87 [2026-12-13T15:00 UTC] fid=1628864 | Campeonato de Portugal Prio - Group D | 1º Dezembro vs Alcochetense | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #88 [2026-12-13T15:00 UTC] fid=1631021 | Division One League | Berekum City vs Steadfast | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #89 [2026-12-13T15:00 UTC] fid=1631022 | Division One League | Eleven Wonders vs Dormaa | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #90 [2026-12-13T15:00 UTC] fid=1631023 | Division One League | Elmina Sharks vs King Faisal | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #91 [2026-12-13T15:00 UTC] fid=1631024 | Division One League | Future Stars FC vs New Edubiase | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #92 [2026-12-13T15:00 UTC] fid=1631029 | Division One League | Kalibi SC vs Wa Power | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #93 [2026-12-13T15:00 UTC] fid=1631034 | Division One League | Nukunu vs 7th Wave | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #94 [2026-12-13T15:00 UTC] fid=1631035 | Division One League | Okwawu vs Accra Lions | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #95 [2026-12-13T15:00 UTC] fid=1631039 | Division One League | Sefwi All Stars vs Ebony FC | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #96 [2026-12-13T15:00 UTC] fid=1631040 | Division One League | Koforidua vs Home Stars | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #97 [2026-12-13T15:00 UTC] fid=1631041 | Division One League | Soccer Intellectuals vs Nsuopun Fidelity | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #98 [2026-12-13T15:00 UTC] fid=1648359 | League Cup | Hibernian vs Rangers | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #99 [2026-12-13T15:00 UTC] fid=1649642 | League | Doqarah vs Al Faisaly | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #100 [2026-12-13T15:00 UTC] fid=1649746 | Ligue 1 | CARA Brazzaville vs Diables Noirs | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #101 [2026-12-13T15:00 UTC] fid=1651694 | Cup | Avenir Beggen vs Union Titus Petange | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #102 [2026-12-13T15:00 UTC] fid=1651696 | Cup | Daring Echternach vs Rodange 91 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #103 [2026-12-13T15:00 UTC] fid=1651697 | Cup | Jeunesse Canach vs Feulen | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #104 [2026-12-13T15:00 UTC] fid=1651698 | Cup | Minerva Lintgen vs Sporting Bertrange | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #105 [2026-12-13T15:00 UTC] fid=1651700 | Cup | US Mondorf-les-bains vs Wiltz | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #106 [2026-12-13T15:00 UTC] fid=1651701 | Cup | The Belval Belvaux vs FC Differdange 03 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #107 [2026-12-13T15:00 UTC] fid=1653513 | FA Women's Cup | Leafield Athletic W vs Rugby Borough W | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #108 [2026-12-13T15:10 UTC] fid=1654600 | Professional League | Al Seeb vs Dhofar | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #109 [2026-12-13T15:15 UTC] fid=1570063 | Segunda División | Granada CF vs Girona | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #110 [2026-12-13T15:15 UTC] fid=1570485 | La Liga | Deportivo La Coruna vs Athletic Club | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #111 [2026-12-13T15:30 UTC] fid=1555101 | Challenge League | Yverdon Sport vs Rapperswil | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #112 [2026-12-13T15:30 UTC] fid=1555443 | Super League | FC Lugano vs FC Thun | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #113 [2026-12-13T15:30 UTC] fid=1555445 | Super League | FC Sion vs FC Basel 1893 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #114 [2026-12-13T15:30 UTC] fid=1572462 | Segunda División RFEF - Group 2 | Arnedo vs Girona II | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #115 [2026-12-13T15:30 UTC] fid=1575565 | Primeira Liga | Casa Pia vs Nacional | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #116 [2026-12-13T15:30 UTC] fid=1575570 | Primeira Liga | Moreirense vs Famalicao | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #117 [2026-12-13T15:30 UTC] fid=1584106 | 3. Liga | FC Ingolstadt 04 vs Fortuna Köln | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #118 [2026-12-13T15:30 UTC] fid=1612829 | Tercera División RFEF - Group 1 | Pontevedra II vs Villalbés | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #119 [2026-12-13T15:30 UTC] fid=1612830 | Tercera División RFEF - Group 1 | Antela vs Boiro | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #120 [2026-12-13T15:30 UTC] fid=1614059 | Tercera División RFEF - Group 5 | Peralada vs Martinenc | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #121 [2026-12-13T15:30 UTC] fid=1614359 | Tercera División RFEF - Group 6 | Buñol vs Roda | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #122 [2026-12-13T15:30 UTC] fid=1614972 | Tercera División RFEF - Group 8 | Bembibre vs Salamanca II | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #123 [2026-12-13T15:30 UTC] fid=1614973 | Tercera División RFEF - Group 8 | Guijuelo vs UD Santa Marta | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #124 [2026-12-13T15:30 UTC] fid=1616506 | Tercera División RFEF - Group 13 | Unión Molinense vs Bullas Deportivo | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #125 [2026-12-13T15:30 UTC] fid=1616810 | Tercera División RFEF - Group 14 | Guadiana vs Quintana | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #126 [2026-12-13T15:30 UTC] fid=1616811 | Tercera División RFEF - Group 14 | Jaraíz vs Castuera | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #127 [2026-12-13T15:30 UTC] fid=1616814 | Tercera División RFEF - Group 14 | Santa Amalia vs Gévora | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #128 [2026-12-13T15:30 UTC] fid=1618039 | Tercera División RFEF - Group 18 | Villarrobledo vs CD Villa | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #129 [2026-12-13T15:30 UTC] fid=1619784 | Premier Division | St Joseph S Fc vs Lincoln Red Imps FC | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #130 [2026-12-13T15:30 UTC] fid=1629768 | Challenge League | Melita vs Vittoriosa Stars | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #131 [2026-12-13T15:30 UTC] fid=1643081 | Pro League | Al-Dhafra vs Al Nasr | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #132 [2026-12-13T15:30 UTC] fid=1643082 | Pro League | Dubai United vs Al-Jazira | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #133 [2026-12-13T15:30 UTC] fid=1648548 | Ligue 1 | ASFB vs Sporting Cascades | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #134 [2026-12-13T15:30 UTC] fid=1648552 | Ligue 1 | Réal du Faso vs Douanes | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #135 [2026-12-13T15:30 UTC] fid=1648553 | Ligue 1 | Vitesse vs Rahimo | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #136 [2026-12-13T15:30 UTC] fid=1649304 | Premier League | Assabah SC vs Alittihad Misurata | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #137 [2026-12-13T15:30 UTC] fid=1655349 | Ligue 1 | Bouaké vs ES Agboville | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #138 [2026-12-13T15:30 UTC] fid=1655350 | Ligue 1 | ISCA vs Korhogo | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #139 [2026-12-13T15:30 UTC] fid=1655351 | Ligue 1 | San-Pédro vs Yamoussoukro | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #140 [2026-12-13T15:30 UTC] fid=1655352 | Ligue 1 | SOA vs SOL | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #141 [2026-12-13T15:30 UTC] fid=1655353 | Ligue 1 | Stella vs Stade d'Abidjan | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #142 [2026-12-13T15:30 UTC] fid=1655354 | Ligue 1 | US Tchologo vs Zoman | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #143 [2026-12-13T15:45 UTC] fid=1552253 | Eredivisie | AZ Alkmaar vs NEC Nijmegen | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #144 [2026-12-13T15:45 UTC] fid=1565332 | Liga I | FC Voluntari vs Dinamo Bucuresti | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #145 [2026-12-13T16:00 UTC] fid=1494828 | Eliteserien | Bodo/Glimt vs Sarpsborg 08 FF | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #146 [2026-12-13T16:00 UTC] fid=1494829 | Eliteserien | Brann vs Aalesund | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #147 [2026-12-13T16:00 UTC] fid=1494830 | Eliteserien | Fredrikstad vs Molde | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #148 [2026-12-13T16:00 UTC] fid=1494831 | Eliteserien | Lillestrom vs Tromso | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #149 [2026-12-13T16:00 UTC] fid=1494832 | Eliteserien | Rosenborg vs KFUM Oslo | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #150 [2026-12-13T16:00 UTC] fid=1494833 | Eliteserien | Sandefjord vs Valerenga | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #151 [2026-12-13T16:00 UTC] fid=1494834 | Eliteserien | Start vs Kristiansund BK | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #152 [2026-12-13T16:00 UTC] fid=1494835 | Eliteserien | Viking vs Ham-Kam | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #153 [2026-12-13T16:00 UTC] fid=1552257 | Eredivisie | Twente vs Sparta Rotterdam | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #154 [2026-12-13T16:00 UTC] fid=1558305 | I Liga | ŁKS Łódź vs Pogoń Siedlce | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #155 [2026-12-13T16:00 UTC] fid=1561986 | Bundesliga | Lask Linz vs Austria Vienna | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #156 [2026-12-13T16:00 UTC] fid=1565555 | Premier League | Livyi Bereh vs Dynamo Kyiv | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #157 [2026-12-13T16:00 UTC] fid=1572158 | Segunda División RFEF - Group 1 | Arosa vs Gimnástica Torrelavega | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #158 [2026-12-13T16:00 UTC] fid=1572160 | Segunda División RFEF - Group 1 | Bergantiños vs Marino de Luanco | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #159 [2026-12-13T16:00 UTC] fid=1572161 | Segunda División RFEF - Group 1 | Compostela vs Racing Santander II | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #160 [2026-12-13T16:00 UTC] fid=1572163 | Segunda División RFEF - Group 1 | Ourense CF vs Deportivo Alavés II | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #161 [2026-12-13T16:00 UTC] fid=1572467 | Segunda División RFEF - Group 2 | Terrassa vs Náxara | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #162 [2026-12-13T16:00 UTC] fid=1572768 | Segunda División RFEF - Group 3 | Alcoyano vs Yeclano | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #163 [2026-12-13T16:00 UTC] fid=1572774 | Segunda División RFEF - Group 3 | Lorca Deportiva vs Ucam Murcia | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #164 [2026-12-13T16:00 UTC] fid=1573381 | Segunda División RFEF - Group 5 | CF Talavera vs Navalcarnero | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #165 [2026-12-13T16:00 UTC] fid=1573383 | Segunda División RFEF - Group 5 | Gimnástica Segoviana vs Real Madrid III | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #166 [2026-12-13T16:00 UTC] fid=1573384 | Segunda División RFEF - Group 5 | Guadalajara vs Real Ávila | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #167 [2026-12-13T16:00 UTC] fid=1573386 | Segunda División RFEF - Group 5 | Calvo Sotelo vs Albacete II | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #168 [2026-12-13T16:00 UTC] fid=1584497 | Süper Lig | Fenerbahçe vs Trabzonspor | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #169 [2026-12-13T16:00 UTC] fid=1585865 | 1. Lig | Sarıyer vs Bursaspor | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #170 [2026-12-13T16:00 UTC] fid=1600851 | Ligi kuu Bara | Geita Gold vs JKT Tanzania | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #171 [2026-12-13T16:00 UTC] fid=1605448 | Campeonato de Portugal Prio - Group A | Maria da Fonte vs Vila Meã | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #172 [2026-12-13T16:00 UTC] fid=1612833 | Tercera División RFEF - Group 1 | Barco vs Alondras | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #173 [2026-12-13T16:00 UTC] fid=1612835 | Tercera División RFEF - Group 1 | Portonovo SD vs Viveiro | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #174 [2026-12-13T16:00 UTC] fid=1612836 | Tercera División RFEF - Group 1 | Sarriana vs Celtiga | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #175 [2026-12-13T16:00 UTC] fid=1613138 | Tercera División RFEF - Group 2 | Siero vs San Martín | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #176 [2026-12-13T16:00 UTC] fid=1613140 | Tercera División RFEF - Group 2 | Langreo vs Condal | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #177 [2026-12-13T16:00 UTC] fid=1613443 | Tercera División RFEF - Group 3 | Castro vs Torina | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #178 [2026-12-13T16:00 UTC] fid=1613444 | Tercera División RFEF - Group 3 | Barquereño vs Vimenor | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #179 [2026-12-13T16:00 UTC] fid=1613449 | Tercera División RFEF - Group 3 | Tropezón vs Velarde | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #180 [2026-12-13T16:00 UTC] fid=1613748 | Tercera División RFEF - Group 4 | Amurrio Club vs R. Union B | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #181 [2026-12-13T16:00 UTC] fid=1614053 | Tercera División RFEF - Group 5 | Atlètic Lleida vs Tona | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #182 [2026-12-13T16:00 UTC] fid=1614363 | Tercera División RFEF - Group 6 | Ontinyent 1931 vs Vall de Uxó | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #183 [2026-12-13T16:00 UTC] fid=1614364 | Tercera División RFEF - Group 6 | Saguntino vs Soneja | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #184 [2026-12-13T16:00 UTC] fid=1614366 | Tercera División RFEF - Group 6 | Utiel vs Eldense B | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #185 [2026-12-13T16:00 UTC] fid=1615593 | Tercera División RFEF - Group 10 | Betis C vs Ceuta II | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #186 [2026-12-13T16:00 UTC] fid=1615594 | Tercera División RFEF - Group 10 | Bollullos vs Portuense | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #187 [2026-12-13T16:00 UTC] fid=1615595 | Tercera División RFEF - Group 10 | Chiclana vs Utrera | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #188 [2026-12-13T16:00 UTC] fid=1615597 | Tercera División RFEF - Group 10 | Egabrense vs Cádiz II | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #189 [2026-12-13T16:00 UTC] fid=1615598 | Tercera División RFEF - Group 10 | San Roque Lepe vs Linense | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #190 [2026-12-13T16:00 UTC] fid=1615600 | Tercera División RFEF - Group 10 | Xerez Deportivo vs Córdoba II | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #191 [2026-12-13T16:00 UTC] fid=1616504 | Tercera División RFEF - Group 13 | Cotillas CD vs Cartagena LU II | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #192 [2026-12-13T16:00 UTC] fid=1617119 | Tercera División RFEF - Group 15 | Txantrea vs Huarte | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #193 [2026-12-13T16:00 UTC] fid=1617424 | Tercera División RFEF - Group 16 | Haro Deportivo vs Pradejón | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #194 [2026-12-13T16:00 UTC] fid=1617426 | Tercera División RFEF - Group 16 | Vianés vs Berceo | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #195 [2026-12-13T16:00 UTC] fid=1618033 | Tercera División RFEF - Group 18 | Huracán Balazote vs Villarrubia | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #196 [2026-12-13T16:00 UTC] fid=1645902 | Elite One | APEJES Academy vs Dynamo de Douala | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #197 [2026-12-13T16:00 UTC] fid=1648215 | Cup | Lokomotiv G. Oryahovitsa vs Botev Plovdiv | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #198 [2026-12-13T16:00 UTC] fid=1649397 | Premier League | Al Jadida vs Al-Nasr | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #199 [2026-12-13T16:00 UTC] fid=1651271 | Premier League | Al Riffa vs Muharraq | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #200 [2026-12-13T16:00 UTC] fid=1651272 | Premier League | East Riffa vs Khalidiya | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #201 [2026-12-13T16:00 UTC] fid=1651699 | Cup | Mondercange vs UN Kaerjeng 97 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #202 [2026-12-13T16:00 UTC] fid=1651758 | Botola Pro | Ittihad Tanger vs Renaissance Berkane | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #203 [2026-12-13T16:00 UTC] fid=1653288 | Sudani Premier League | Al Hilal Port Sudan vs Dabrosa Halfa | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #204 [2026-12-13T16:00 UTC] fid=1655327 | Première Division | Stade Malien Bamako vs USFAS Bamako | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #205 [2026-12-13T16:00 UTC] fid=1656436 | World Cup - U17 | Spain U17 vs Italy U17 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #206 [2026-12-13T16:00 UTC] fid=1657008 | LFA First Division | BEA Mountain vs Freeport | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #207 [2026-12-13T16:00 UTC] fid=1657009 | LFA First Division | LISCR vs NPA Anchors | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #208 [2026-12-13T16:00 UTC] fid=1657010 | LFA First Division | LPRC Oilers vs Downtown | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #209 [2026-12-13T16:00 UTC] fid=1657011 | LFA First Division | Paynesville vs Borough | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #210 [2026-12-13T16:00 UTC] fid=1657012 | LFA First Division | Watanga vs District 17 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #211 [2026-12-13T16:15 UTC] fid=1552853 | Ligue 1 | Rennes vs Monaco | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #212 [2026-12-13T16:15 UTC] fid=1601653 | Serie B | Avellino vs Empoli | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #213 [2026-12-13T16:30 UTC] fid=1553255 | Ekstraklasa | GKS Katowice vs Wisla Krakow | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #214 [2026-12-13T16:30 UTC] fid=1557509 | Premier League | Coventry vs Aston Villa | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #215 [2026-12-13T16:30 UTC] fid=1573665 | Primera División Femenina | Granad. Tenerife W vs Eibar W | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #216 [2026-12-13T16:30 UTC] fid=1575248 | Bundesliga | 1899 Hoffenheim vs Bayern München | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #217 [2026-12-13T16:30 UTC] fid=1608787 | Serie C - Girone B | Ravenna vs Grosseto | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #218 [2026-12-13T16:30 UTC] fid=1608788 | Serie C - Girone B | Reggiana vs Pescara | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #219 [2026-12-13T16:30 UTC] fid=1608789 | Serie C - Girone B | Spezia vs Guidonia Montecelio 1937 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #220 [2026-12-13T16:30 UTC] fid=1608790 | Serie C - Girone B | Vis Pesaro vs Vado | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #221 [2026-12-13T16:30 UTC] fid=1609161 | Serie C - Girone C | Bari vs SS Monopoli | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #222 [2026-12-13T16:30 UTC] fid=1609170 | Serie C - Girone C | Savoia vs Catania | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #223 [2026-12-13T16:30 UTC] fid=1613136 | Tercera División RFEF - Group 2 | Caudal vs Gijón Industrial | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #224 [2026-12-13T16:30 UTC] fid=1614360 | Tercera División RFEF - Group 6 | Crevillente vs Torrent | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #225 [2026-12-13T16:30 UTC] fid=1615889 | Tercera División RFEF - Group 11 | Andratx vs Constància | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #226 [2026-12-13T16:30 UTC] fid=1628075 | Iraqi League | Al Zawra'a vs Newroz | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #227 [2026-12-13T16:30 UTC] fid=1635124 | Premijer Liga | FK Sarajevo vs Čelik | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #228 [2026-12-13T16:30 UTC] fid=1656433 | Ligue 1 | AJEL vs Teungueth | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #229 [2026-12-13T16:35 UTC] fid=1622678 | Premier League | Kazma vs Al Nasar | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #230 [2026-12-13T17:00 UTC] fid=1548580 | HNL | NK Osijek vs NK Varazdin | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #231 [2026-12-13T17:00 UTC] fid=1550235 | Serie A | Parma vs Fiorentina | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #232 [2026-12-13T17:00 UTC] fid=1551620 | Super Liga | Slovan Bratislava vs Dunajska Streda | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #233 [2026-12-13T17:00 UTC] fid=1560102 | Czech Liga | Slavia Praha vs Slovan Liberec | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #234 [2026-12-13T17:00 UTC] fid=1572464 | Segunda División RFEF - Group 2 | Barcelona B vs Reddis | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #235 [2026-12-13T17:00 UTC] fid=1593380 | Super League 1 | AEK Athens FC vs Volos NFC | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #236 [2026-12-13T17:00 UTC] fid=1603636 | 1. Division | Apollon Limassol vs Aris | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #237 [2026-12-13T17:00 UTC] fid=1603637 | 1. Division | Nea Salamis vs Olympiakos | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #238 [2026-12-13T17:00 UTC] fid=1614055 | Tercera División RFEF - Group 5 | Badalona vs Grama | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #239 [2026-12-13T17:00 UTC] fid=1615291 | Tercera División RFEF - Group 9 | Mancha Real vs Motril | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #240 [2026-12-13T17:00 UTC] fid=1615293 | Tercera División RFEF - Group 9 | Ciudad de Torredonjimeno vs Churriana Vega | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #241 [2026-12-13T17:00 UTC] fid=1617121 | Tercera División RFEF - Group 15 | Subiza vs Aoiz | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #242 [2026-12-13T17:00 UTC] fid=1618035 | Tercera División RFEF - Group 18 | Marchamalo vs La Solana | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #243 [2026-12-13T17:00 UTC] fid=1641250 | Botola 2 | Yacoub El Mansour vs Chabab Atl. Khenifra | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #244 [2026-12-13T17:00 UTC] fid=1648055 | DBU Pokalen | FC Midtjylland vs FC Copenhagen | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #245 [2026-12-13T17:00 UTC] fid=1650499 | Welsh Cup | Penybont vs Holyhead Hotspur | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #246 [2026-12-13T17:00 UTC] fid=1653512 | Primera División | CS Cartagines vs Sporting San Jose | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #247 [2026-12-13T17:00 UTC] fid=1653686 | Liga de Ascenso | ADR Jicaral vs AD Sarchí | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #248 [2026-12-13T17:00 UTC] fid=1656434 | Ligue 1 | Jaraaf vs DSC | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #249 [2026-12-13T17:15 UTC] fid=1570872 | Primera División RFEF - Group 1 | Real Avilés vs Mérida AD | P=41.88%(主队) O2.5=55.91% | 1X2=[Bet365|Pinnacle|William Hill] OU=[Bet365|Pinnacle] | 皇冠=-/- 平博=- | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #250 [2026-12-13T17:30 UTC] fid=1558704 | Jupiler Pro League | KV Mechelen vs Union St. Gilloise | P=67.08%(客队) O2.5=58.65% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #251 [2026-12-13T17:30 UTC] fid=1570060 | Segunda División | Cordoba vs Castellón | P=38.82%(客队) O2.5=61.09% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #252 [2026-12-13T17:30 UTC] fid=1570066 | Segunda División | Mallorca vs Burgos | P=60.42%(主队) O2.5=42.74% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #253 [2026-12-13T17:30 UTC] fid=1570491 | La Liga | Real Sociedad vs Getafe | P=61.46%(主队) O2.5=52.07% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #254 [2026-12-13T17:30 UTC] fid=1572164 | Segunda División RFEF - Group 1 | Portugalete vs Llanera | P=55.46%(主队) O2.5=55.25% | 1X2=[Bet365|Pinnacle|William Hill] OU=[Bet365|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #255 [2026-12-13T17:30 UTC] fid=1573666 | Primera División Femenina | Edf Logrono W vs Deportivo de La Coruña W | P=41.53%(主队) O2.5=50.93% | 1X2=[Bet365|BetVictor|William Hill] OU=[Bet365|BetVictor] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #256 [2026-12-13T17:30 UTC] fid=1593188 | Frauen Bundesliga | Stuttgart W vs RB Leipzig W | P=40.64%(客队) O2.5=58.18% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #257 [2026-12-13T17:30 UTC] fid=1593386 | Super League 1 | PAOK vs Panathinaikos | P=36.90%(客队) O2.5=48.73% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #258 [2026-12-13T17:30 UTC] fid=1617115 | Tercera División RFEF - Group 15 | Bidezarra vs Cirbonero | P=38.55%(客队) O2.5=43.63% | 1X2=[Bet365|Pinnacle|William Hill] OU=[Bet365|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #259 [2026-12-13T17:45 UTC] fid=1572776 | Segunda División RFEF - Group 3 | Real Murcia II vs Valencia II | P=46.61%(客队) O2.5=50.13% | 1X2=[Bet365|Pinnacle|William Hill] OU=[Bet365|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #260 [2026-12-13T18:00 UTC] fid=1575571 | Primeira Liga | Vitória SC vs Alverca | P=48.24%(主队) O2.5=48.42% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #261 [2026-12-13T18:00 UTC] fid=1651759 | Botola Pro | Wydad AC vs Maghreb Fès | P=39.88%(主队) O2.5=35.17% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #262 [2026-12-13T18:15 UTC] fid=1558702 | Jupiler Pro League | Gent vs St. Truiden | P=40.11%(主队) O2.5=55.25% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #263 [2026-12-13T18:15 UTC] fid=1559223 | Challenger Pro League | Lokeren-Temse vs Club Brugge II | P=59.47%(主队) O2.5=66.34% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #264 [2026-12-13T18:30 UTC] fid=1565330 | Liga I | Rapid vs Uta Arad | P=56.75%(主队) O2.5=51.72% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #265 [2026-12-13T18:30 UTC] fid=1575255 | Bundesliga | Werder Bremen vs Bayer Leverkusen | P=50.29%(客队) O2.5=69.40% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O≥68% 但缺皇冠初盘，G1 待核
+    |   #266 [2026-12-13T18:30 UTC] fid=1584105 | 3. Liga | Hansa Rostock vs Verl | P=56.81%(主队) O2.5=63.65% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #267 [2026-12-13T18:30 UTC] fid=1601659 | Serie B | Modena vs Catanzaro | P=61.64%(主队) O2.5=53.69% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #268 [2026-12-13T18:30 UTC] fid=1619785 | Premier Division | College 1975 vs Hound Dogs | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #269 [2026-12-13T19:00 UTC] fid=1552252 | Eredivisie | Ajax vs Cambuur | P=74.44%(主队) O2.5=74.33% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O≥68% 但缺皇冠初盘，G1 待核
+    |   #270 [2026-12-13T19:00 UTC] fid=1557510 | Premier League | Crystal Palace vs Manchester United | P=44.68%(客队) O2.5=62.34% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #271 [2026-12-13T19:00 UTC] fid=1639815 | Liga Pro | Independiente del Valle vs Barcelona SC | P=70.61%(主队) O2.5=59.54% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #272 [2026-12-13T19:00 UTC] fid=1655699 | Pro League | Club Sando vs Carnbee/Mt. Pleasant | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #273 [2026-12-13T19:30 UTC] fid=1571250 | Primera División RFEF - Group 2 | Hércules vs Ibiza | P=38.12%(主队) O2.5=46.39% | 1X2=[Bet365|Pinnacle|William Hill] OU=[Bet365|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #274 [2026-12-13T19:45 UTC] fid=1550234 | Serie A | Napoli vs AC Milan | P=43.33%(主队) O2.5=55.00% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #275 [2026-12-13T19:45 UTC] fid=1552854 | Ligue 1 | Lyon vs Marseille | P=43.00%(主队) O2.5=53.24% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #276 [2026-12-13T20:00 UTC] fid=1570068 | Segunda División | Valladolid vs Tenerife | P=52.23%(主队) O2.5=45.15% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #277 [2026-12-13T20:00 UTC] fid=1570490 | La Liga | Real Madrid vs Osasuna | P=85.07%(主队) O2.5=73.15% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O≥68% 但缺皇冠初盘，G1 待核
+    |   #278 [2026-12-13T20:00 UTC] fid=1651760 | Botola Pro | UTS Rabat vs FAR Rabat | P=50.40%(客队) O2.5=43.08% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #279 [2026-12-13T20:00 UTC] fid=1653498 | Liga Mayor | Vega Real vs Moca | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #280 [2026-12-13T20:00 UTC] fid=1653500 | Primera C | Berazategui vs Estrella Del Sur | P=47.50%(主队) O2.5=33.96% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #281 [2026-12-13T20:00 UTC] fid=1653508 | Torneo Federal A | Cipolletti vs Olimpo Bahia Blanca | P=49.78%(主队) O2.5=28.47% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #282 [2026-12-13T20:00 UTC] fid=1654206 | Primera División | Real Potosí vs Always Ready | P=65.00%(客队) O2.5=61.80% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #283 [2026-12-13T20:00 UTC] fid=1654207 | Primera División | San Antonio Bulo Bulo vs Bolívar | P=80.97%(客队) O2.5=75.14% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O≥68% 但缺皇冠初盘，G1 待核
+    |   #284 [2026-12-13T20:00 UTC] fid=1654431 | Primera B Metropolitana | Deportivo Camioneros vs Arsenal Sarandi | P=36.45%(主队) O2.5=32.24% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #285 [2026-12-13T20:00 UTC] fid=1655338 | Segunda División | Deportiva Agropecuaria vs Carlos A. Mannucci | P=43.07%(主队) O2.5=43.04% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #286 [2026-12-13T20:00 UTC] fid=1655355 | Premier League | Tivoli Gardens vs Portmore United | P=52.89%(客队) O2.5=53.04% | 1X2=[Bet365|Pinnacle|William Hill] OU=[Bet365|Pinnacle] | 皇冠=-/- 平博=- | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #287 [2026-12-13T20:00 UTC] fid=1655356 | Premier League | Treasure Beach vs Mount Pleasant Academy | P=76.04%(客队) O2.5=— | 1X2=[Pinnacle|William Hill] OU=[Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 直接2.5大球率 O，M1严/G1/G2新 待核
+    |   #288 [2026-12-13T20:30 UTC] fid=1575567 | Primeira Liga | FC Porto vs Estrela | P=82.55%(主队) O2.5=62.04% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #289 [2026-12-13T20:30 UTC] fid=1650874 | Friendlies | USA vs Jamaica | P=77.92%(主队) O2.5=67.68% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O≥65% 但缺皇冠初盘，G2新 待核
+    |   #290 [2026-12-13T21:00 UTC] fid=1650028 | Premier Division | All Saints United vs Pigotts Bullets | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #291 [2026-12-13T21:00 UTC] fid=1654466 | Liga Nacional | CD Marathon vs CD Motagua | P=51.92%(主队) O2.5=51.98% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #292 [2026-12-13T21:00 UTC] fid=1656653 | Copa Chile | Colo Colo vs Universidad de Chile | P=38.11%(主队) O2.5=46.91% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #293 [2026-12-13T21:30 UTC] fid=1639816 | Liga Pro | Macara vs Aucas | P=46.11%(客队) O2.5=42.10% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #294 [2026-12-13T21:30 UTC] fid=1639817 | Liga Pro | Universidad Catolica vs LDU de Quito | P=47.98%(客队) O2.5=55.50% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #295 [2026-12-13T22:00 UTC] fid=1654322 | Primera División | Alianza Lima vs Universitario | P=45.51%(主队) O2.5=41.85% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #296 [2026-12-13T22:00 UTC] fid=1655700 | Pro League | Central vs Morvant Caledonia United | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #297 [2026-12-13T23:00 UTC] fid=1650029 | Premier Division | Freemansville vs Old Road | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #298 [2026-12-13T23:00 UTC] fid=1654481 | Primera Nacional | Colon Santa Fe vs Deportivo Madryn | P=59.66%(主队) O2.5=33.28% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #299 [2026-12-13T23:30 UTC] fid=1654584 | Primera B | San Luis vs Antofagasta | P=39.69%(主队) O2.5=44.65% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #300 [2026-12-13T23:30 UTC] fid=1655703 | Primera A | Santa Fe vs Bucaramanga | P=47.19%(主队) O2.5=40.43% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #301 [2026-12-14T00:00 UTC] fid=1647146 | Division di Honor | Britannia vs Dakota | P=46.26%(主队) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 直接2.5大球率 O，M1严/G1/G2新 待核
+    |   #302 [2026-12-14T00:00 UTC] fid=1654430 | Liga Nacional | Antigua GFC vs Xelajú | P=64.71%(主队) O2.5=57.38% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #303 [2026-12-14T00:00 UTC] fid=1655701 | Pro League | Point Fortin vs Defence Force | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #304 [2026-12-14T02:07 UTC] fid=1654581 | Liga MX | Guadalajara Chivas vs Cruz Azul | P=42.65%(主队) O2.5=48.03% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.5 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #305 [2026-12-14T07:30 UTC] fid=1646230 | Ligue 1 | New Jack vs Maniema Union | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #306 [2026-12-14T08:30 UTC] fid=1622876 | Liga 1 | Persita vs Bhayangkara FC | P=42.68%(主队) O2.5=55.30% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #307 [2026-12-14T08:30 UTC] fid=1622877 | Liga 1 | PSIM Yogyakarta vs Arema FC | P=40.57%(主队) O2.5=54.63% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #308 [2026-12-14T09:00 UTC] fid=1634878 | National League | Thitsar Arman vs GFA | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #309 [2026-12-14T09:00 UTC] fid=1634881 | National League | Myawady vs I.S.P.E | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #310 [2026-12-14T09:00 UTC] fid=1634882 | National League | Yangon United vs Shan United | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #311 [2026-12-14T09:30 UTC] fid=1646649 | I-League | Rajasthan United vs Bengaluru United | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #312 [2026-12-14T10:00 UTC] fid=1629514 | U19 league | Gaziantep U19 vs Beşiktaş U19 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #313 [2026-12-14T10:00 UTC] fid=1654612 | Super League | Soy United vs Gucha Stars | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #314 [2026-12-14T10:30 UTC] fid=1581586 | Premier League | Van vs Alashkert | P=69.58%(客队) O2.5=58.03% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #315 [2026-12-14T10:45 UTC] fid=1650661 | Premier League U22 | Hong Kong Rangers U22 vs North District U22 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #316 [2026-12-14T11:00 UTC] fid=1565557 | Premier League | Obolon'-Brovar vs Epitsentr Dunayivtsi | P=44.63%(客队) O2.5=42.62% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.25 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #317 [2026-12-14T11:00 UTC] fid=1581581 | Premier League | Ararat-Armenia vs Ararat | P=72.72%(主队) O2.5=55.39% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #318 [2026-12-14T11:50 UTC] fid=1634482 | Division 2 | Al Safa vs Arar | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #319 [2026-12-14T11:50 UTC] fid=1634483 | Division 2 | Al Taraji vs Hetten FC | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #320 [2026-12-14T12:00 UTC] fid=1554241 | Prva Liga | Loznica vs Metalac GM | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #321 [2026-12-14T12:00 UTC] fid=1602780 | Thai League 2 | Police Tero vs Chiangmai United | P=39.97%(主队) O2.5=52.74% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.5 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #322 [2026-12-14T12:00 UTC] fid=1622878 | Liga 1 | Persib Bandung vs PSS Sleman | P=75.76%(主队) O2.5=68.30% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=3.5 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O≥68% 但缺皇冠初盘，G1 待核
+    |   #323 [2026-12-14T12:00 UTC] fid=1622879 | Liga 1 | Persik Kediri vs Persijap | P=67.24%(主队) O2.5=57.94% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=3 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #324 [2026-12-14T12:00 UTC] fid=1650662 | Premier League U22 | Hong Kong FC U22 vs Shatin U22 | P=76.47%(主队) O2.5=56.86% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #325 [2026-12-14T12:00 UTC] fid=1654611 | Super League | Equity Bank vs Mfalme | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #326 [2026-12-14T12:05 UTC] fid=1634484 | Division 2 | Al Baten vs Al Sahel | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #327 [2026-12-14T12:15 UTC] fid=1604098 | Division 1 | Al Saqer vs Al Zulfi | P=42.39%(客队) O2.5=44.71% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.25 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #328 [2026-12-14T12:15 UTC] fid=1642096 | Premier League | Tripoli SC vs Al Nejmeh | P=65.88%(客队) O2.5=49.94% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #329 [2026-12-14T12:15 UTC] fid=1642097 | Premier League | Al Ansar vs Shabab Al Ghazieh | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #330 [2026-12-14T12:20 UTC] fid=1604095 | Division 1 | Al Taee vs Al Najma | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #331 [2026-12-14T12:25 UTC] fid=1634485 | Division 2 | Afif vs Al-Wajj | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #332 [2026-12-14T12:25 UTC] fid=1634486 | Division 2 | Al Qalah vs Al Gottah | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #333 [2026-12-14T12:25 UTC] fid=1634487 | Division 2 | Al Rayan vs Al Qwarah | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #334 [2026-12-14T12:30 UTC] fid=1641377 | Premier League | Ethiopian Medhin vs Hadiya Hosaena | P=39.60%(主队) O2.5=34.28% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=1.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #335 [2026-12-14T12:30 UTC] fid=1654610 | Super League | Kiminini Combined vs Kibera Soccer | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #336 [2026-12-14T12:35 UTC] fid=1634488 | Division 2 | Al-Ain vs Mudhar Club | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #337 [2026-12-14T12:35 UTC] fid=1634489 | Division 2 | Baish vs Al Nairyah | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #338 [2026-12-14T12:45 UTC] fid=1643148 | Pro League U23 | Ajman U23 vs Khorfakkan U23 | P=66.48%(主队) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 直接2.5大球率 O，M1严/G1/G2新 待核
+    |   #339 [2026-12-14T12:45 UTC] fid=1643149 | Pro League U23 | Al Jazira U23 vs United FC U23 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #340 [2026-12-14T12:45 UTC] fid=1643150 | Pro League U23 | Al Nasr U23 vs Al Dhafra U23 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #341 [2026-12-14T12:45 UTC] fid=1643151 | Pro League U23 | Al Wahda U23 vs Ittihad Kalba U23 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #342 [2026-12-14T12:45 UTC] fid=1650663 | Premier League U22 | Eastern AA U22 vs Eastern District U22 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #343 [2026-12-14T13:00 UTC] fid=1600845 | Ligi kuu Bara | Mbeya City vs Coastal Union | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #344 [2026-12-14T13:00 UTC] fid=1601956 | Premyer Liqa | Turan vs Araz | P=68.86%(主队) O2.5=55.58% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #345 [2026-12-14T13:00 UTC] fid=1635361 | Premier League | KCCA vs Entebbe UPPC | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #346 [2026-12-14T13:00 UTC] fid=1635362 | Premier League | Kataka vs Ntugasaze | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #347 [2026-12-14T13:00 UTC] fid=1635363 | Premier League | Police vs BUL | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #348 [2026-12-14T13:00 UTC] fid=1637016 | Super League 2 | Anagennisi Karditsas vs Nestos Chrisoupolis | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #349 [2026-12-14T13:00 UTC] fid=1639679 | Persian Gulf Pro League | Sanat Naft vs Gol Gohar | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #350 [2026-12-14T13:00 UTC] fid=1646650 | I-League | Real Kashmir vs Mohammedan | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #351 [2026-12-14T13:00 UTC] fid=1655357 | Ligue 2 | AS Gabes vs US Tataouine | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #352 [2026-12-14T13:00 UTC] fid=1655358 | Ligue 2 | CS Chebba vs BS Bouhajla | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #353 [2026-12-14T13:00 UTC] fid=1655359 | Ligue 2 | Béni-Khalled vs AS Agareb | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #354 [2026-12-14T13:00 UTC] fid=1655360 | Ligue 2 | Sfax Railways vs Mégrine | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #355 [2026-12-14T13:00 UTC] fid=1655361 | Ligue 2 | AS Soliman vs EM Mahdia | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #356 [2026-12-14T13:00 UTC] fid=1655362 | Ligue 2 | Sporting Ben Arous vs M'saken | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #357 [2026-12-14T13:00 UTC] fid=1655363 | Ligue 2 | Stade Soussien vs Kerkennah | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #358 [2026-12-14T13:30 UTC] fid=1624440 | Serie D - Girone B | Chievo vs Villa Valle | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #359 [2026-12-14T13:30 UTC] fid=1649305 | Premier League | Asswehly vs Al Shomooa SC | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #360 [2026-12-14T14:00 UTC] fid=1611475 | Ligue 1 | Ben Aknoun vs MC Alger | P=44.20%(客队) O2.5=31.57% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=1.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #361 [2026-12-14T14:00 UTC] fid=1642219 | Indian Super League | Kerala Blasters vs Minerva Punjab | P=37.59%(主队) O2.5=50.88% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.5 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #362 [2026-12-14T14:00 UTC] fid=1644964 | Ligue 1 | Tanganyika vs CS Manika | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #363 [2026-12-14T14:00 UTC] fid=1646235 | Ligue 1 | Vita Club vs Etoile de Kivu | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #364 [2026-12-14T14:00 UTC] fid=1653289 | Sudani Premier League | Al Ahli Wad Medani vs Al Shabab Al Managil | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #365 [2026-12-14T14:00 UTC] fid=1653290 | Sudani Premier League | Al Rabta Kosti vs Umm Mughad | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #366 [2026-12-14T14:20 UTC] fid=1622675 | Premier League | Al Kuwait vs Al Fahaheel | P=81.77%(主队) O2.5=70.98% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=3.75 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O≥68% 但缺皇冠初盘，G1 待核
+    |   #367 [2026-12-14T14:30 UTC] fid=1645907 | Elite One | Union Abong-Mbang vs Panthère | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #368 [2026-12-14T15:00 UTC] fid=1598776 | Liga Revelação U23 | União Leiria U23 vs Sporting Braga U23 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #369 [2026-12-14T15:00 UTC] fid=1612299 | Premier League | Smouha SC vs Zamalek SC | P=41.77%(客队) O2.5=35.88% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #370 [2026-12-14T15:00 UTC] fid=1612301 | Premier League | Masr vs Petrojet | P=45.17%(主队) O2.5=42.86% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.25 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #371 [2026-12-14T15:00 UTC] fid=1628633 | NPFL | Inter Lagos vs Rivers United | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #372 [2026-12-14T15:00 UTC] fid=1628639 | NPFL | Shooting Stars vs Niger Tornadoes | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #373 [2026-12-14T15:00 UTC] fid=1631027 | Division One League | Inter Allies vs WAFA | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
+    |   #374 [2026-12-14T15:00 UTC] fid=1631042 | Division One League | Tamale City vs Sankara Nationals | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #375 [2026-12-14T15:15 UTC] fid=1601952 | Premyer Liqa | Neftchi Baku vs Imisli FK | P=69.89%(主队) O2.5=57.06% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #376 [2026-12-14T16:00 UTC] fid=1560104 | Czech Liga | Zlin vs Plzen | P=62.15%(客队) O2.5=56.27% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #377 [2026-12-14T16:00 UTC] fid=1565553 | Premier League | Karpaty vs Kryvbas KR | P=63.77%(主队) O2.5=59.62% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=3 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #378 [2026-12-14T16:00 UTC] fid=1600849 | Ligi kuu Bara | Azam vs Dodoma Jiji | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #379 [2026-12-14T16:00 UTC] fid=1632578 | National Soccer League | Police vs Gasogi United | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #380 [2026-12-14T16:00 UTC] fid=1637925 | Qatar Cup | Al Sadd vs Al-Rayyan SC | P=40.36%(主队) O2.5=69.21% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=3.75 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O≥68% 但缺皇冠初盘，G1 待核
+    |   #381 [2026-12-14T16:00 UTC] fid=1648216 | Cup | Slavia Sofia vs CSKA Sofia | P=62.90%(客队) O2.5=50.79% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.5 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #382 [2026-12-14T16:00 UTC] fid=1657013 | LFA First Division | Black Man Warrior vs Gardnersville | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #383 [2026-12-14T16:35 UTC] fid=1634799 | Premier League | Al Sahel vs Al Jahra | P=38.48%(主队) O2.5=48.82% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
+    |   #384 [2026-12-14T17:00 UTC] fid=1548579 | HNL | NK Lokomotiva Zagreb vs Dinamo Zagreb | P=74.33%(客队) O2.5=66.08% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=3.25 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O≥65% 但缺皇冠初盘，G2新 待核
+    |   #385 [2026-12-14T17:00 UTC] fid=1555227 | Liga Leumit | Bnei Yehuda vs Maccabi Bnei Raina | P=53.28%(主队) O2.5=58.43% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #386 [2026-12-14T17:00 UTC] fid=1555231 | Liga Leumit | Maccabi Herzliya vs Ironi Modi'in | P=47.45%(主队) O2.5=51.84% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.5 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #387 [2026-12-14T17:00 UTC] fid=1555232 | Liga Leumit | Maccabi Ahi Nazareth vs Hapoel Ra'anana | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #388 [2026-12-14T17:00 UTC] fid=1558303 | I Liga | Chrobry Głogów vs Stal Rzeszów | P=40.42%(主队) O2.5=53.10% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #389 [2026-12-14T17:00 UTC] fid=1584498 | Süper Lig | Gaziantep FK vs Beşiktaş | P=63.05%(客队) O2.5=62.57% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=3.25 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #390 [2026-12-14T17:00 UTC] fid=1585868 | 1. Lig | Vanspor FK vs Esenler Erokspor | P=43.48%(客队) O2.5=51.24% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.5 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #391 [2026-12-14T17:00 UTC] fid=1593184 | Frauen Bundesliga | Bayer Leverkusen W vs FC Koln W | P=47.73%(主队) O2.5=54.77% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #392 [2026-12-14T17:00 UTC] fid=1593384 | Super League 1 | Kifisia vs OFI | P=44.97%(主队) O2.5=45.63% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.25 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #393 [2026-12-14T17:00 UTC] fid=1603640 | 1. Division | Pafos vs Karmiotissa | P=80.29%(主队) O2.5=65.87% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=3.25 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O≥65% 但缺皇冠初盘，G2新 待核
+    |   #394 [2026-12-14T17:00 UTC] fid=1656693 | Premier League | Gendrim vs Police | P=37.71%(客队) O2.5=35.95% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #395 [2026-12-14T17:30 UTC] fid=1550227 | Serie A | Atalanta vs Genoa | P=52.34%(主队) O2.5=56.12% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #396 [2026-12-14T17:30 UTC] fid=1565333 | Liga I | Oţelul vs Petrolul Ploiesti | P=44.13%(主队) O2.5=49.95% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.5 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #397 [2026-12-14T18:00 UTC] fid=1553259 | Ekstraklasa | Piast Gliwice vs Zaglebie Lubin | P=44.70%(主队) O2.5=51.85% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.5 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #398 [2026-12-14T18:00 UTC] fid=1555571 | Ligat Ha'al | Hapoel Haifa vs Hapoel Beer Sheva | P=53.23%(客队) O2.5=59.43% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=3 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #399 [2026-12-14T18:00 UTC] fid=1560103 | Czech Liga | Teplice vs Sparta Praha | P=54.25%(客队) O2.5=57.03% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #400 [2026-12-14T18:00 UTC] fid=1576558 | Segunda Liga | Benfica B vs Vizela | P=45.54%(主队) O2.5=50.13% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.5 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #401 [2026-12-14T18:00 UTC] fid=1612300 | Premier League | Pyramids FC vs National Bank of Egypt | P=61.01%(主队) O2.5=52.08% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.5 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #402 [2026-12-14T18:00 UTC] fid=1612302 | Premier League | Al Ahly vs Asyut Petrol | P=77.82%(主队) O2.5=55.38% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #403 [2026-12-14T18:00 UTC] fid=1648693 | DBU Pokalen | FC Nordsjaelland vs Lyngby | P=70.35%(主队) O2.5=67.61% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=3.25 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O≥65% 但缺皇冠初盘，G2新 待核
+    |   #404 [2026-12-14T18:30 UTC] fid=1555570 | Ligat Ha'al | Beitar Jerusalem vs Hapoel Tel Aviv | P=39.53%(客队) O2.5=55.57% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #405 [2026-12-14T18:30 UTC] fid=1560297 | NB I | Ferencvarosi TC vs Puskas Academy | P=62.47%(主队) O2.5=67.65% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=3.5 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #406 [2026-12-14T18:45 UTC] fid=1576561 | Segunda Liga | Felgueiras 1932 vs Torreense | P=36.35%(客队) O2.5=47.79% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.5 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #407 [2026-12-14T19:00 UTC] fid=1551904 | Eerste Divisie | Emmen vs Helmond Sport | P=49.42%(主队) O2.5=66.71% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=3.25 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O≥65% 但缺皇冠初盘，G2新 待核
+    |   #408 [2026-12-14T19:00 UTC] fid=1551905 | Eerste Divisie | FC Volendam vs FC Eindhoven | P=53.45%(主队) O2.5=71.50% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=3.5 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O≥68% 但缺皇冠初盘，G1 待核
+    |   #409 [2026-12-14T19:00 UTC] fid=1621104 | Premier League 2 Division One | Chelsea U21 vs Wolves U21 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #410 [2026-12-14T19:00 UTC] fid=1621107 | Premier League 2 Division One | West Bromwich Albion U21 vs Brighton U21 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #411 [2026-12-14T19:00 UTC] fid=1621111 | Premier League 2 Division One | Birmingham City U21 vs Manchester City U21 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #412 [2026-12-14T19:00 UTC] fid=1621112 | Premier League 2 Division One | Blackburn Rovers U21 vs Norwich City U21 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #413 [2026-12-14T19:00 UTC] fid=1621113 | Premier League 2 Division One | AFC Bournemouth U21 vs Sunderland U21 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #414 [2026-12-14T19:00 UTC] fid=1621114 | Premier League 2 Division One | Crystal Palace U21 vs Burnley U21 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #415 [2026-12-14T19:00 UTC] fid=1621115 | Premier League 2 Division One | Derby County U21 vs Fulham U21 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #416 [2026-12-14T19:00 UTC] fid=1621116 | Premier League 2 Division One | Leeds United U21 vs Brentford U21 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #417 [2026-12-14T19:00 UTC] fid=1621117 | Premier League 2 Division One | Reading U21 vs West Ham United U21 | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #418 [2026-12-14T19:30 UTC] fid=1570062 | Segunda División | Eldense vs FC Andorra | P=36.51%(主队) O2.5=48.76% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.5 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #419 [2026-12-14T19:30 UTC] fid=1609162 | Serie C - Girone C | Barletta vs Sorrento | P=42.41%(主队) O2.5=42.01% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.25 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #420 [2026-12-14T19:45 UTC] fid=1550231 | Serie A | Juventus vs Monza | P=67.84%(主队) O2.5=55.40% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #421 [2026-12-14T19:45 UTC] fid=1552557 | Ligue 2 | Sochaux vs Montpellier | P=46.69%(客队) O2.5=47.98% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.5 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #422 [2026-12-14T19:45 UTC] fid=1585297 | National League | Barrow vs Forest Green | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #423 [2026-12-14T19:45 UTC] fid=1596067 | Non League Premier - Isthmian | Aveley vs Enfield Town | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #424 [2026-12-14T19:45 UTC] fid=1608784 | Serie C - Girone B | Latina vs Livorno | P=52.98%(主队) O2.5=46.11% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.25 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #425 [2026-12-14T19:50 UTC] fid=1656694 | Premier League | AC Douane vs Pompiers | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #426 [2026-12-14T20:00 UTC] fid=1557512 | Premier League | Hull City vs Tottenham | P=52.41%(客队) O2.5=48.91% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.5 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #427 [2026-12-14T20:00 UTC] fid=1570487 | La Liga | Espanyol vs Celta Vigo | P=36.79%(主队) O2.5=44.78% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.25 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #428 [2026-12-14T20:15 UTC] fid=1575564 | Primeira Liga | Benfica vs SC Braga | P=64.51%(主队) O2.5=61.18% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=3 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #429 [2026-12-14T20:45 UTC] fid=1576559 | Segunda Liga | Chaves vs FC Porto B | P=51.37%(主队) O2.5=51.51% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.5 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
+    |   #430 [2026-12-14T23:00 UTC] fid=1650030 | Premier Division | Hoppers vs Potters Tigers | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    |   #431 [2026-12-14T23:00 UTC] fid=1656691 | Primera División | U. Catolica vs Everton de Vina | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
+    | ========================================================================
+    | Traceback (most recent call last):
+    |   File "/home/runner/work/football_auto/football_auto/auto_runner.py", line 1328, in <module>
+    |     raise SystemExit(main())
+    |                      ^^^^^^
+    |   File "/home/runner/work/football_auto/football_auto/auto_runner.py", line 1299, in main
+    |     runner.run_active_screen(hours_ahead=args.hours_ahead, print_stdout=True)
+    |   File "/home/runner/work/football_auto/football_auto/auto_runner.py", line 1127, in run_active_screen
+    |     r_res = self.stage_report()
+    |             ^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/football_auto/football_auto/auto_runner.py", line 996, in stage_report
+    |     return generate_reports(
+    |            ^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/football_auto/football_auto/report_html.py", line 251, in generate_reports
+    |     brier_o_vals.append((float(r["m0_prop_O25"]) - y_o) ** 2)
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^
+    | ValueError: could not convert string to float: ''
+[2026-12-14 01:04:56 BJ] [STEP 4/5] auto_runner.py 完成，退出码 rc=1
+[2026-12-14 01:04:56 BJ] [STEP 5/5] 刷新研究看板 HTML (reports/dashboard_report.html & index.html)...
+[2026-12-14 01:04:56 BJ] [STEP 5/5] 看板 HTML 刷新成功 ✅
+[2026-12-14 01:04:56 BJ] ========================================================================
+[2026-12-14 01:04:56 BJ] ✅ V4.3 流水线全部完成 | 耗时 76.18s | 日志已保存: logs/v43_run_20261214_010340.log
+[2026-12-14 01:04:56 BJ] ========================================================================
