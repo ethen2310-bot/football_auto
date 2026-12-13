@@ -1,0 +1,49 @@
+name: 🎯 主动筛选比赛并打印复现日志 (Manual Screen)
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours_ahead:
+        description: "向后扫描未来多少小时的比赛（默认24小时）"
+        required: false
+        default: "24"
+        type: string
+      run_settle:
+        description: "同时检查并结算已完赛场次（true/false）"
+        required: false
+        default: "true"
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  manual-screen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install openpyxl for Chinese Excel Report
+        run: pip install --quiet openpyxl
+
+      - name: 🎯 执行主动筛选并打印完整复现日志
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          python3 auto_runner.py --screen-now --hours-ahead "${{ github.event.inputs.hours_ahead || '24' }}"
+
+      - name: Commit Reproducible Logs, Vault & Updated Dashboard
+        run: |
+          git config user.name "football-auto-bot"
+          git config user.email "football-auto-bot@users.noreply.github.com"
+          git add data/ vault/ reports/ logs/ index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "manual: active match screening & reproducible log"
+            git push
+          fi
