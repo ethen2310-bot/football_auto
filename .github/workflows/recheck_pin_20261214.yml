@@ -1,0 +1,74 @@
+name: Read-only Pinnacle audit 2026-12-14
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recheck_pin_20261214.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recheck all ten fixture IDs without changing locks
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          python -u - <<'PY'
+          import sqlite3,os,json,datetime
+          from apifootball_client import APIFootballClient,parse_odds_response_item
+          db=sqlite3.connect('file:data/football_auto.sqlite?mode=ro',uri=True)
+          api=APIFootballClient(os.environ['API_FOOTBALL_KEY'],max_daily_requests=20)
+          matches=[]
+          for fid in [1654612,1634482,1634483,1634485,1634486,1635361,1637016,1655357,1655360,1655362]:
+              home,away,ko=db.execute('select home_team,away_team,kickoff_ts from fixtures_catalog where fixture_id=?',(fid,)).fetchone()
+              matches.append([fid,home,away,ko])
+              old=db.execute("select line,home_or_over,away_or_under,captured_utc_iso,api_update_iso from odds_snapshots_raw where fixture_id=? and bookmaker='Pinnacle' and market='OU' and is_main_line=1 order by captured_utc_iso,snapshot_id",(fid,)).fetchall()
+              print('FIRST',fid,len(old),old[:1])
+              try:
+                  data=api.get('/odds',{'fixture':fid,'bookmaker':4})['response']
+                  now=datetime.datetime.now(datetime.timezone.utc).isoformat()
+                  rows=[x for item in data for x in parse_odds_response_item(item,now) if x['fixture_id']==fid and x['market']=='OU' and x['is_main_line'] and x['bookmaker']=='Pinnacle']
+                  print('FRESH',fid,now,[(r['line'],r['home_or_over'],r['away_or_under'],r['api_update_iso']) for r in rows])
+              except Exception as e: print('FAILED',fid,type(e).__name__)
+          json.dump(matches,open('matches.json','w'))
+          PY
+      - name: Check Pinnacle opening history including started matches
+        run: |
+          python -m pip install -q git+https://github.com/jordantete/OddsHarvester.git@9ce345646026a0c1f0fd2d71f4b2396c4b107aca
+          python -m playwright install chromium
+          python -u - <<'PY'
+          import json,time
+          from odds_harvester_fallback import call,team,stamp,name
+          matches=json.load(open('matches.json'))
+          links=call(['-d','20261214','--links-only','--include-started'],90)
+          print('LISTED',len(links))
+          batch={}
+          for fid,h,a,ko in matches:
+              urls=[]
+              for x in links:
+                  url=x.get('match_link','')
+                  if not url.startswith('https://www.oddsportal.com/football/'): continue
+                  parts=set(name(url).split())
+                  if all((set(team(t).split())-{'al','united','sc','fc','as','us','club','city'})&parts for t in [h,a]): urls.append(url)
+              print('DISCOVERY',fid,urls[:2])
+              if len(urls)==1: batch[urls[0]]=(fid,h,a,ko)
+          if batch:
+              records=call(['--match-link',','.join(batch),'--market','over_under','--target-bookmaker','Pinnacle','--odds-history','--concurrency','1'],460)
+              for x in records:
+                  for url,(fid,h,a,ko) in batch.items():
+                      if (team(h),team(a),ko)!=(team(x['home_team']),team(x['away_team']),stamp(x['match_date'])): continue
+                      for key,rows in x.items():
+                          if not key.startswith('over_under_'): continue
+                          for r in rows:
+                              if r.get('bookmaker_name')!='Pinnacle' or r.get('period')!='FullTime': continue
+                              legs=[v.get('opening_odds') for v in r.get('odds_history_data',[])]
+                              if len(legs)==2 and all(v and v.get('odds',0)>1 and stamp(v['timestamp'])<min(ko,time.time()) for v in legs): print('HISTORY',fid,key,legs,url)
+          PY
