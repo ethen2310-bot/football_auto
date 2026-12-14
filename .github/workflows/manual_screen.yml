@@ -17,6 +17,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: football-auto-main
+  cancel-in-progress: false
+
 jobs:
   manual-screen:
     runs-on: ubuntu-latest
@@ -50,5 +54,6 @@ jobs:
           git add data/ vault/ reports/ logs/ index.html
           if ! git diff --cached --quiet; then
             git commit -m "manual: v4.3 active match screening & step-by-step log"
+            git pull --rebase -X theirs origin main || true
             git push
           fi

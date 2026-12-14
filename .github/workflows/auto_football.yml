@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: football-auto-main
+  cancel-in-progress: false
+
 jobs:
   run-pipeline:
     runs-on: ubuntu-latest
@@ -38,5 +42,6 @@ jobs:
           git add data/ vault/ reports/ logs/ index.html
           if ! git diff --cached --quiet; then
             git commit -m "auto: v4.3 sync odds, lock pre-match signals & logs"
+            git pull --rebase -X theirs origin main || true
             git push
           fi
