@@ -343,6 +343,13 @@ def generate_reports(
         count=sum(r.get("blocker")==code for r in radar_rows)
         if count:
             cause_buttons+=f"""<button class="f-btn" onclick="setRadarFilter('{code}', this)">{label} ({count})</button>"""
+    web_badge='网页补采暂无近期记录'
+    try:
+        status=json.loads((Path(db_path).parent/'harvest_status.json').read_text('utf8'))
+        if 0<=datetime.now(BJ_TZ).timestamp()-status['ts']<7200:
+            web_badge=f"网页补采 · 目标 {int(status['targets'])} · 链接 {int(status['matched'])} · 新证据 {int(status['records'])}"
+    except (TypeError,ValueError,OSError,KeyError):
+        pass
     radar_total = len(radar_rows)
     radar_ns = sum(r.get("status_short") == "NS" for r in radar_rows)
     radar_bets = sum(1 for r in radar_rows if "可下注" in (r.get("bet_signal") or "") or "预命中" in (r.get("bet_signal") or ""))
@@ -526,7 +533,7 @@ def generate_reports(
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>足球量化全自动研究看板 V4.6.3</title>
+<title>足球量化全自动研究看板 V4.7</title>
 <style>
   :root {{
     --bg: #0b1120;
@@ -702,9 +709,10 @@ def generate_reports(
   <header>
     <div class="brand">
       <h1>⚽ 足球量化全自动研究看板</h1>
-      <span class="ver">V4.6.3 · API-Football v3</span>
+      <span class="ver">V4.7 · API-Football + OddsHarvester</span>
     </div>
     <div class="status-bar">
+      <span class="status-pill">{_esc(web_badge)}</span>
       <span class="status-pill"><span class="dot"></span>赛程快照：{_esc(last_sync_bj)}</span>
       <span class="status-pill">API 今日剩余：<b>{_esc(api_rem_str)}</b></span>
       <span class="status-pill">{_esc(v41_badge_txt)}</span>

@@ -40,11 +40,11 @@ from openpyxl.utils import get_column_letter
 
 USER_AGENT = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
 BJ_TZ = timezone(timedelta(hours=8))
-SCRIPT_VERSION = "V4.6"
+SCRIPT_VERSION = "V4.7"
 MODEL_VERSION = "V1.0_FROZEN"
 PROB_ENGINE_VERSION = "M0_V1.1"
 RULE_ENGINE_VERSION = "STRICT4_G3P2_V1.5"
-DB_SCHEMA_VERSION = "V4.6"
+DB_SCHEMA_VERSION = "V4.7"
 
 EURO_LEAGUES = [
     "E0", "E1", "E2", "E3", "EC",
@@ -543,6 +543,7 @@ def load_oddsportal_json(
         m0_1x2: Dict[str, Tuple[float, float, float]] = {}
         m0_ou25: Dict[str, Tuple[float, float]] = {}
         gver: Dict[str, Tuple[bool, str]] = {}
+        group_quote_utc: Dict[str, str] = {}
 
         # 1. 1X2 market
         for row in (item.get("1x2_market") or []):
@@ -554,9 +555,11 @@ def load_oddsportal_json(
                 if bm == "Bet365":
                     groups["B365_1X2"] = {"B365H": o1, "B365D": ox, "B365A": o2}
 
-        # 2. Over/Under 2.5 & Pinnacle Main O/U
+        # 2. Over/Under 2.5 & Pinnacle / Crown Main O/U
         pin_ou_cands: Dict[float, Dict[str, float]] = {}
+        crown_ou_cands: Dict[float, Dict[str, float]] = {}
         pin_ou_has_open = False
+        crown_ou_has_open = False
         for key, rows in item.items():
             if not key.startswith("over_under_") or not isinstance(rows, list):
                 continue
@@ -576,17 +579,29 @@ def load_oddsportal_json(
                     m0_ou25[bm] = (ov, un)
                     if bm == "Bet365":
                         groups["B365_OU25"] = {"B365>2.5": ov, "B365<2.5": un}
-                if bm == "Pinnacle":
+                if bm == "Pinnacle" or bm_raw in ("crown",):
+                    is_crown_bm = bm_raw in ("crown",)
                     # 若包含 --odds-history 且存在 opening_odds，优先取真实初盘
                     oh = row.get("odds_history_data")
+                    got_open = False
                     if isinstance(oh, list) and len(oh) >= 2:
                         op0 = oh[0].get("opening_odds") if isinstance(oh[0], dict) else None
                         op1 = oh[1].get("opening_odds") if isinstance(oh[1], dict) else None
+                        if isinstance(op0,dict): op0=op0.get("odds")
+                        if isinstance(op1,dict): op1=op1.get("odds")
                         if _is_valid_odd(op0) and _is_valid_odd(op1):
-                            pin_ou_cands[t_val] = {"Over": float(op0), "Under": float(op1)}
-                            pin_ou_has_open = True
-                            continue
-                    pin_ou_cands[t_val] = {"Over": ov, "Under": un}
+                            if is_crown_bm:
+                                crown_ou_cands[t_val] = {"Over": float(op0), "Under": float(op1)}
+                                crown_ou_has_open = True
+                            else:
+                                pin_ou_cands[t_val] = {"Over": float(op0), "Under": float(op1)}
+                                pin_ou_has_open = True
+                            got_open = True
+                    if not got_open:
+                        if is_crown_bm:
+                            crown_ou_cands[t_val] = {"Over": ov, "Under": un}
+                        else:
+                            pin_ou_cands[t_val] = {"Over": ov, "Under": un}
 
         pin_main_ou = _select_main_line(pin_ou_cands, "Over", "Under")
         if pin_main_ou:
@@ -597,9 +612,21 @@ def load_oddsportal_json(
             }
             gver["pin_init_ou_verified"] = (pin_ou_has_open, "OddsPortal(--odds-history初盘)" if pin_ou_has_open else "OddsPortal实时盘(待连续监控)")
 
-        # 3. Asian Handicap (Bet365 + Pinnacle)
+        crown_main_ou = _select_main_line(crown_ou_cands, "Over", "Under")
+        if crown_main_ou:
+            groups["CROWN_INIT_OU"] = {
+                "CROWN_INIT_T": crown_main_ou[0],
+                "CROWN_INIT_OVER": crown_main_ou[1],
+                "CROWN_INIT_UNDER": crown_main_ou[2],
+            }
+            gver["crown_init_ou_verified"] = (crown_ou_has_open, "OddsPortal(--odds-history初盘)" if crown_ou_has_open else "OddsPortal实时盘(待连续监控)")
+
+        # 3. Asian Handicap (Bet365 + Pinnacle + Crown)
         b365_ah_cands: Dict[float, Dict[str, float]] = {}
         pin_ah_cands: Dict[float, Dict[str, float]] = {}
+        crown_ah_cands: Dict[float, Dict[str, float]] = {}
+        pin_ah_has_open = False
+        crown_ah_has_open = False
         for key, rows in item.items():
             if not key.startswith("asian_handicap_") or not isinstance(rows, list):
                 continue
@@ -612,13 +639,32 @@ def load_oddsportal_json(
             for row in rows:
                 bm_raw = str(row.get("bookmaker_name") or "").strip().lower()
                 bm = ODDSPORTAL_M0_ALIASES.get(bm_raw)
-                oh, oa = _to_float(row.get("1") or row.get("home")), _to_float(row.get("2") or row.get("away"))
+                oh, oa = _to_float(row.get("team1_handicap") or row.get("1") or row.get("home")), _to_float(row.get("team2_handicap") or row.get("2") or row.get("away"))
                 if not (_is_valid_odd(oh) and _is_valid_odd(oa)):
                     continue
+                oh_hist = row.get("odds_history_data")
+                op_h = op_a = None
+                if isinstance(oh_hist, list) and len(oh_hist) >= 2:
+                    t0 = oh_hist[0].get("opening_odds") if isinstance(oh_hist[0], dict) else None
+                    t1 = oh_hist[1].get("opening_odds") if isinstance(oh_hist[1], dict) else None
+                    if isinstance(t0,dict): t0=t0.get("odds")
+                    if isinstance(t1,dict): t1=t1.get("odds")
+                    if _is_valid_odd(t0) and _is_valid_odd(t1):
+                        op_h, op_a = float(t0), float(t1)
                 if bm == "Bet365":
                     b365_ah_cands[h_val] = {"Home": oh, "Away": oa}
                 elif bm == "Pinnacle":
-                    pin_ah_cands[h_val] = {"Home": oh, "Away": oa}
+                    if op_h and op_a:
+                        pin_ah_cands[h_val] = {"Home": op_h, "Away": op_a}
+                        pin_ah_has_open = True
+                    else:
+                        pin_ah_cands[h_val] = {"Home": oh, "Away": oa}
+                elif bm_raw in ("crown",):
+                    if op_h and op_a:
+                        crown_ah_cands[h_val] = {"Home": op_h, "Away": op_a}
+                        crown_ah_has_open = True
+                    else:
+                        crown_ah_cands[h_val] = {"Home": oh, "Away": oa}
 
         b365_main_ah = _select_main_line(b365_ah_cands, "Home", "Away")
         if b365_main_ah:
@@ -626,6 +672,12 @@ def load_oddsportal_json(
         pin_main_ah = _select_main_line(pin_ah_cands, "Home", "Away")
         if pin_main_ah:
             groups["PIN_OPEN_AH"] = {"PIN_OPEN_AH": pin_main_ah[0], "PIN_OPEN_AHH": pin_main_ah[1], "PIN_OPEN_AHA": pin_main_ah[2]}
+            if pin_ah_has_open:
+                gver["pin_init_ah_verified"] = (True, "OddsPortal(--odds-history初盘)")
+        crown_main_ah = _select_main_line(crown_ah_cands, "Home", "Away")
+        if crown_main_ah:
+            groups["CROWN_INIT_AH"] = {"CROWN_INIT_H": crown_main_ah[0], "CROWN_INIT_AHH": crown_main_ah[1], "CROWN_INIT_AHA": crown_main_ah[2]}
+            gver["crown_init_ah_verified"] = (crown_ah_has_open, "OddsPortal(--odds-history初盘)" if crown_ah_has_open else "OddsPortal实时盘(待连续监控)")
 
         if not groups and not m0_1x2 and not m0_ou25:
             continue
@@ -828,6 +880,7 @@ def _parse_apifb_bookmakers_atomic(item: Dict[str, Any], phase: str = "OPEN") ->
     bm_aliases = {
         "bet365": "Bet365", "betvictor": "BetVictor", "interwetten": "Interwetten",
         "ladbrokes": "Ladbrokes", "pinnacle": "Pinnacle", "william hill": "William Hill",
+        "crown": "Crown",
     }
     groups: Dict[str, Dict[str, Any]] = {}
     m0_1x2: Dict[str, Tuple[float, float, float]] = {}
@@ -905,6 +958,17 @@ def _parse_apifb_bookmakers_atomic(item: Dict[str, Any], phase: str = "OPEN") ->
             if main_ah:
                 ks = ("AHh", "B365AHH", "B365AHA") if phase == "OPEN" else ("AHCh", "B365CAHH", "B365CAHA")
                 groups[f"B365_{phase}_AH"] = {ks[0]: main_ah[0], ks[1]: main_ah[1], ks[2]: main_ah[2]}
+        elif canon_bm == "Crown":
+            main_ou = _select_main_line(ou_lines, "over", "under")
+            if main_ou:
+                ks = ("CROWN_INIT_T", "CROWN_INIT_OVER", "CROWN_INIT_UNDER") if phase == "OPEN" else ("CROWN_T15_T", "CROWN_T15_OVER", "CROWN_T15_UNDER")
+                gkey = "CROWN_INIT_OU" if phase == "OPEN" else "CROWN_T15_OU"
+                groups[gkey] = {ks[0]: main_ou[0], ks[1]: main_ou[1], ks[2]: main_ou[2]}
+            main_ah = _select_main_line(ah_lines, "home", "away")
+            if main_ah:
+                ks = ("CROWN_INIT_H", "CROWN_INIT_AHH", "CROWN_INIT_AHA") if phase == "OPEN" else ("CROWN_T15_H", "CROWN_T15_AHH", "CROWN_T15_AHA")
+                gkey = "CROWN_INIT_AH" if phase == "OPEN" else "CROWN_T15_AH"
+                groups[gkey] = {ks[0]: main_ah[0], ks[1]: main_ah[1], ks[2]: main_ah[2]}
     return groups, m0_1x2, m0_ou25
 
 
@@ -1237,6 +1301,15 @@ def _parse_oddspapi_odds_payload_v46(
                 k_h, k_o, k_a = ("PIN_OPEN_AH", "PIN_OPEN_AHH", "PIN_OPEN_AHA") if phase == "OPEN" else ("PIN_CLOSE_AH", "PIN_CLOSE_AHH", "PIN_CLOSE_AHA")
                 gkey = "PIN_OPEN_AH" if phase == "OPEN" else "PIN_CLOSE_AH"
                 _set_g(gkey, {k_h: main_ah[0], k_o: main_ah[1], k_a: main_ah[2]}, "AH")
+        elif slug in ("crown",):
+            if main_ah:
+                k_h, k_o, k_a = ("CROWN_INIT_H", "CROWN_INIT_AHH", "CROWN_INIT_AHA") if phase == "OPEN" else ("CROWN_T15_H", "CROWN_T15_AHH", "CROWN_T15_AHA")
+                gkey = "CROWN_INIT_AH" if phase == "OPEN" else "CROWN_T15_AH"
+                _set_g(gkey, {k_h: main_ah[0], k_o: main_ah[1], k_a: main_ah[2]}, "AH")
+            if main_ou:
+                k_t, k_o, k_u = ("CROWN_INIT_T", "CROWN_INIT_OVER", "CROWN_INIT_UNDER") if phase == "OPEN" else ("CROWN_T15_T", "CROWN_T15_OVER", "CROWN_T15_UNDER")
+                gkey = "CROWN_INIT_OU" if phase == "OPEN" else "CROWN_T15_OU"
+                _set_g(gkey, {k_t: main_ou[0], k_o: main_ou[1], k_u: main_ou[2]}, "MAIN_OU")
         elif slug == "singbet":
             if main_ah:
                 k_h, k_o, k_a = ("SINGBET_INIT_H", "SINGBET_INIT_AHH", "SINGBET_INIT_AHA") if phase == "OPEN" else ("SINGBET_T15_H", "SINGBET_T15_AHH", "SINGBET_T15_AHA")
@@ -1267,6 +1340,292 @@ def _parse_oddspapi_odds_payload(
 ) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Tuple[float, float, float]], Dict[str, Tuple[float, float]], str]:
     groups, m0_1x2, m0_ou25, ts, _ = _parse_oddspapi_odds_payload_detailed(odds_json, markets_meta, phase=phase)
     return groups, m0_1x2, m0_ou25, ts
+
+
+def _oddspapi_parse_historical_opening(
+    hist_json: Dict[str, Any],
+    markets_meta: Dict[str, Dict[str, Any]],
+) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Tuple[float, float, float]], Dict[str, Tuple[float, float]], Dict[str, str]]:
+    """[V4.7] 从 OddsPapi /v4/historical-odds 提取各公司最早(createdAt最小)真实初盘。"""
+    groups: Dict[str, Dict[str, Any]] = {}
+    m0_1x2: Dict[str, Tuple[float, float, float]] = {}
+    m0_ou25: Dict[str, Tuple[float, float]] = {}
+    open_ts_map: Dict[str, str] = {}
+    bms = hist_json.get("bookmakers") or {}
+
+    def _earliest_entry(entries: Any) -> Optional[Tuple[datetime, float, str, bool]]:
+        if not isinstance(entries, list):
+            return None
+        best_dt: Optional[datetime] = None
+        best_val: Optional[Tuple[datetime, float, str, bool]] = None
+        for ent in entries:
+            if not isinstance(ent, dict):
+                continue
+            pr = _to_float(ent.get("price"))
+            if not pr or pr <= 1.0:
+                continue
+            dt = _parse_iso_utc(str(ent.get("createdAt") or ent.get("bookmakerChangedAt") or ent.get("changedAt") or ""))
+            if dt is None:
+                continue
+            if best_dt is None or dt < best_dt:
+                best_dt = dt
+                best_val = (dt, pr, str(ent.get("bookmakerOutcomeId") or "").lower(), bool(ent.get("mainLine")))
+        return best_val
+
+    for raw_slug, bobj in bms.items():
+        if not isinstance(bobj, dict):
+            continue
+        slug = raw_slug.split("+", 1)[0].lower()
+        mkts = bobj.get("markets") or {}
+
+        # 1X2 (101)
+        m101 = mkts.get("101")
+        if isinstance(m101, dict):
+            oc = m101.get("outcomes") or {}
+            legs = []
+            dts = []
+            for oid in ("101", "102", "103"):
+                e = _earliest_entry((oc.get(oid) or {}).get("players", {}).get("0"))
+                if e:
+                    legs.append(e[1])
+                    dts.append(e[0])
+            if len(legs) == 3:
+                t_s = min(dts).strftime("%Y-%m-%dT%H:%M:%SZ")
+                if slug in ODDSPAPI_M0_MAP:
+                    m0_1x2[ODDSPAPI_M0_MAP[slug]] = (legs[0], legs[1], legs[2])
+                if slug == "pinnacle":
+                    groups["PIN_OPEN_1X2"] = {"PIN_OPEN_H": legs[0], "PIN_OPEN_D": legs[1], "PIN_OPEN_A": legs[2]}
+                    open_ts_map["PIN_OPEN_1X2"] = t_s
+                elif slug == "bet365":
+                    groups["B365_1X2"] = {"B365H": legs[0], "B365D": legs[1], "B365A": legs[2]}
+                    open_ts_map["B365_1X2"] = t_s
+
+        # OU & AH full-time earliest legs
+        ou_cands: List[Tuple[bool, float, float, float, float, str]] = []
+        ah_cands: List[Tuple[bool, float, float, float, float, str]] = []
+        for mid, mobj in mkts.items():
+            if not isinstance(mobj, dict):
+                continue
+            meta = markets_meta.get(str(mid), {})
+            mname = str(meta.get("marketName") or "").lower()
+            oc = mobj.get("outcomes") or {}
+            if len(oc) != 2:
+                continue
+            sides: List[Tuple[str, float, bool, Optional[float], str]] = []
+            for oid, oobj in oc.items():
+                e = _earliest_entry((oobj.get("players") or {}).get("0"))
+                if not e:
+                    continue
+                boid = e[2]
+                oname = ""
+                for mo in (meta.get("outcomes") or []):
+                    if str(mo.get("outcomeId")) == str(oid):
+                        oname = str(mo.get("outcomeName") or "").lower()
+                        break
+                lv = _to_float(meta.get("handicap"))
+                if lv is None and "/" in boid:
+                    lv = _to_float(boid.split("/", 1)[0])
+                sides.append((f"{boid} {oname}".strip(), e[1], e[3], lv, e[0].strftime("%Y-%m-%dT%H:%M:%SZ")))
+            if len(sides) != 2:
+                continue
+            if _oddspapi_is_ft_ou_market(str(mid), mname, sides):
+                ov_s = next((s for s in sides if "over" in s[0] or "大" in s[0]), None)
+                un_s = next((s for s in sides if "under" in s[0] or "小" in s[0]), None)
+                if ov_s and un_s and ov_s[3] is not None and 0.5 <= ov_s[3] <= 6.5:
+                    t_min, _ = _dt_utc_pair([ov_s[4], un_s[4]])
+                    ou_cands.append((ov_s[2] or un_s[2], abs(ov_s[1] - un_s[1]), ov_s[3], ov_s[1], un_s[1], t_min))
+                    if abs(ov_s[3] - 2.5) < 1e-6 and slug in ODDSPAPI_M0_MAP:
+                        m0_ou25[ODDSPAPI_M0_MAP[slug]] = (ov_s[1], un_s[1])
+            elif _oddspapi_is_ft_ah_market(mname, sides):
+                hm_s = next((s for s in sides if "home" in s[0] or "1" == s[0]), None)
+                aw_s = next((s for s in sides if "away" in s[0] or "2" == s[0]), None)
+                if hm_s and aw_s and hm_s[3] is not None:
+                    t_min, _ = _dt_utc_pair([hm_s[4], aw_s[4]])
+                    ah_cands.append((hm_s[2] or aw_s[2], abs(hm_s[1] - aw_s[1]), hm_s[3], hm_s[1], aw_s[1], t_min))
+
+        if ou_cands:
+            ou_cands.sort(key=lambda x: (0 if x[0] else 1, x[1]))
+            _, _, tl, ov_p, un_p, t_ou = ou_cands[0]
+            if slug == "pinnacle":
+                groups["PIN_OPEN_MAIN_OU"] = {"PIN_MAIN_OU_LINE": tl, "PIN_MAIN_OU_OVER": ov_p, "PIN_MAIN_OU_UNDER": un_p}
+                open_ts_map["PIN_OPEN_MAIN_OU"] = t_ou
+            elif slug in ("crown",):
+                groups["CROWN_INIT_OU"] = {"CROWN_INIT_T": tl, "CROWN_INIT_OVER": ov_p, "CROWN_INIT_UNDER": un_p}
+                open_ts_map["CROWN_INIT_OU"] = t_ou
+            elif slug == "singbet":
+                groups["SINGBET_INIT_OU"] = {"SINGBET_INIT_T": tl, "SINGBET_INIT_OVER": ov_p, "SINGBET_INIT_UNDER": un_p}
+                open_ts_map["SINGBET_INIT_OU"] = t_ou
+
+        if ah_cands:
+            ah_cands.sort(key=lambda x: (0 if x[0] else 1, x[1]))
+            _, _, hl, hm_p, aw_p, t_ah = ah_cands[0]
+            if slug == "pinnacle":
+                groups["PIN_OPEN_AH"] = {"PIN_OPEN_AH": hl, "PIN_OPEN_AHH": hm_p, "PIN_OPEN_AHA": aw_p}
+                open_ts_map["PIN_OPEN_AH"] = t_ah
+            elif slug in ("crown",):
+                groups["CROWN_INIT_AH"] = {"CROWN_INIT_H": hl, "CROWN_INIT_AHH": hm_p, "CROWN_INIT_AHA": aw_p}
+                open_ts_map["CROWN_INIT_AH"] = t_ah
+            elif slug == "singbet":
+                groups["SINGBET_INIT_AH"] = {"SINGBET_INIT_H": hl, "SINGBET_INIT_AHH": hm_p, "SINGBET_INIT_AHA": aw_p}
+                open_ts_map["SINGBET_INIT_AH"] = t_ah
+
+    return groups, m0_1x2, m0_ou25, open_ts_map
+
+
+def _oddspapi_fetch_historical_opening(
+    api_key: str,
+    fixture_id: str,
+    markets_meta: Dict[str, Dict[str, Any]],
+    bookmakers: str = "pinnacle,crown,singbet",
+) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Tuple[float, float, float]], Dict[str, Tuple[float, float]], Dict[str, str]]:
+    """[V4.7] 免费调用 OddsPapi /v4/historical-odds（0额度消耗）获取真实历史初盘；若套餐受限则静默回退。"""
+    try:
+        hist_json, _ = _oddspapi_get("historical-odds", {"fixtureId": fixture_id, "bookmakers": bookmakers}, api_key)
+    except Exception:
+        return {}, {}, {}, {}
+    if not isinstance(hist_json, dict):
+        return {}, {}, {}, {}
+    return _oddspapi_parse_historical_opening(hist_json, markets_meta)
+
+
+def _parse_oddsapi_io_event_odds(
+    ev_json: Dict[str, Any],
+) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Tuple[float, float, float]], str]:
+    """[V4.7] 解析 Odds-API.io 单场返回的 Crown / Pinnacle 盘口，提取 CROWN_INIT_AH/OU 与 PIN_OPEN_AH/MAIN_OU。"""
+    groups: Dict[str, Dict[str, Any]] = {}
+    m0_1x2: Dict[str, Tuple[float, float, float]] = {}
+    bms = ev_json.get("bookmakers") or {}
+    latest_upd = ""
+
+    for bm_name, mkt_list in bms.items():
+        bn = str(bm_name or "").strip().lower()
+        if not isinstance(mkt_list, list):
+            continue
+        is_crown = bn in ("crown",)
+        is_pin = bn == "pinnacle"
+        if not (is_crown or is_pin):
+            continue
+        for m in mkt_list:
+            if not isinstance(m, dict):
+                continue
+            mn = str(m.get("name") or "").strip().lower()
+            upd = str(m.get("updatedAt") or "")
+            if upd and upd > latest_upd:
+                latest_upd = upd
+            if any(bad in mn for bad in ("ht", "half", "1h", "2h", "corner", "card", "team")):
+                continue
+            odds_arr = m.get("odds") or []
+            if not isinstance(odds_arr, list) or not odds_arr:
+                continue
+            q0 = odds_arr[0] if isinstance(odds_arr[0], dict) else {}
+            if mn in ("ml", "moneyline", "1x2"):
+                h, d, a = _to_float(q0.get("home")), _to_float(q0.get("draw")), _to_float(q0.get("away"))
+                if h and d and a and h > 1.0 and d > 1.0 and a > 1.0 and is_pin:
+                    m0_1x2["Pinnacle"] = (h, d, a)
+                    groups["PIN_OPEN_1X2"] = {"PIN_OPEN_H": h, "PIN_OPEN_D": d, "PIN_OPEN_A": a}
+            elif mn in ("spread", "asian handicap", "handicap"):
+                lv = _to_float(q0.get("hdp"))
+                ho, ao = _to_float(q0.get("home")), _to_float(q0.get("away"))
+                if lv is not None and ho and ao and ho > 1.0 and ao > 1.0:
+                    if is_crown:
+                        groups["CROWN_INIT_AH"] = {"CROWN_INIT_H": lv, "CROWN_INIT_AHH": ho, "CROWN_INIT_AHA": ao}
+                    elif is_pin:
+                        groups["PIN_OPEN_AH"] = {"PIN_OPEN_AH": lv, "PIN_OPEN_AHH": ho, "PIN_OPEN_AHA": ao}
+            elif mn in ("totals", "over/under", "total goals"):
+                lv = _to_float(q0.get("hdp"))
+                ov, un = _to_float(q0.get("over")), _to_float(q0.get("under"))
+                if lv is not None and 0.5 <= lv <= 6.5 and ov and un and ov > 1.0 and un > 1.0:
+                    if is_crown:
+                        groups["CROWN_INIT_OU"] = {"CROWN_INIT_T": lv, "CROWN_INIT_OVER": ov, "CROWN_INIT_UNDER": un}
+                    elif is_pin:
+                        groups["PIN_OPEN_MAIN_OU"] = {"PIN_MAIN_OU_LINE": lv, "PIN_MAIN_OU_OVER": ov, "PIN_MAIN_OU_UNDER": un}
+    return groups, m0_1x2, latest_upd
+
+
+def fetch_oddsapi_io_crown_prematch(
+    api_key: str,
+    xl_rows: List[Dict[str, Any]],
+    cn_to_en: Dict[str, str],
+    time_tolerance_hours: float = 12.0,
+    min_opening_lead_hours: float = 12.0,
+) -> List[Dict[str, Any]]:
+    """[V4.7] 可选皇冠+平博直连源 (Odds-API.io)：仅当配置 ODDS_API_IO_KEY 时自动拉取 Crown + Pinnacle 赛前初盘。"""
+    if not api_key:
+        return []
+    base = "https://api.odds-api.io/v3"
+    try:
+        url = f"{base}/events?{urllib.parse.urlencode({'apiKey': api_key, 'sport': 'football'})}"
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            ev_list = json.loads(r.read().decode("utf-8"))
+    except Exception as exc:
+        print(f"  [WARN] Odds-API.io /events 拉取失败: {exc}", file=sys.stderr)
+        return []
+    if not isinstance(ev_list, list):
+        return []
+
+    fx_by_pair: Dict[Tuple[str, str], List[Dict[str, Any]]] = defaultdict(list)
+    for ev in ev_list:
+        h, a = str(ev.get("home") or ""), str(ev.get("away") or "")
+        ko_s = str(ev.get("date") or "")
+        if not (h and a and ko_s):
+            continue
+        ko_utc = _parse_iso_utc(ko_s)
+        if ko_utc is None:
+            continue
+        bj_dt = ko_utc.astimezone(BJ_TZ).replace(tzinfo=None)
+        fx_by_pair[(h.lower(), a.lower())].append({
+            "id": ev.get("id"), "home": h, "away": a, "lg": str((ev.get("league") or {}).get("name") or ""),
+            "ko_utc": ko_utc, "bj_dt": bj_dt, "bj_key": bj_dt.strftime("%Y-%m-%d %H:%M"),
+        })
+
+    records: List[Dict[str, Any]] = []
+    seen_ids = set()
+    for x in xl_rows:
+        if x["phase"] == "已完赛":
+            continue
+        en_h, en_a = cn_to_en.get(x["ch_h_clean"]), cn_to_en.get(x["ch_a_clean"])
+        cands = fx_by_pair.get((en_h.lower(), en_a.lower()), []) if (en_h and en_a) else []
+        best = None
+        best_dh = 1e9
+        for c in cands:
+            if x["bj_dt"]:
+                dh = abs((c["bj_dt"] - x["bj_dt"]).total_seconds()) / 3600.0
+                if dh <= time_tolerance_hours and dh < best_dh:
+                    best, best_dh = c, dh
+        if not best or best["id"] in seen_ids:
+            continue
+        seen_ids.add(best["id"])
+        try:
+            u2 = f"{base}/odds?{urllib.parse.urlencode({'apiKey': api_key, 'eventId': best['id'], 'bookmakers': 'Crown,Pinnacle'})}"
+            req2 = urllib.request.Request(u2, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req2, timeout=25) as r2:
+                raw_b = r2.read()
+                ev_odds = json.loads(raw_b.decode("utf-8"))
+        except Exception:
+            continue
+        dl_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        groups, m0_1x2, upd_iso = _parse_oddsapi_io_event_odds(ev_odds)
+        if not groups:
+            continue
+        gver: Dict[str, Tuple[bool, str]] = {}
+        upd_dt = _parse_iso_utc(upd_iso)
+        lead_h = ((best["ko_utc"] - upd_dt).total_seconds() / 3600.0) if upd_dt else 0.0
+        is_early = lead_h >= min_opening_lead_hours
+        for gk, vk in [("CROWN_INIT_AH", "crown_init_ah_verified"), ("CROWN_INIT_OU", "crown_init_ou_verified"),
+                       ("PIN_OPEN_MAIN_OU", "pin_init_ou_verified"), ("PIN_OPEN_AH", "pin_init_ah_verified")]:
+            if gk in groups:
+                gver[vk] = (is_early, f"{'B级早盘' if is_early else 'C级存量'}(Odds-API.io:{lead_h:.1f}h)")
+        records.append({
+            "kind": "oddsapi_io_prematch", "is_prematch": True, "is_euro": True, "code": best["lg"],
+            "date": best["bj_dt"].strftime("%Y-%m-%d"), "bj_dt": best["bj_dt"], "bj_key": best["bj_key"],
+            "home": best["home"], "away": best["away"], "score": None,
+            "groups": groups, "group_verifications": gver, "m0_1x2": m0_1x2, "m0_ou25": {},
+            "source_file": f"oddsapi_io:v3:{best['id']}", "file_sha256": _sha256_bytes(raw_b),
+            "cache_status": "FRESH_DOWNLOAD", "downloaded_utc": dl_iso, "provider_quote_utc": upd_iso or dl_iso,
+            "meta": {"source_tag": "OddsAPI-io:Crown+Pin", "provider_quote_utc": upd_iso or dl_iso, "downloaded_utc": dl_iso},
+        })
+    return records
 
 
 def fetch_oddspapi_prematch(
@@ -1355,7 +1714,7 @@ def fetch_oddspapi_prematch(
             op_fixture_status[pk] = "PENDING_REQUEST"
 
     records: List[Dict[str, Any]] = []
-    books_param = "pinnacle,singbet,bet365,williamhill,ladbrokes,betvictor,interwetten"
+    books_param = "pinnacle,crown,singbet,bet365,williamhill,ladbrokes,betvictor,interwetten"
     for fid, fmeta in target_fids.items():
         time.sleep(0.55)
         pk = op_pair_by_fid.get(fid, (fmeta["home"].lower(), fmeta["away"].lower()))
@@ -1379,17 +1738,28 @@ def fetch_oddspapi_prematch(
         dl_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         sha = _sha256_bytes(raw_bytes)
         groups, m0_1x2, m0_ou25, quote_iso, group_quote_utc = _parse_oddspapi_odds_payload_detailed(odds_json, markets_meta, phase="OPEN")
+        # [V4.7] 尝试用免费 /v4/historical-odds (0额度消耗) 补齐皇冠+平博最早历史初盘
+        time.sleep(3.05)
+        h_groups, h_m0_1x2, h_m0_ou25, h_ts_map = _oddspapi_fetch_historical_opening(api_key, fid, markets_meta)
+        for hk, hv in h_groups.items():
+            groups[hk] = hv
+        for bmk, mv in h_m0_1x2.items():
+            m0_1x2[bmk] = mv
+        for bmk, mv in h_m0_ou25.items():
+            m0_ou25[bmk] = mv
         if not groups and not m0_1x2 and not m0_ou25:
             op_fixture_status[pk] = "SUCCESS_NO_MARKET"
             continue
         op_fixture_status[pk] = "SUCCESS_WITH_ODDS"
-        q_dt = _parse_iso_utc(quote_iso)
-        # [V3.5 修正] 实时 /v4/odds 接口仅代表当前盘，默认 C 级；需由连续监控升级为 B 级首次可见盘，或由 /historical-odds 首条快照核验为 A 级。
         gver: Dict[str, Tuple[bool, str]] = {}
-        if "PIN_OPEN_MAIN_OU" in groups:
-            gver["pin_init_ou_verified"] = (False, "C级存量待核(OddsPapi实时盘)")
-        if "PIN_OPEN_AH" in groups:
-            gver["pin_init_ah_verified"] = (False, "C级存量待核(OddsPapi实时盘)")
+        for gk, vk in [("PIN_OPEN_MAIN_OU", "pin_init_ou_verified"), ("PIN_OPEN_AH", "pin_init_ah_verified"),
+                       ("CROWN_INIT_AH", "crown_init_ah_verified"), ("CROWN_INIT_OU", "crown_init_ou_verified")]:
+            if gk in groups:
+                ht = _parse_iso_utc(h_ts_map.get(gk, ""))
+                if ht is not None and fmeta.get("ko_utc") and ((fmeta["ko_utc"] - ht).total_seconds() / 3600.0) >= min_opening_lead_hours:
+                    gver[vk] = (True, "A级真实初盘(OddsPapi历史首条)")
+                else:
+                    gver[vk] = (False, "C级存量待核(OddsPapi实时盘)")
         if "SINGBET_INIT_AH" in groups:
             gver["singbet_init_ah_verified"] = (False, "OddsPapi:singbet|独立存量待核")
         if "SINGBET_INIT_OU" in groups:
@@ -1503,6 +1873,10 @@ def fetch_apifootball_prematch(
                     gver["pin_init_ou_verified"] = (pin_init_ok, pin_msg)
                 if "PIN_OPEN_AH" in groups:
                     gver["pin_init_ah_verified"] = (pin_init_ok, pin_msg)
+                if "CROWN_INIT_AH" in groups:
+                    gver["crown_init_ah_verified"] = (False, "C级存量待核(API-FB实时皇冠)")
+                if "CROWN_INIT_OU" in groups:
+                    gver["crown_init_ou_verified"] = (False, "C级存量待核(API-FB实时皇冠)")
                 records.append({
                     "kind": "apifb_prematch", "is_prematch": True, "is_euro": True, "code": lg,
                     "date": bj_dt.strftime("%Y-%m-%d"), "bj_dt": bj_dt, "bj_key": bj_dt.strftime("%Y-%m-%d %H:%M"),
@@ -3337,6 +3711,7 @@ def run_pipeline(
     time_tolerance_hours: float = 12.0,
     api_football_key: Optional[str] = None,
     oddspapi_key: Optional[str] = None,
+    odds_api_io_key: Optional[str] = None,
     max_daily_requests: int = 7000,
     crown_csv_path: Optional[Path] = None,
     oddsportal_json_path: Optional[Path] = None,
@@ -3418,6 +3793,8 @@ def run_pipeline(
     pre_map = bootstrap_team_mapping(xl_rows, all_records, load_team_map(team_map_path))
     if oddspapi_key and need_prematch:
         all_records.extend(fetch_oddspapi_prematch(oddspapi_key, xl_rows, pre_map, cache_dir, min_d, max_d, time_tolerance_hours=time_tolerance_hours, min_opening_lead_hours=min_opening_lead_hours, health_out=source_health))
+    if odds_api_io_key and need_prematch:
+        all_records.extend(fetch_oddsapi_io_crown_prematch(odds_api_io_key, xl_rows, pre_map, time_tolerance_hours=time_tolerance_hours, min_opening_lead_hours=min_opening_lead_hours))
 
     if not all_records:
         ledger.close()
@@ -4105,7 +4482,8 @@ def main() -> int:
     parser.add_argument("--time-tolerance-hours", type=float, default=12.0)
     parser.add_argument("--force-refresh", action="store_true")
     parser.add_argument("--api-football-key", default=os.environ.get("API_FOOTBALL_KEY", ""))
-    parser.add_argument("--oddspapi-key", default=os.environ.get("ODDSPAPI_KEY") or os.environ.get("ODDSPAPI_API_KEY", ""), help="OddsPapi v4 Key (含皇冠Singbet/平博/Bet365)")
+    parser.add_argument("--oddspapi-key", default=os.environ.get("ODDSPAPI_KEY") or os.environ.get("ODDSPAPI_API_KEY", ""), help="OddsPapi v4 Key (含皇冠/Singbet/平博/Bet365)")
+    parser.add_argument("--odds-api-io-key", default=os.environ.get("ODDS_API_IO_KEY", ""), help="Odds-API.io Key (可选直连皇冠+平博初盘)")
     parser.add_argument("--t15-only", action="store_true", help="仅执行 T-15m 单场临盘轻量巡检")
     parser.add_argument("--max-daily-requests", type=int, default=7000)
     parser.add_argument("--crown-csv", default="", help="独立皇冠初赔/临盘 CSV 路径")
@@ -4144,7 +4522,7 @@ def main() -> int:
         prematch_ttl_hours=args.prematch_ttl_hours, history_ttl_hours=args.history_ttl_hours,
         force_refresh=args.force_refresh, time_tolerance_hours=args.time_tolerance_hours,
         api_football_key=args.api_football_key.strip() or None,
-        oddspapi_key=args.oddspapi_key.strip() or None, max_daily_requests=args.max_daily_requests,
+        oddspapi_key=args.oddspapi_key.strip() or None, odds_api_io_key=args.odds_api_io_key.strip() or None, max_daily_requests=args.max_daily_requests,
         crown_csv_path=Path(args.crown_csv).resolve() if args.crown_csv.strip() else None,
         oddsportal_json_path=Path(args.oddsportal_json).resolve() if args.oddsportal_json.strip() else None,
         t_minus_min=args.t_minus_min, t_window_half_min=args.t_window_half_min,

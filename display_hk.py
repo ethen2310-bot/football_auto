@@ -43,6 +43,11 @@ def water(snap,line,row):
 def enrich(conn,radar,locked):
     fixtures={}
     quotes={}
+    import odds_harvester_fallback as hv
+    web={}
+    if conn:
+        db_file=conn.execute('PRAGMA database_list').fetchone()[2]
+        if db_file: web=hv.index(Path(db_file).parent)
     if conn:
         tables={r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         if 'fixtures_catalog' in tables:
@@ -62,3 +67,11 @@ def enrich(conn,radar,locked):
     for r in radar:
         for key,book,market in [('pin_init_t','Pinnacle','OU'),('crown_init_t','Crown','OU'),('crown_init_h','Crown','AH')]:
             r[key+'_hk']=water(quotes.get((r['fixture_id'],book,market)),r.get(key),r)
+
+            records=web.get((r['fixture_id'],r['kickoff_ts']),[])
+            if not records or r.get('is_locked'): continue
+            match=hv.opening(records,hv.stamp(r['updated_utc_iso']),r['kickoff_ts'],0,0).get(key.replace('_init',''))
+            if not match or match[0]!=str(r.get(key)): continue
+            if book=='Crown' and 'ODDSPORTAL_CROWN_OPEN' not in (r.get('asian_source_tag') or ''): continue
+            if book=='Pinnacle' and 'ODDSPORTAL_PIN_OPEN' not in (r.get('asian_source_tag') or ''): continue
+            r[key+'_hk']='  '.join(k+str((Decimal(str(v))-1).quantize(Decimal('0.01'),rounding=ROUND_HALF_UP)) for k,v in zip(('主','客') if market=='AH' else ('大','小'),match[2]))+' · 网页'

@@ -168,6 +168,7 @@ def main() -> int:
     ap.add_argument("--api-football-key", default="", help="覆盖 API_FOOTBALL_KEY")
     ap.add_argument("--oddspapi-key", default="", help="覆盖 ODDSPAPI_KEY")
     ap.add_argument("--hours-ahead", default="24", help="auto_runner 扫描未来小时数")
+    ap.add_argument("--no-harvester",action="store_true")
     ap.add_argument("--auto-mode", choices=["screen", "all", "closing", "skip"], default="screen", help="auto_runner 联动模式")
     args = ap.parse_args()
 
@@ -205,7 +206,7 @@ def main() -> int:
     # [STEP 2/5]
     if args.verify:
         logger.log("[STEP 2/5] 运行 V4.1 / V4.2 / V4.3 回归自检套件...")
-        for tname in ("test_v41_regression.py", "test_v42_regression.py", "test_v43_regression.py", "test_v44_regression.py", "test_v45_regression.py", "test_v46_regression.py", "test_auto_v2.py", "test_crown_pending.py"):
+        for tname in ("test_v41_regression.py", "test_v42_regression.py", "test_v43_regression.py", "test_v44_regression.py", "test_v45_regression.py", "test_v46_regression.py", "test_auto_v2.py", "test_crown_pending.py", "test_v47_regression.py", "test_harvest_live.py"):
             tpath = ROOT_DIR / tname
             if not tpath.exists():
                 logger.log(f"  [SKIP] 未找到 {tname}")
@@ -219,6 +220,9 @@ def main() -> int:
     else:
         logger.log("[STEP 2/5] 跳过回归自检（如需开启请传 --verify）")
 
+    if args.mode=="full" and not os.getenv("GITHUB_ACTIONS") and not args.no_harvester:
+        rc_web=_run_stream([sys.executable,"-u",str(ROOT_DIR/"odds_harvester_fallback.py")],logger)
+        logger.log(f"[V47] 补采退出码 {rc_web}，无新增证据时沿用常规采集")
     # [STEP 3/5]
     logger.log(f"[STEP 3/5] 执行 V4.3 赔率采集引擎 (backfill_odds_crawler.py, mode={args.mode})...")
     cmd: List[str] = [

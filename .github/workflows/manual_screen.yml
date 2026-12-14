@@ -28,11 +28,20 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Python 3.11
+      - name: Setup Python 3.12
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
+      - name: V4.7 OddsHarvester opening history
+        timeout-minutes: 10
+        continue-on-error: true
+        run: |
+          python -m venv "$RUNNER_TEMP/harvest"
+          source "$RUNNER_TEMP/harvest/bin/activate"
+          python -m pip install --quiet git+https://github.com/jordantete/OddsHarvester.git@9ce345646026a0c1f0fd2d71f4b2396c4b107aca
+          python -m playwright install chromium --only-shell
+          python -u odds_harvester_fallback.py
       - name: Install openpyxl for Chinese Excel Report
         run: pip install --quiet openpyxl
 
@@ -41,6 +50,7 @@ jobs:
           HOURS: ${{ github.event.inputs.hours_ahead || '24' }}
           ISPORTS_API_KEY: ${{ secrets.ISPORTS_API_KEY }}
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          ODDS_API_IO_KEY: ${{ secrets.ODDS_API_IO_KEY }}
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
         run: |
           [[ "$HOURS" =~ ^([1-9]|[1-6][0-9]|7[0-2])$ ]] || exit 2

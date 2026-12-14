@@ -43,6 +43,7 @@ from m0_kernel_v1_1 import QUOTE_FIELDS, calculate_m0_and_m1
 from rules_v1_frozen import evaluate_four_rules_v1
 from pending_status import pending
 import crown_feed
+import odds_harvester_fallback as harvester
 from report_html import generate_reports
 from vault_and_lock_v1_1 import ResearchSystemV1_1
 
@@ -198,6 +199,7 @@ class AutomatedResearchRunner:
         self.vault_dir.mkdir(parents=True, exist_ok=True)
         self.reports_dir.mkdir(parents=True, exist_ok=True)
 
+        self.harvest=harvester.index(self.data_dir)
         self.db_path = str(self.data_dir / "football_auto.sqlite")
         self.engine = ResearchSystemV1_1(self.db_path)
         self.store = AutoStore(self.db_path)
@@ -416,6 +418,19 @@ class AutomatedResearchRunner:
                     else:
                         temporal_rejections.append(f"PROXY:{why_t}")
 
+        # Explicit, dual-sided opening history only. Never change a frozen decision.
+        web=harvester.opening(self.harvest.get((fixture_id,kickoff_ts),()),cur_ts,kickoff_ts,cutoff_min,min_lead_h if req_early else 0)
+        if not pin_init_t and not ov.get("pin_init_t") and "pin_t" in web:
+            pin_init_t,pin_cap,_=web["pin_t"]
+            pin_provenance="ODDSPORTAL_PIN_OPEN"
+            pin_grade="B"
+        if asian_source_tag=="NONE" and ("crown_h" in web or "crown_t" in web):
+            crown_h=web.get("crown_h",("",))[0]
+            crown_t=web.get("crown_t",("",))[0]
+            crown_cap=max(web[k][1] for k in ("crown_h","crown_t") if k in web)
+            asian_source_tag="ODDSPORTAL_CROWN_OPEN"
+            crown_grade="B"
+            is_strict_crown=False
         return {
             "pin_init_t": pin_init_t,
             "pin_cap": pin_cap,
@@ -822,7 +837,7 @@ class AutomatedResearchRunner:
                     "crown_init_h": asian["crown_init_h"],
                     "crown_init_t": asian["crown_init_t"],
                     "pin_init_t": asian["pin_init_t"],
-                    "asian_source_tag": asian["asian_source_tag"],
+                    "asian_source_tag": asian["asian_source_tag"] + ("|ODDSPORTAL_PIN_OPEN" if asian.get("pin_provenance")=="ODDSPORTAL_PIN_OPEN" else ""),
                     "is_locked": 0,
                     "bet_signal": "待出赔率",
                     "rule_reason": "赛程已入库，等待六家欧赔报价更新",
@@ -909,7 +924,7 @@ class AutomatedResearchRunner:
                 "crown_init_h": asian["crown_init_h"],
                 "crown_init_t": asian["crown_init_t"],
                 "pin_init_t": asian["pin_init_t"],
-                "asian_source_tag": asian["asian_source_tag"],
+                "asian_source_tag": asian["asian_source_tag"] + ("|ODDSPORTAL_PIN_OPEN" if asian.get("pin_provenance")=="ODDSPORTAL_PIN_OPEN" else ""),
                 "is_locked": 0,
                 "bet_signal": sig,
                 "rule_code": rule.rule_code or "",
