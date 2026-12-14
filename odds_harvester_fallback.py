@@ -138,6 +138,7 @@ def run(db,out):
         if h and a and h!=a: bykey[f['kickoff_ts'],h,a].append(f)
     days=sorted({datetime.fromtimestamp(k[0],UTC).strftime('%Y%m%d') for k in bykey})
     candidates={}
+    ranks={}
     listed=0
     for day in days[:3]:
         links=call(['-d',day,'--links-only'],60)
@@ -156,26 +157,38 @@ def run(db,out):
                 if len(fs)!=1: continue
                 left,right=[set(s.split())-{'al','city','united','club','sport','u21','u22','u23','women','w'} for s in k[1:]]
                 hits=[len(v & tokens) for v in (left,right)]
-                if all(hits) or (ko==k[0] and sum(hits)>=1):
+                if (not ko or ko==k[0]) and all(hits):
                     scores.append((sum(hits)+int(ko==k[0]),k))
             scores.sort(reverse=True)
             if scores and (len(scores)==1 or scores[0][0]>scores[1][0]):
-                candidates[url]=bykey[scores[0][1]][0]
+                f=bykey[scores[0][1]][0]
+                fid=f['fixture_id']
+                if scores[0][0]>ranks.get(fid,0):
+                    ranks[fid]=scores[0][0]
+                    candidates[fid]=(url,f)
     print('[V47] matched listing URLs:',len(candidates),flush=True)
     found=[]
-    urls=list(candidates)
-    if urls:
-        i=(now//3600*4)%len(urls)
-        for url in (urls[i:]+urls[:i])[:4]:
-            f=candidates[url]
+    ids=list(candidates)
+    batches=defaultdict(dict)
+    if ids:
+        i=(now//3600*4)%len(ids)
+        for fid in (ids[i:]+ids[:i])[:4]:
+            url,f=candidates[fid]
             book='Crown' if '皇冠' in f['rule_reason'] else 'Pinnacle'
-            market='over_under' if book=='Pinnacle' else ('asian_handicap' if 'T1' in f['rule_reason'] else 'asian_handicap,over_under')
-            records=call(['--match-link',url,'--market',market,'--target-bookmaker',book,'--odds-history'],90)
-            print('[V47] details',f['fixture_id'],book,len(records),flush=True)
+            batches[book][url]=f
+        for book,batch in batches.items():
+            market='over_under' if book=='Pinnacle' else 'asian_handicap,over_under'
+            records=call(['--match-link',','.join(batch),'--market',market,'--target-bookmaker',book,'--concurrency','1','--odds-history'],min(240,90*len(batch)))
+            print('[V47] details',book,len(batch),'returned',len(records),flush=True)
             for x in records:
                 try:
                     k=(stamp(x['match_date']),team(x['home_team']),team(x['away_team']))
-                    if bykey.get(k)!=[f]:
+                    if len(bykey.get(k,()))!=1: continue
+                    f=bykey[k][0]
+                    pair=candidates.get(f['fixture_id'])
+                    if not pair: continue
+                    url=pair[0]
+                    if batch.get(url)!=f:
                         print('[V47] identity mismatch',k,flush=True)
                         continue
                     result=extract(x,int(time.time()))
