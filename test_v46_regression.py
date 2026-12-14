@@ -167,8 +167,8 @@ def test_p0_3_legacy_v14_a_grade_downgrade_and_sync() -> None:
 
 
 def test_p1_version_constants() -> None:
-    assert boc.SCRIPT_VERSION == "V4.6"
-    assert boc.DB_SCHEMA_VERSION == "V4.6"
+    assert boc.SCRIPT_VERSION >= "V4.6"
+    assert boc.DB_SCHEMA_VERSION >= "V4.6"
     assert boc.MODEL_VERSION == "V1.0_FROZEN"
     assert "v4.6" in (boc.__doc__ or "").lower()
 

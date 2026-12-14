@@ -298,7 +298,7 @@ def main() -> int:
 
     elapsed = round(time.time() - t0, 2)
     logger.log("========================================================================")
-    logger.log(f"✅ V4.3 流水线全部完成 | 耗时 {elapsed}s | 日志已保存: logs/{archive_log.name}")
+    logger.log(f"✅ V4.7 流水线全部完成 | 耗时 {elapsed}s | 日志已保存: logs/{archive_log.name}")
     logger.log("========================================================================")
     return 0
 

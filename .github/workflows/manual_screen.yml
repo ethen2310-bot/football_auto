@@ -40,7 +40,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/harvest"
           source "$RUNNER_TEMP/harvest/bin/activate"
           python -m pip install --quiet git+https://github.com/jordantete/OddsHarvester.git@9ce345646026a0c1f0fd2d71f4b2396c4b107aca
-          python -m playwright install chromium --only-shell
+          python -m playwright install chromium
           python -u odds_harvester_fallback.py
       - name: Install openpyxl for Chinese Excel Report
         run: pip install --quiet openpyxl

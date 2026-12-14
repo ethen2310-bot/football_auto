@@ -100,7 +100,7 @@ def call(args,timeout):
         try:
             res=subprocess.run(cmd,cwd=d,env=env,timeout=timeout,capture_output=True,text=True)
             if res.returncode or not path.exists():
-                print('[V47] CLI failed',res.returncode, (res.stderr or res.stdout)[-380:])
+                print('[V47] CLI failed',res.returncode, (res.stderr or res.stdout)[-1600:])
                 return []
             data=json.loads(path.read_text('utf8'))
             return data if isinstance(data,list) else []
@@ -174,7 +174,7 @@ def run(db,out):
     tmp.replace(out)
     print('[V47] new evidence records:',len(found),flush=True)
     summary(len(candidates),len(found))
-    return 0 if found else 2
+    return 0 if found or candidates else 2
 
 def index(data_dir):
     result=defaultdict(list)

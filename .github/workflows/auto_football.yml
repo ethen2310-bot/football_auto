@@ -1,9 +1,9 @@
-name: Auto Football Research Pipeline (V4.3 + V2.5)
+name: Auto Football Research Pipeline (V4.7)
 
 on:
   push:
     branches: [main]
-    paths: ['auto_runner.py', 'report_html.py', 'run_v43_pipeline.py']
+    paths: ['auto_runner.py', 'report_html.py', 'run_v43_pipeline.py', 'odds_harvester_fallback.py', 'backfill_odds_crawler.py']
   schedule:
     # 每 1 小时自动运行一次（60分钟间隔 < 120分钟赛前锁单窗口，杜绝漏单）
     - cron: "7 * * * *"
@@ -35,12 +35,12 @@ jobs:
           python -m venv "$RUNNER_TEMP/harvest"
           source "$RUNNER_TEMP/harvest/bin/activate"
           python -m pip install --quiet git+https://github.com/jordantete/OddsHarvester.git@9ce345646026a0c1f0fd2d71f4b2396c4b107aca
-          python -m playwright install chromium --only-shell
+          python -m playwright install chromium
           python -u odds_harvester_fallback.py
       - name: Install openpyxl for Chinese Excel Report
         run: pip install --quiet openpyxl
 
-      - name: Run V4.3 Automated Collect -> Verify -> Lock -> Report (Full Step Logs)
+      - name: Run V4.7 Automated Collect -> Verify -> Lock -> Report (Full Step Logs)
         env:
           ISPORTS_API_KEY: ${{ secrets.ISPORTS_API_KEY }}
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
@@ -56,7 +56,7 @@ jobs:
           git add data/ reports/ logs/ index.html
           if [ -d vault ]; then git add vault/; fi
           if ! git diff --cached --quiet; then
-            git commit -m "auto: v4.3 sync odds, lock pre-match signals & logs"
+            git commit -m "auto: v4.7 sync odds, lock pre-match signals & logs"
             git pull --rebase origin main
             git push
           fi
