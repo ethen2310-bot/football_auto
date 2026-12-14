@@ -33,6 +33,7 @@ jobs:
 
       - name: Run V4.3 Automated Collect -> Verify -> Lock -> Report (Full Step Logs)
         env:
+          ISPORTS_API_KEY: ${{ secrets.ISPORTS_API_KEY }}
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
         run: |

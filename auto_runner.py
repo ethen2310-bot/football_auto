@@ -41,6 +41,8 @@ from apifootball_client import (
 from auto_store import AutoStore
 from m0_kernel_v1_1 import QUOTE_FIELDS, calculate_m0_and_m1
 from rules_v1_frozen import evaluate_four_rules_v1
+from pending_status import pending
+import crown_feed
 from report_html import generate_reports
 from vault_and_lock_v1_1 import ResearchSystemV1_1
 
@@ -343,7 +345,15 @@ class AutomatedResearchRunner:
         crown_grade = "NONE"
         is_strict_crown = False
 
-        if ov.get("crown_init_h") or ov.get("crown_init_t"):
+        feed = crown_feed.read(self.store,fixture_id,kickoff_ts,cur_ts,cutoff_min)
+        if feed and not (ov.get("crown_init_h") or ov.get("crown_init_t")):
+            crown_h = str(feed["h"]) if feed["h"] is not None else ""
+            crown_t = str(feed["t"]) if feed["t"] is not None else ""
+            crown_cap = datetime.fromtimestamp(feed["downloaded"],timezone.utc).isoformat()
+            asian_source_tag = "ISPORTS_CROWN_INITIAL:"+feed["provider_id"]
+            crown_grade = "A"
+            is_strict_crown = True
+        elif ov.get("crown_init_h") or ov.get("crown_init_t"):
             ok_t, why_t = validate_temporal_integrity(
                 None, ov.get("captured_utc"), cur_ts, kickoff_ts, cutoff_minutes=cutoff_min
             )
@@ -765,7 +775,7 @@ class AutomatedResearchRunner:
                     sig = "已锁单可下注"
                     actionable += 1
                 elif st == "待核":
-                    sig = "待核·缺皇冠初盘"
+                    sig = pending(lk.get("rule_reason"),lk.get("crown_init_h"),lk.get("crown_init_t"))
                     pending_check += 1
                 else:
                     sig = "观望·未触发"
@@ -879,7 +889,7 @@ class AutomatedResearchRunner:
                     now_ts=now_ts,
                 )
             elif rule.status == "待核":
-                sig = "待核·缺皇冠初盘"
+                sig = pending(rule.reason,ch,ct)
                 pending_check += 1
             else:
                 sig = "观望·未触发"
@@ -1006,6 +1016,8 @@ class AutomatedResearchRunner:
     def run_all(self, now_dt: Optional[datetime] = None) -> Dict[str, Any]:
         t0_reqs = self.client.requests_made_this_run
         c_res = self.stage_collect(now_dt=now_dt)
+        if now_dt is None:
+            crown_feed.sync(self.store,int(self.cfg.get("cutoff_minutes",60)))
         l_res = self.stage_lock(now_dt=now_dt)
         ex_res = self.stage_refresh_execution(now_dt=now_dt)
         r24_res = self.stage_scan_24h(now_dt=now_dt)
@@ -1047,6 +1059,9 @@ class AutomatedResearchRunner:
 
         t0_reqs = self.client.requests_made_this_run
         c_res = self.stage_collect(now_dt=now)
+        if now_dt is None:
+            crown_feed.sync(self.store,int(self.cfg.get("cutoff_minutes",60)))
+            now=datetime.now(timezone.utc)
         l_res = self.stage_lock(now_dt=now)
         ex_res = self.stage_refresh_execution(now_dt=now)
         r24_res = self.stage_scan_24h(now_dt=now, hours_ahead=hours_ahead)

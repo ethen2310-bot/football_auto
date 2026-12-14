@@ -22,6 +22,7 @@ import csv
 import html
 import json
 import sqlite3
+from pending_status import describe
 from display_hk import enrich, STATUS, direction, line_cn
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -191,6 +192,9 @@ def generate_reports(
         except Exception:
             coverage_rows = []
         enrich(conn, radar_rows, locked_rows)
+        config_file=Path(db_path).resolve().parent.parent/'config.json'
+        cfg=json.loads(config_file.read_text('utf8')) if config_file.exists() else {}
+        describe(radar_rows,conn,float(cfg.get('min_opening_lead_hours',12)) if cfg.get('require_early_opening_snapshot',True) else 0)
         conn.close()
 
     # Export CSVs
@@ -333,6 +337,12 @@ def generate_reports(
     hist_rules = [x for x in hist_summary_list if x.get("rule") != "合计"]
 
     # 24h Radar summary counts
+    causes=[("CROWN","皇冠初盘"),("PIN","平博初盘"),("P","强队胜率 P"),("O","大球概率 O"),("OTHER","其他")]
+    cause_buttons=""
+    for code,label in causes:
+        count=sum(r.get("blocker")==code for r in radar_rows)
+        if count:
+            cause_buttons+=f"""<button class="f-btn" onclick="setRadarFilter('{code}', this)">{label} ({count})</button>"""
     radar_total = len(radar_rows)
     radar_ns = sum(r.get("status_short") == "NS" for r in radar_rows)
     radar_bets = sum(1 for r in radar_rows if "可下注" in (r.get("bet_signal") or "") or "预命中" in (r.get("bet_signal") or ""))
@@ -368,6 +378,7 @@ def generate_reports(
             "asian_tag": r.get("asian_source_tag") or "NONE",
             "is_locked": int(r.get("is_locked") or 0),
             "signal": r.get("bet_signal") or "",
+            "fid": r.get("fixture_id"), "blocker": r.get("blocker",""), "detail":r.get("detail",""),
             "rule": r.get("rule_code") or "",
             "side": r.get("bet_side") or "",
             "line": "" if r.get("exec_bet_line") is None else str(r.get("exec_bet_line")),
@@ -515,7 +526,7 @@ def generate_reports(
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>足球量化全自动研究看板 V4.6.2</title>
+<title>足球量化全自动研究看板 V4.6.3</title>
 <style>
   :root {{
     --bg: #0b1120;
@@ -691,7 +702,7 @@ def generate_reports(
   <header>
     <div class="brand">
       <h1>⚽ 足球量化全自动研究看板</h1>
-      <span class="ver">V4.6.2 · API-Football v3</span>
+      <span class="ver">V4.6.3 · API-Football v3</span>
     </div>
     <div class="status-bar">
       <span class="status-pill"><span class="dot"></span>赛程快照：{_esc(last_sync_bj)}</span>
@@ -752,14 +763,15 @@ def generate_reports(
       <button class="f-btn" id="next" onclick="renderRadar(page+1)">下一页</button>
     </div></div>
     <div class="toolbar">
-      <div class="filter-group" id="radar-filters">
+      <div class="filter-group" id="radar-filters" style="flex-wrap:wrap">
         <button class="f-btn active" onclick="setRadarFilter('ALL', this)">全部 ({radar_total})</button>
         <button class="f-btn" onclick="setRadarFilter('NS', this)">快照未开赛 ({radar_ns})</button>
         <button class="f-btn" onclick="setRadarFilter('BET', this)">🔥 规则候选 ({radar_bets})</button>
         <button class="f-btn" onclick="setRadarFilter('PENDING', this)">🟡 待核 ({radar_pending})</button>
         <button class="f-btn" onclick="setRadarFilter('WAIT', this)">⏳ 待出赔率 ({radar_waiting})</button>
+        {cause_buttons}
       </div>
-      <input class="search-box" id="radar-search" placeholder="中英文搜索球队或联赛" oninput="clearTimeout(searchTimer);searchTimer=setTimeout(renderRadar,150)" />
+      <input class="search-box" id="radar-search" placeholder="球队、联赛或比赛 ID" oninput="clearTimeout(searchTimer);searchTimer=setTimeout(renderRadar,150)" />
     </div>
     <div class="table-wrap">
       <table>
@@ -1053,17 +1065,18 @@ let page=0, searchTimer;
 function renderRadar(target=0) {{
   const q = (document.getElementById('radar-search').value || '').trim().toLowerCase();
   const list = RADAR_DATA.filter(r => {{
+    if (['CROWN','PIN','P','O','OTHER'].includes(radarFilter) && r.blocker!==radarFilter) return false;
     if (radarFilter === 'NS' && r.status !== 'NS') return false;
     if (radarFilter === 'BET' && !(r.signal.includes('可下注') || r.signal.includes('预命中'))) return false;
     if (radarFilter === 'PENDING' && !r.signal.includes('待核')) return false;
     if (radarFilter === 'WAIT' && !r.signal.includes('待出赔率')) return false;
-    if (q && !(r.cn.toLowerCase().includes(q) || r.lg.toLowerCase().includes(q) || r.match.toLowerCase().includes(q) || r.league.toLowerCase().includes(q))) return false;
+    if (q && !(String(r.fid).includes(q) || r.cn.toLowerCase().includes(q) || r.lg.toLowerCase().includes(q) || r.match.toLowerCase().includes(q) || r.league.toLowerCase().includes(q))) return false;
     return true;
   }});
   const tb = document.getElementById('radar-tbody');
   const pages=Math.ceil(list.length/40);
   page=Math.max(0, Math.min(target,pages-1));
-  document.getElementById('page-info').textContent = '共 '+list.length+' 场 · '+(pages?page+1:0)+' / '+pages+' 页 · 北京时间 · 港赔水位 · 首采主盘不等于已核实初盘';
+  document.getElementById('page-info').textContent = '共 '+list.length+' 场 · '+(pages?page+1:0)+' / '+pages+' 页 · 北京时间 · 港赔水位 · 待核按首个缺项分类，未计入候选 · 首采不代表初盘';
   document.getElementById('prev').disabled=page===0;
   document.getElementById('next').disabled=page+1>=pages;
   if (!list.length) {{
@@ -1077,11 +1090,11 @@ function renderRadar(target=0) {{
     return `<tr>
       <td class="mono">${{esc(r.bj_time)}}</td>
       <td title="${{esc(r.league)}}">${{esc(r.lg)}}</td>
-      <td><b title="${{esc(r.match)}}">${{esc(r.cn)}}</b> <span class="muted" style="font-size:11px">${{esc(r.cn_status)}}</span></td>
+      <td><b title="${{esc(r.match)}}">${{esc(r.cn)}}</b> <span class="muted" style="font-size:11px">${{esc(r.cn_status)}} · #${{esc(r.fid)}}</span></td>
       <td>${{esc(r.p)}} <span class="muted">${{esc(r.fav)}}</span></td>
       <td>${{esc(r.o)}}</td>
       <td class="muted" style="font-size:12px">${{asianStr}}</td>
-      <td>${{signalPill(r.signal)}}</td>
+      <td>${{signalPill(r.signal)}}<div class="muted" style="font-size:11px">${{esc(r.detail)}}</div></td>
       <td>${{betStr}}</td>
       <td class="muted" style="font-size:12px">${{esc(r.reason)}}</td>
     </tr>`;

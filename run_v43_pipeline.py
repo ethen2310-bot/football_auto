@@ -205,7 +205,7 @@ def main() -> int:
     # [STEP 2/5]
     if args.verify:
         logger.log("[STEP 2/5] 运行 V4.1 / V4.2 / V4.3 回归自检套件...")
-        for tname in ("test_v41_regression.py", "test_v42_regression.py", "test_v43_regression.py", "test_v44_regression.py", "test_v45_regression.py", "test_v46_regression.py", "test_auto_v2.py"):
+        for tname in ("test_v41_regression.py", "test_v42_regression.py", "test_v43_regression.py", "test_v44_regression.py", "test_v45_regression.py", "test_v46_regression.py", "test_auto_v2.py", "test_crown_pending.py"):
             tpath = ROOT_DIR / tname
             if not tpath.exists():
                 logger.log(f"  [SKIP] 未找到 {tname}")

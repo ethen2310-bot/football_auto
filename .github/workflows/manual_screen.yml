@@ -39,6 +39,7 @@ jobs:
       - name: 🎯 执行 V4.3 主动筛选并打印完整排查日志
         env:
           HOURS: ${{ github.event.inputs.hours_ahead || '24' }}
+          ISPORTS_API_KEY: ${{ secrets.ISPORTS_API_KEY }}
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
         run: |
