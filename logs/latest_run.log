@@ -1,45 +1,45 @@
-[2026-12-14 17:18:24 BJ] ========================================================================
-[2026-12-14 17:18:24 BJ] 🚀 启动足球量化 V4.3 流水线 | mode=full | verify=True
-[2026-12-14 17:18:24 BJ] ========================================================================
-[2026-12-14 17:18:24 BJ] [STEP 1/5] 环境与配置自检...
-[2026-12-14 17:18:24 BJ]   Python=3.11.18 | ROOT=football_auto
-[2026-12-14 17:18:24 BJ]   输入赛程=Prematch_34.xlsx (exists=True) | 皇冠覆盖=manual_crown_overrides.csv (exists=True)
-[2026-12-14 17:18:24 BJ]   快照库=prematch_snapshots_v43.sqlite | 导出表=Prematch_latest_v4_3.xlsx
-[2026-12-14 17:18:24 BJ]   API_FOOTBALL_KEY: 已配置(len=32, d936****3e)
-[2026-12-14 17:18:24 BJ]   ODDSPAPI_KEY    : 未配置(走免费公开源/离线回归)
-[2026-12-14 17:18:24 BJ] [STEP 2/5] 运行 V4.1 / V4.2 / V4.3 回归自检套件...
-[2026-12-14 17:18:24 BJ]   -> 执行 test_v41_regression.py ...
+[2026-12-14 17:20:14 BJ] ========================================================================
+[2026-12-14 17:20:14 BJ] 🚀 启动足球量化 V4.3 流水线 | mode=full | verify=True
+[2026-12-14 17:20:14 BJ] ========================================================================
+[2026-12-14 17:20:14 BJ] [STEP 1/5] 环境与配置自检...
+[2026-12-14 17:20:14 BJ]   Python=3.11.18 | ROOT=football_auto
+[2026-12-14 17:20:14 BJ]   输入赛程=Prematch_34.xlsx (exists=True) | 皇冠覆盖=manual_crown_overrides.csv (exists=True)
+[2026-12-14 17:20:14 BJ]   快照库=prematch_snapshots_v43.sqlite | 导出表=Prematch_latest_v4_3.xlsx
+[2026-12-14 17:20:14 BJ]   API_FOOTBALL_KEY: 已配置(len=32, d936****3e)
+[2026-12-14 17:20:14 BJ]   ODDSPAPI_KEY    : 未配置(走免费公开源/离线回归)
+[2026-12-14 17:20:14 BJ] [STEP 2/5] 运行 V4.1 / V4.2 / V4.3 回归自检套件...
+[2026-12-14 17:20:14 BJ]   -> 执行 test_v41_regression.py ...
     | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 1 | T15拒 0
     | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 1 | T15拒 0
     | [DONE] 匹配 1/1 | 有效 1 | 严格命中 1 | 代理 0 | T15锁 0 | T15拒 0
     | [DONE] 匹配 1/1 | 有效 1 | 严格命中 1 | 代理 0 | T15锁 0 | T15拒 0
     | ALL V4.1 REGRESSION TESTS PASSED!
-[2026-12-14 17:18:24 BJ]   -> 执行 test_v42_regression.py ...
+[2026-12-14 17:20:15 BJ]   -> 执行 test_v42_regression.py ...
     | [T15-TICK] 轻量巡检触发单场 T-15m 锁定: 1 场
     | [T15-TICK] 轻量巡检触发单场 T-15m 锁定: 1 场
     | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 0 | T15拒 0
     | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 0 | T15拒 0
     | ALL V4.2 REGRESSION TESTS PASSED!
-[2026-12-14 17:18:24 BJ]   -> 执行 test_v43_regression.py ...
+[2026-12-14 17:20:15 BJ]   -> 执行 test_v43_regression.py ...
     | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 0 | T15拒 0
     | ALL V4.3 REGRESSION TESTS PASSED!
-[2026-12-14 17:18:25 BJ]   -> 执行 test_v44_regression.py ...
+[2026-12-14 17:20:15 BJ]   -> 执行 test_v44_regression.py ...
     | ALL V4.4 REGRESSION TESTS PASSED!
-[2026-12-14 17:18:25 BJ] [STEP 2/5] 全部回归自检通过 ✅
-[2026-12-14 17:18:25 BJ] [STEP 3/5] 执行 V4.3 赔率采集引擎 (backfill_odds_crawler.py, mode=full)...
+[2026-12-14 17:20:15 BJ] [STEP 2/5] 全部回归自检通过 ✅
+[2026-12-14 17:20:15 BJ] [STEP 3/5] 执行 V4.3 赔率采集引擎 (backfill_odds_crawler.py, mode=full)...
     | [DONE] 匹配 10/34 | 有效 10 | 严格命中 0 | 代理 7 | T15锁 0 | T15拒 0
-[2026-12-14 17:18:45 BJ] [STEP 3/5] 采集进程结束，退出码 rc=0
-[2026-12-14 17:18:45 BJ] [DIAG] SQLite 总登记=34 | 状态分布={'COLLECTING': 8, 'EXPIRED': 2, 'FROZEN': 2, 'REGISTERED': 22} | 严格四规则冻结=2
-[2026-12-14 17:18:45 BJ] [DIAG] 独立研究组(G3/P2)冻结统计: 暂无冻结记录
-[2026-12-14 17:18:45 BJ] [DIAG] T-15 同轮报价冲突记录: 0 条
-[2026-12-14 17:18:45 BJ] [STEP 4/5] 检测到有效 API-Football 密钥，联动执行 auto_runner.py (screen)...
+[2026-12-14 17:20:39 BJ] [STEP 3/5] 采集进程结束，退出码 rc=0
+[2026-12-14 17:20:39 BJ] [DIAG] SQLite 总登记=34 | 状态分布={'COLLECTING': 8, 'EXPIRED': 2, 'FROZEN': 2, 'REGISTERED': 22} | 严格四规则冻结=2
+[2026-12-14 17:20:39 BJ] [DIAG] 独立研究组(G3/P2)冻结统计: 暂无冻结记录
+[2026-12-14 17:20:39 BJ] [DIAG] T-15 同轮报价冲突记录: 0 条
+[2026-12-14 17:20:39 BJ] [STEP 4/5] 检测到有效 API-Football 密钥，联动执行 auto_runner.py (screen)...
     | ========================================================================
-    |   足球量化 V2.3 主动筛选与可复现审计日志 | 20261214_091845Z
+    |   足球量化 V2.3 主动筛选与可复现审计日志 | 20261214_092039Z
     | ========================================================================
-    | 运行时间 (北京时间): 2026-12-14 17:18:45 UTC+8
-    | 运行时间 (UTC)     : 2026-12-14T09:18:45.297268+00:00
-    | 扫描窗口           : 过去 3 小时 ~ 未来 48 小时
-    | API 请求消耗       : 本轮 22 次 | 今日剩余 7194
+    | 运行时间 (北京时间): 2026-12-14 17:20:39 UTC+8
+    | 运行时间 (UTC)     : 2026-12-14T09:20:39.190998+00:00
+    | 扫描窗口           : 过去 3 小时 ~ 未来 46 小时
+    | API 请求消耗       : 本轮 19 次 | 今日剩余 7094
     | 分页完整性         : 完整 (fetched=6/6)
     | [1] 核心引擎代码 SHA-256 指纹（用于严格复现核验）
     |   - m0_kernel_v1_1.py: 8172e7b618a882dc2c3fa7d54f7446ceaf8de0fccff275175d6c4c3e1e6436bf
@@ -50,11 +50,11 @@
     |   {"league_ids": [], "lookahead_days": 1, "lock_window_min_minutes": 5, "lock_window_max_minutes": 180, "cutoff_minutes": 5, "max_exec_quote_age_minutes": 90, "min_opening_lead_hours": 12.0, "closing_refresh_window_minutes": 60, "require_early_opening_snapshot": true, "settle_delay_minutes": 120, "stake_rmb": 1000.0, "max_daily_requests": 7000, "odds_max_pages_per_date": 100, "poll_interval_minutes": 60, "strict_crown_required": true, "strict_exec_crown_only": true, "allow_pinnacle_exec_for_m1": false, "asian_proxy_bookmaker": null, "data_dir": "data", "vault_dir": "vault", "reports_dir": "reports", "logs_dir": "logs", "github_repo": "ethen2310-bot/football_auto", "manual_crown_csv": "manual_crown_overrides.csv"}
     | [3] 阶段执行结果汇总
     |   - 赛程拉取: 280 场 | 赔率快照入库: 14941 条
-    |   - 赛前锁单: 15 场 | 锁单ID: ['LOCK_APIFB_1554241_e76bde61b3', 'LOCK_APIFB_1565557_8c6a18e593', 'LOCK_APIFB_1581581_d956a57ab7', 'LOCK_APIFB_1581586_002309f68a', 'LOCK_APIFB_1602780_4e84a845b0', 'LOCK_APIFB_1604098_75aa5db2f4', 'LOCK_APIFB_1622878_5f0498af62', 'LOCK_APIFB_1622879_e1d9af72bb', 'LOCK_APIFB_1634482_6a4596ed20', 'LOCK_APIFB_1634483_0533bbbc1b', 'LOCK_APIFB_1642096_d8a88714ee', 'LOCK_APIFB_1650661_a73da7be66', 'LOCK_APIFB_1650662_a5d8787bb9', 'LOCK_APIFB_1654611_19cf054a63', 'LOCK_APIFB_1654612_5a99f087c1']
-    |   - 存证目录: /home/runner/work/football_auto/football_auto/vault/LOCK_20261214T091845Z_5d81a8c093 | Manifest SHA256: 11d6cb33428b6e810de48cc25869847181d3372ca7331c4977b637af6ede3d82
+    |   - 赛前锁单: 1 场 | 锁单ID: ['LOCK_APIFB_1604095_a450e3a4d9']
+    |   - 存证目录: /home/runner/work/football_auto/football_auto/vault/LOCK_20261214T092039Z_34e959f3fe | Manifest SHA256: 54b04de99958153658de48f9bbd5ac98a04980d81e7f280b1cafef8935accda6
     |   - 临盘刷新: 检查 0 场 | 更新 0 场
-    |   - 赛果结算: 1 场
-    |   - 48h 雷达扫描: 共 275 场 | 可下注命中 0 场 | 待核 79 场
+    |   - 赛果结算: 0 场
+    |   - 46h 雷达扫描: 共 275 场 | 可下注命中 0 场 | 待核 79 场
     | [4] 逐场筛选明细（共 275 场）
     |   #01 [2026-12-14T07:30 UTC] fid=1646230 | Ligue 1 | New Jack vs Maniema Union | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
     |   #02 [2026-12-14T08:30 UTC] fid=1622876 | Liga 1 | Persita vs Bhayangkara FC | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=2.75 | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 强队胜率 P，无法判定 T1
@@ -81,7 +81,7 @@
     |   #23 [2026-12-14T12:15 UTC] fid=1604098 | Division 1 | Al Saqer vs Al Zulfi | P=42.39%(客队) O2.5=44.71% | 1X2=[BetVictor|Pinnacle] OU=[BetVictor|Pinnacle] | 皇冠=-/- 平博=2.25 | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
     |   #24 [2026-12-14T12:15 UTC] fid=1642096 | Premier League | Tripoli SC vs Al Nejmeh | P=66.36%(客队) O2.5=53.85% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
     |   #25 [2026-12-14T12:15 UTC] fid=1642097 | Premier League | Al Ansar vs Shabab Al Ghazieh | P=—(-) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待出赔率 | 推荐=— | 说明=赛程已入库，等待六家欧赔报价更新
-    |   #26 [2026-12-14T12:20 UTC] fid=1604095 | Division 1 | Al Taee vs Al Najma | P=57.12%(客队) O2.5=53.94% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
+    |   #26 [2026-12-14T12:20 UTC] fid=1604095 | Division 1 | Al Taee vs Al Najma | P=57.12%(客队) O2.5=53.94% | 1X2=[Bet365|BetVictor|Pinnacle|William Hill] OU=[Bet365|BetVictor|Pinnacle] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=P∈[55%,65%) 但缺皇冠初让 H，T1 待核
     |   #27 [2026-12-14T12:25 UTC] fid=1634485 | Division 2 | Afif vs Al-Wajj | P=48.74%(客队) O2.5=— | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=缺少 M0 直接2.5大球率 O，M1严/G1/G2新 待核
     |   #28 [2026-12-14T12:25 UTC] fid=1634486 | Division 2 | Al Qalah vs Al Gottah | P=44.53%(主队) O2.5=51.73% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=待核·缺皇冠初盘 | 推荐=— | 说明=O<52% 但缺平博初大小 T，M1严 待核
     |   #29 [2026-12-14T12:25 UTC] fid=1634487 | Division 2 | Al Rayan vs Al Qwarah | P=36.59%(客队) O2.5=56.45% | 1X2=[-] OU=[-] | 皇冠=-/- 平博=- | 状态=观望·未触发 | 推荐=— | 说明=未满足 V1.0 四规则任一条件
@@ -348,9 +348,9 @@
     |     brier_o_vals.append((float(r["m0_prop_O25"]) - y_o) ** 2)
     |                          ^^^^^^^^^^^^^^^^^^^^^^^
     | ValueError: could not convert string to float: ''
-[2026-12-14 17:18:57 BJ] [STEP 4/5] auto_runner.py 完成，退出码 rc=1
-[2026-12-14 17:18:57 BJ] [STEP 5/5] 刷新研究看板 HTML (reports/dashboard_report.html & index.html)...
-[2026-12-14 17:18:57 BJ] [STEP 5/5] 看板 HTML 刷新成功 ✅
-[2026-12-14 17:18:57 BJ] ========================================================================
-[2026-12-14 17:18:57 BJ] ✅ V4.3 流水线全部完成 | 耗时 33.36s | 日志已保存: logs/v43_run_20261214_171824.log
-[2026-12-14 17:18:57 BJ] ========================================================================
+[2026-12-14 17:20:50 BJ] [STEP 4/5] auto_runner.py 完成，退出码 rc=1
+[2026-12-14 17:20:50 BJ] [STEP 5/5] 刷新研究看板 HTML (reports/dashboard_report.html & index.html)...
+[2026-12-14 17:20:51 BJ] [STEP 5/5] 看板 HTML 刷新成功 ✅
+[2026-12-14 17:20:51 BJ] ========================================================================
+[2026-12-14 17:20:51 BJ] ✅ V4.3 流水线全部完成 | 耗时 36.15s | 日志已保存: logs/v43_run_20261214_172014.log
+[2026-12-14 17:20:51 BJ] ========================================================================
