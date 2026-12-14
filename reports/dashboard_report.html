@@ -182,7 +182,7 @@
       <span class="ver">V2.3 · API-Football v3</span>
     </div>
     <div class="status-bar">
-      <span class="status-pill"><span class="dot"></span>上次同步：2026-12-14 08:43 北京时间</span>
+      <span class="status-pill"><span class="dot"></span>上次同步：2026-12-14 08:58 北京时间</span>
       <span class="status-pill">API 今日剩余：<b>待同步</b></span>
       <span class="status-pill">V4.1 已登记 34 场 · 采集中 10 · 冻结 0</span>
       <a class="status-pill" href="/reports/Prematch_latest_v4_1.xlsx" style="color:var(--green);border-color:rgba(16,185,129,0.45)">📥 下载 V4.1 采集表</a>
@@ -370,30 +370,49 @@
       </div>
       <span class="muted" style="font-size:12px">本地也可双击 screen_now_windows.bat / screen_now_mac.command 或执行 python3 auto_runner.py --screen-now</span>
     </div>
-    <pre class="log-box" id="repro-log-pre">[2026-12-14 08:43:28 BJ] ========================================================================
-[2026-12-14 08:43:28 BJ] 🚀 启动足球量化 V4.3 流水线 | mode=t15 | verify=False
-[2026-12-14 08:43:28 BJ] ========================================================================
-[2026-12-14 08:43:28 BJ] [STEP 1/5] 环境与配置自检...
-[2026-12-14 08:43:28 BJ]   Python=3.11.18 | ROOT=football_auto
-[2026-12-14 08:43:28 BJ]   输入赛程=Prematch_34.xlsx (exists=True) | 皇冠覆盖=manual_crown_overrides.csv (exists=True)
-[2026-12-14 08:43:28 BJ]   快照库=prematch_snapshots_v43.sqlite | 导出表=Prematch_latest_v4_3.xlsx
-[2026-12-14 08:43:28 BJ]   API_FOOTBALL_KEY: 已配置(len=32, d936****3e)
-[2026-12-14 08:43:28 BJ]   ODDSPAPI_KEY    : 未配置(走免费公开源/离线回归)
-[2026-12-14 08:43:28 BJ] [STEP 2/5] 跳过回归自检（如需开启请传 --verify）
-[2026-12-14 08:43:28 BJ] [STEP 3/5] 执行 V4.3 赔率采集引擎 (backfill_odds_crawler.py, mode=t15)...
-    | [T15-ONLY] 巡检完成，本轮触发锁定 0 场
-[2026-12-14 08:43:29 BJ] [STEP 3/5] 采集进程结束，退出码 rc=0
-[2026-12-14 08:43:29 BJ] [DIAG] SQLite 总登记=34 | 状态分布={&#x27;COLLECTING&#x27;: 8, &#x27;FROZEN&#x27;: 2, &#x27;REGISTERED&#x27;: 24} | 严格四规则冻结=2
-[2026-12-14 08:43:29 BJ] [DIAG] 独立研究组(G3/P2)冻结统计: 暂无冻结记录
-[2026-12-14 08:43:29 BJ] [DIAG] T-15 同轮报价冲突记录: 0 条
-[2026-12-14 08:43:29 BJ] [STEP 4/5] 检测到有效 API-Football 密钥，联动执行 auto_runner.py (closing)...
+    <pre class="log-box" id="repro-log-pre">[2026-12-14 08:58:14 BJ] ========================================================================
+[2026-12-14 08:58:14 BJ] 🚀 启动足球量化 V4.3 流水线 | mode=full | verify=True
+[2026-12-14 08:58:14 BJ] ========================================================================
+[2026-12-14 08:58:14 BJ] [STEP 1/5] 环境与配置自检...
+[2026-12-14 08:58:14 BJ]   Python=3.11.18 | ROOT=football_auto
+[2026-12-14 08:58:14 BJ]   输入赛程=Prematch_34.xlsx (exists=True) | 皇冠覆盖=manual_crown_overrides.csv (exists=True)
+[2026-12-14 08:58:14 BJ]   快照库=prematch_snapshots_v43.sqlite | 导出表=Prematch_latest_v4_3.xlsx
+[2026-12-14 08:58:14 BJ]   API_FOOTBALL_KEY: 已配置(len=32, d936****3e)
+[2026-12-14 08:58:14 BJ]   ODDSPAPI_KEY    : 未配置(走免费公开源/离线回归)
+[2026-12-14 08:58:14 BJ] [STEP 2/5] 运行 V4.1 / V4.2 / V4.3 回归自检套件...
+[2026-12-14 08:58:14 BJ]   -&gt; 执行 test_v41_regression.py ...
+    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 1 | T15拒 0
+    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 1 | T15拒 0
+    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 1 | 代理 0 | T15锁 0 | T15拒 0
+    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 1 | 代理 0 | T15锁 0 | T15拒 0
+    | ALL V4.1 REGRESSION TESTS PASSED!
+[2026-12-14 08:58:14 BJ]   -&gt; 执行 test_v42_regression.py ...
+    | [T15-TICK] 轻量巡检触发单场 T-15m 锁定: 1 场
+    | [T15-TICK] 轻量巡检触发单场 T-15m 锁定: 1 场
+    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 0 | T15拒 0
+    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 0 | T15拒 0
+    | ALL V4.2 REGRESSION TESTS PASSED!
+[2026-12-14 08:58:15 BJ]   -&gt; 执行 test_v43_regression.py ...
+    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 0 | T15拒 0
+    | ALL V4.3 REGRESSION TESTS PASSED!
+[2026-12-14 08:58:15 BJ] [STEP 2/5] 全部回归自检通过 ✅
+[2026-12-14 08:58:15 BJ] [STEP 3/5] 执行 V4.3 赔率采集引擎 (backfill_odds_crawler.py, mode=full)...
+    | [DONE] 匹配 10/34 | 有效 10 | 严格命中 0 | 代理 7 | T15锁 0 | T15拒 0
+[2026-12-14 08:58:41 BJ] [STEP 3/5] 采集进程结束，退出码 rc=0
+[2026-12-14 08:58:41 BJ] [DIAG] SQLite 总登记=34 | 状态分布={&#x27;COLLECTING&#x27;: 8, &#x27;FROZEN&#x27;: 2, &#x27;REGISTERED&#x27;: 24} | 严格四规则冻结=2
+[2026-12-14 08:58:41 BJ] [DIAG] 独立研究组(G3/P2)冻结统计: 暂无冻结记录
+[2026-12-14 08:58:41 BJ] [DIAG] T-15 同轮报价冲突记录: 0 条
+[2026-12-14 08:58:41 BJ] [STEP 4/5] 检测到有效 API-Football 密钥，联动执行 auto_runner.py (all)...
     | Traceback (most recent call last):
     |   File &quot;/home/runner/work/football_auto/football_auto/auto_runner.py&quot;, line 1328, in &lt;module&gt;
     |     raise SystemExit(main())
     |                      ^^^^^^
-    |   File &quot;/home/runner/work/football_auto/football_auto/auto_runner.py&quot;, line 1304, in main
-    |     rep = runner.stage_report()
-    |           ^^^^^^^^^^^^^^^^^^^^^
+    |   File &quot;/home/runner/work/football_auto/football_auto/auto_runner.py&quot;, line 1322, in main
+    |     out = runner.run_all()
+    |           ^^^^^^^^^^^^^^^^
+    |   File &quot;/home/runner/work/football_auto/football_auto/auto_runner.py&quot;, line 1023, in run_all
+    |     r_res = self.stage_report()
+    |             ^^^^^^^^^^^^^^^^^^^
     |   File &quot;/home/runner/work/football_auto/football_auto/auto_runner.py&quot;, line 996, in stage_report
     |     return generate_reports(
     |            ^^^^^^^^^^^^^^^^^
@@ -401,13 +420,13 @@
     |     brier_o_vals.append((float(r[&quot;m0_prop_O25&quot;]) - y_o) ** 2)
     |                          ^^^^^^^^^^^^^^^^^^^^^^^
     | ValueError: could not convert string to float: &#x27;&#x27;
-[2026-12-14 08:43:29 BJ] [STEP 4/5] auto_runner.py 完成，退出码 rc=1
-[2026-12-14 08:43:29 BJ] [STEP 5/5] 刷新研究看板 HTML (reports/dashboard_report.html &amp; index.html)...
+[2026-12-14 08:58:54 BJ] [STEP 4/5] auto_runner.py 完成，退出码 rc=1
+[2026-12-14 08:58:54 BJ] [STEP 5/5] 刷新研究看板 HTML (reports/dashboard_report.html &amp; index.html)...
 </pre>
   </section>
 
   <footer>
-    自动生成时间：2026-12-14 08:43 北京时间 · 历史归档与前瞻实盘严格分栏隔离 · 赛果均按 90 分钟常规时间结算（不含加时与点球）
+    自动生成时间：2026-12-14 08:58 北京时间 · 历史归档与前瞻实盘严格分栏隔离 · 赛果均按 90 分钟常规时间结算（不含加时与点球）
   </footer>
 </div>
 
