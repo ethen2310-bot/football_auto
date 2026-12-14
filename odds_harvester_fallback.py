@@ -61,6 +61,10 @@ def stamp(value):
 def name(value):
     return ' '.join(re.findall(r'[a-z0-9]+',unicodedata.normalize('NFKD',value.casefold()).encode('ascii','ignore').decode()))
 
+def team(value):
+    parts=name(value).split()
+    return ' '.join(p for p in parts if p not in {'fc','afc','sc','nk','fk','tc','ac'}) or name(value)
+
 def extract(item,now):
     """Read only dated opening outcomes from UTC full-time history, never substitute current prices."""
     ko=stamp(item['match_date'])
@@ -130,22 +134,33 @@ def run(db,out):
         return 0
     bykey=defaultdict(list)
     for f in fixtures:
-        h,a=name(f['home_team']),name(f['away_team'])
+        h,a=team(f['home_team']),team(f['away_team'])
         if h and a and h!=a: bykey[f['kickoff_ts'],h,a].append(f)
     days=sorted({datetime.fromtimestamp(k[0],UTC).strftime('%Y%m%d') for k in bykey})
     candidates={}
+    listed=0
     for day in days[:3]:
         links=call(['-d',day,'--links-only'],60)
+        listed+=len(links)
         print('[V47] listing',day,len(links),flush=True)
+        print('[V47] sample:',[(str(x.get('match_link','')).split('?')[0][:150], x.get('kickoff_utc')) for x in links[:2]])
         for x in links:
             url=x.get('match_link','')
-            if not url.startswith('https://www.oddsportal.com/football/') or ',' in url: continue
+            if not isinstance(url,str) or not url.startswith(('https://www.oddsportal.com/football/','https://www.oddsportal.com/match/','https://oddsportal.com/football/')) or ',' in url: continue
             try: ko=stamp(x['kickoff_utc'])
-            except (ValueError,KeyError,TypeError): continue
-            slug=' '+name(urlsplit(url).path)+' '
+            except (ValueError,KeyError,TypeError): ko=None
+            tokens=set(name(urlsplit(url).path).split())
+            # Links are discovery only. Require both ordered teams and exact UTC on the detail page.
+            scores=[]
             for k,fs in bykey.items():
-                if k[0]==ko and len(fs)==1 and all(' '+s+' ' in slug for s in k[1:]):
-                    candidates[url]=fs[0]
+                if len(fs)!=1: continue
+                left,right=[set(s.split())-{'al','city','united','club','sport','u21','u22','u23','women','w'} for s in k[1:]]
+                hits=[len(v & tokens) for v in (left,right)]
+                if all(hits) or (ko==k[0] and sum(hits)>=1):
+                    scores.append((sum(hits)+int(ko==k[0]),k))
+            scores.sort(reverse=True)
+            if scores and (len(scores)==1 or scores[0][0]>scores[1][0]):
+                candidates[url]=bykey[scores[0][1]][0]
     print('[V47] matched listing URLs:',len(candidates),flush=True)
     found=[]
     urls=list(candidates)
@@ -156,11 +171,15 @@ def run(db,out):
             book='Crown' if '皇冠' in f['rule_reason'] else 'Pinnacle'
             market='over_under' if book=='Pinnacle' else ('asian_handicap' if 'T1' in f['rule_reason'] else 'asian_handicap,over_under')
             records=call(['--match-link',url,'--market',market,'--target-bookmaker',book,'--odds-history'],90)
+            print('[V47] details',f['fixture_id'],book,len(records),flush=True)
             for x in records:
                 try:
-                    k=(stamp(x['match_date']),name(x['home_team']),name(x['away_team']))
-                    if bykey.get(k)!=[f]: continue
+                    k=(stamp(x['match_date']),team(x['home_team']),team(x['away_team']))
+                    if bykey.get(k)!=[f]:
+                        print('[V47] identity mismatch',k,flush=True)
+                        continue
                     result=extract(x,int(time.time()))
+                    print('[V47] accepted markets',list(result),flush=True)
                     if result:
                         found.append(dict(fixture_id=f['fixture_id'],kickoff=k[0],captured=int(time.time()),source=url,markets=result))
                 except (KeyError,TypeError,ValueError,AttributeError): continue
@@ -174,7 +193,7 @@ def run(db,out):
     tmp.replace(out)
     print('[V47] new evidence records:',len(found),flush=True)
     summary(len(candidates),len(found))
-    return 0 if found or candidates else 2
+    return 0 if listed else 2
 
 def index(data_dir):
     result=defaultdict(list)
@@ -182,7 +201,7 @@ def index(data_dir):
         if not path.stem.isdigit() or int(path.stem)<time.time()-7*86400: continue
         try:
             for row in json.loads(path.read_text(encoding='utf8')):
-                if row['source'].startswith('https://www.oddsportal.com/football/'):
+                if row['source'].startswith(('https://www.oddsportal.com/football/','https://www.oddsportal.com/match/','https://oddsportal.com/football/')):
                     result[(row['fixture_id'],row['kickoff'])].append(row)
         except (OSError,ValueError,TypeError,AttributeError,KeyError): continue
     return result
