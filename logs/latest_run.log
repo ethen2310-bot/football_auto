@@ -1,43 +1,43 @@
-[2026-12-14 18:10:49 BJ] ========================================================================
-[2026-12-14 18:10:49 BJ] 🚀 启动足球量化 V4.3 流水线 | mode=full | verify=True
-[2026-12-14 18:10:49 BJ] ========================================================================
-[2026-12-14 18:10:49 BJ] [STEP 1/5] 环境与配置自检...
-[2026-12-14 18:10:49 BJ]   Python=3.12.16 | ROOT=football_auto
-[2026-12-14 18:10:49 BJ]   输入赛程=Prematch_34.xlsx (exists=True) | 皇冠覆盖=manual_crown_overrides.csv (exists=True)
-[2026-12-14 18:10:49 BJ]   快照库=prematch_snapshots_v43.sqlite | 导出表=Prematch_latest_v4_3.xlsx
-[2026-12-14 18:10:49 BJ]   API_FOOTBALL_KEY: 已配置
-[2026-12-14 18:10:49 BJ]   ODDSPAPI_KEY    : 未配置(走免费公开源/离线回归)
-[2026-12-14 18:10:49 BJ] [STEP 2/5] 运行 V4.1 / V4.2 / V4.3 回归自检套件...
-[2026-12-14 18:10:49 BJ]   -> 执行 test_v41_regression.py ...
+[2026-12-14 18:13:50 BJ] ========================================================================
+[2026-12-14 18:13:50 BJ] 🚀 启动足球量化 V4.3 流水线 | mode=full | verify=True
+[2026-12-14 18:13:50 BJ] ========================================================================
+[2026-12-14 18:13:50 BJ] [STEP 1/5] 环境与配置自检...
+[2026-12-14 18:13:50 BJ]   Python=3.12.16 | ROOT=football_auto
+[2026-12-14 18:13:50 BJ]   输入赛程=Prematch_34.xlsx (exists=True) | 皇冠覆盖=manual_crown_overrides.csv (exists=True)
+[2026-12-14 18:13:50 BJ]   快照库=prematch_snapshots_v43.sqlite | 导出表=Prematch_latest_v4_3.xlsx
+[2026-12-14 18:13:50 BJ]   API_FOOTBALL_KEY: 已配置
+[2026-12-14 18:13:50 BJ]   ODDSPAPI_KEY    : 未配置(走免费公开源/离线回归)
+[2026-12-14 18:13:50 BJ] [STEP 2/5] 运行 V4.1 / V4.2 / V4.3 回归自检套件...
+[2026-12-14 18:13:50 BJ]   -> 执行 test_v41_regression.py ...
     | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 1 | T15拒 0
     | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 1 | T15拒 0
     | [DONE] 匹配 1/1 | 有效 1 | 严格命中 1 | 代理 0 | T15锁 0 | T15拒 0
     | [DONE] 匹配 1/1 | 有效 1 | 严格命中 1 | 代理 0 | T15锁 0 | T15拒 0
     | ALL V4.1 REGRESSION TESTS PASSED!
-[2026-12-14 18:10:50 BJ]   -> 执行 test_v42_regression.py ...
+[2026-12-14 18:13:50 BJ]   -> 执行 test_v42_regression.py ...
     | [T15-TICK] 轻量巡检触发单场 T-15m 锁定: 1 场
     | [T15-TICK] 轻量巡检触发单场 T-15m 锁定: 1 场
     | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 0 | T15拒 0
     | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 0 | T15拒 0
     | ALL V4.2 REGRESSION TESTS PASSED!
-[2026-12-14 18:10:50 BJ]   -> 执行 test_v43_regression.py ...
+[2026-12-14 18:13:51 BJ]   -> 执行 test_v43_regression.py ...
     | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 0 | T15拒 0
     | ALL V4.3 REGRESSION TESTS PASSED!
-[2026-12-14 18:10:50 BJ]   -> 执行 test_v44_regression.py ...
+[2026-12-14 18:13:51 BJ]   -> 执行 test_v44_regression.py ...
     | ALL V4.4 REGRESSION TESTS PASSED!
-[2026-12-14 18:10:50 BJ]   -> 执行 test_v45_regression.py ...
+[2026-12-14 18:13:51 BJ]   -> 执行 test_v45_regression.py ...
     | [PASS] V4.5 P0-1 OddsPapi 逐市场时间隔离
     | [PASS] V4.5 P0-2 OddsPapi 严格全场白名单
     | [PASS] V4.5 P0-3 旧库研究组与 T15 迁移审计隔离
     | [PASS] V4.5 P1 版本常量与文件头统一
     | ALL V4.5 REGRESSION CHECKS PASSED!
-[2026-12-14 18:10:51 BJ]   -> 执行 test_v46_regression.py ...
+[2026-12-14 18:13:51 BJ]   -> 执行 test_v46_regression.py ...
     | [PASS] V4.6 P0-1 双边未来时间戳拦截与UTC对象比较
     | [PASS] V4.6 P0-2 G3/P2 缺O样本连续重启一致性
     | [PASS] V4.6 P0-3 旧版V14 A级临盘降级与快照同步
     | [PASS] V4.6 P1 版本常量与入库校验
     | ALL V4.6 REGRESSION CHECKS PASSED!
-[2026-12-14 18:10:51 BJ]   -> 执行 test_auto_v2.py ...
+[2026-12-14 18:13:51 BJ]   -> 执行 test_auto_v2.py ...
     | test_01_pagination_and_rate_limit_headers (__main__.TestAutoV2EndToEnd.test_01_pagination_and_rate_limit_headers) ... ok
     | test_02_parsers_and_m1_isolation (__main__.TestAutoV2EndToEnd.test_02_parsers_and_m1_isolation) ... ok
     | test_03_earliest_opening_line_m1yan_aet_settlement_and_immutability (__main__.TestAutoV2EndToEnd.test_03_earliest_opening_line_m1yan_aet_settlement_and_immutability) ... ok
@@ -47,53 +47,43 @@
     | test_07_v23_temporal_leakage_decoupled_closing_strict_m1_and_missing_exec_brier (__main__.TestAutoV2EndToEnd.test_07_v23_temporal_leakage_decoupled_closing_strict_m1_and_missing_exec_brier) ... ok
     | test_08_active_screen_now_and_reproducible_log (__main__.TestAutoV2EndToEnd.test_08_active_screen_now_and_reproducible_log) ... ok
     | ----------------------------------------------------------------------
-    | Ran 8 tests in 0.200s
+    | Ran 8 tests in 0.286s
     | OK
-[2026-12-14 18:10:51 BJ]   -> 执行 test_crown_pending.py ...
+[2026-12-14 18:13:52 BJ]   -> 执行 test_crown_pending.py ...
     | ..
     | ----------------------------------------------------------------------
     | Ran 2 tests in 0.000s
     | OK
-[2026-12-14 18:10:51 BJ]   -> 执行 test_v47_regression.py ...
+[2026-12-14 18:13:52 BJ]   -> 执行 test_v47_regression.py ...
     | [PASS] V4.7 API-FOOTBALL 皇冠+平博初盘解析
     | [PASS] V4.7 OddsPapi /historical-odds 最早真实初盘提取
     | [PASS] V4.7 Odds-API.io 皇冠+平博直连解析
     | [PASS] V4.7 OddsHarvester JSON 皇冠+平博历史初盘解析
     | ALL V4.7 REGRESSION CHECKS PASSED!
-[2026-12-14 18:10:51 BJ]   -> 执行 test_harvest_live.py ...
+[2026-12-14 18:13:52 BJ]   -> 执行 test_harvest_live.py ...
     | [V47] live pending targets: 1
     | [V47] listing 20261215 1
+    | [V47] sample: [('https://www.oddsportal.com/football/home-away/', '2026-12-15 10:13:52 UTC')]
     | [V47] matched listing URLs: 1
+    | [V47] details 7 Crown 1
+    | [V47] accepted markets ['crown_h', 'pin_t']
     | [V47] new evidence records: 1
-[2026-12-14 18:10:51 BJ] [STEP 2/5] 全部回归自检通过 ✅
-[2026-12-14 18:10:51 BJ] [STEP 3/5] 执行 V4.3 赔率采集引擎 (backfill_odds_crawler.py, mode=full)...
+[2026-12-14 18:13:52 BJ] [STEP 2/5] 全部回归自检通过 ✅
+[2026-12-14 18:13:52 BJ] [STEP 3/5] 执行 V4.3 赔率采集引擎 (backfill_odds_crawler.py, mode=full)...
     | [DONE] 匹配 10/34 | 有效 10 | 严格命中 0 | 代理 7 | T15锁 0 | T15拒 0
-[2026-12-14 18:11:13 BJ] [STEP 3/5] 采集进程结束，退出码 rc=0
-[2026-12-14 18:11:13 BJ] [DIAG] SQLite 总登记=34 | 状态分布={'COLLECTING': 8, 'EXPIRED': 2, 'FROZEN': 2, 'REGISTERED': 22} | 严格四规则冻结=2
-[2026-12-14 18:11:13 BJ] [DIAG] 独立研究组(G3/P2)冻结统计: 暂无冻结记录
-[2026-12-14 18:11:13 BJ] [DIAG] T-15 同轮报价冲突记录: 0 条
-[2026-12-14 18:11:13 BJ] [STEP 4/5] 检测到有效 API-Football 密钥，联动执行 auto_runner.py (all)...
+[2026-12-14 18:14:11 BJ] [STEP 3/5] 采集进程结束，退出码 rc=0
+[2026-12-14 18:14:11 BJ] [DIAG] SQLite 总登记=34 | 状态分布={'COLLECTING': 8, 'EXPIRED': 2, 'FROZEN': 2, 'REGISTERED': 22} | 严格四规则冻结=2
+[2026-12-14 18:14:11 BJ] [DIAG] 独立研究组(G3/P2)冻结统计: 暂无冻结记录
+[2026-12-14 18:14:11 BJ] [DIAG] T-15 同轮报价冲突记录: 0 条
+[2026-12-14 18:14:11 BJ] [STEP 4/5] 检测到有效 API-Football 密钥，联动执行 auto_runner.py (all)...
     | {
     |   "collect": {
     |     "fixtures_fetched": 279,
     |     "snapshots_saved": 14989
     |   },
     |   "lock": {
-    |     "matches_locked": 10,
-    |     "locked_ids": [
-    |       "LOCK_APIFB_1601956_828d49cfd6",
-    |       "LOCK_APIFB_1632578_3db7b58dfa",
-    |       "LOCK_APIFB_1635361_aa5beccae7",
-    |       "LOCK_APIFB_1635362_2bd7b9dd63",
-    |       "LOCK_APIFB_1635363_6ab661bc39",
-    |       "LOCK_APIFB_1637016_fea34ca529",
-    |       "LOCK_APIFB_1655357_75085079ab",
-    |       "LOCK_APIFB_1655360_85cf7b91ca",
-    |       "LOCK_APIFB_1655361_14def573c8",
-    |       "LOCK_APIFB_1655362_0cb1894fe8"
-    |     ],
-    |     "vault_dir": "/home/runner/work/football_auto/football_auto/vault/LOCK_20261214T101124Z_fbf02ca642",
-    |     "manifest_sha256": "4d30a0f05a63263832d7bc4fd9f9a8812753088af2f019ec297c47f9601c5b74"
+    |     "matches_locked": 0,
+    |     "locked_ids": []
     |   },
     |   "closing_refresh": {
     |     "checked": 0,
@@ -127,11 +117,11 @@
     |     "brier_o": 0.232101
     |   },
     |   "api_requests_used": 19,
-    |   "api_daily_remaining": 6721
+    |   "api_daily_remaining": 6623
     | }
-[2026-12-14 18:11:24 BJ] [STEP 4/5] auto_runner.py 完成，退出码 rc=0
-[2026-12-14 18:11:24 BJ] [STEP 5/5] 刷新研究看板 HTML (reports/dashboard_report.html & index.html)...
-[2026-12-14 18:11:24 BJ] [STEP 5/5] 看板 HTML 刷新成功 ✅
-[2026-12-14 18:11:24 BJ] ========================================================================
-[2026-12-14 18:11:24 BJ] ✅ V4.7 流水线全部完成 | 耗时 34.98s | 日志已保存: logs/v43_run_20261214_181049.log
-[2026-12-14 18:11:24 BJ] ========================================================================
+[2026-12-14 18:14:21 BJ] [STEP 4/5] auto_runner.py 完成，退出码 rc=0
+[2026-12-14 18:14:21 BJ] [STEP 5/5] 刷新研究看板 HTML (reports/dashboard_report.html & index.html)...
+[2026-12-14 18:14:21 BJ] [STEP 5/5] 看板 HTML 刷新成功 ✅
+[2026-12-14 18:14:21 BJ] ========================================================================
+[2026-12-14 18:14:21 BJ] ✅ V4.7 流水线全部完成 | 耗时 31.31s | 日志已保存: logs/v43_run_20261214_181350.log
+[2026-12-14 18:14:21 BJ] ========================================================================
