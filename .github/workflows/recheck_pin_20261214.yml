@@ -30,10 +30,11 @@ jobs:
           for fid in [1654612,1634482,1634483,1634485,1634486,1635361,1637016,1655357,1655360,1655362]:
               home,away,ko=db.execute('select home_team,away_team,kickoff_ts from fixtures_catalog where fixture_id=?',(fid,)).fetchone()
               matches.append([fid,home,away,ko])
+              if fid!=1655357: continue
               old=db.execute("select line,home_or_over,away_or_under,captured_utc_iso,api_update_iso from odds_snapshots_raw where fixture_id=? and bookmaker='Pinnacle' and market='OU' and is_main_line=1 order by captured_utc_iso,snapshot_id",(fid,)).fetchall()
               print('FIRST',fid,len(old),old[:1])
               try:
-                  data=api.get('/odds',{'fixture':fid,'bookmaker':4})['response']
+                  data=api.get('/odds',{'fixture':fid})['response']
                   now=datetime.datetime.now(datetime.timezone.utc).isoformat()
                   rows=[x for item in data for x in parse_odds_response_item(item,now) if x['fixture_id']==fid and x['market']=='OU' and x['is_main_line'] and x['bookmaker']=='Pinnacle']
                   print('FRESH',fid,now,[(r['line'],r['home_or_over'],r['away_or_under'],r['api_update_iso']) for r in rows])
@@ -48,7 +49,28 @@ jobs:
           import json,time
           from odds_harvester_fallback import call,team,stamp,name
           matches=json.load(open('matches.json'))
-          links=call(['-d','20261214','--links-only','--include-started'],90)
+          import tempfile,subprocess,sys,pathlib
+          def lookup(flag,value):
+              with tempfile.TemporaryDirectory() as d:
+                  p=pathlib.Path(d)/'lookup.json'
+                  try:
+                      cmd=[sys.executable,'-m','oddsharvester','search',flag,value,'--headless','-o',str(p)]
+                      if flag=='--query': cmd+=['--sport','football']
+                      r=subprocess.run(cmd,capture_output=True,text=True,timeout=28)
+                      if 'rate limited' in r.stderr.lower(): raise SystemExit('Rate limited')
+                      if r.returncode: print('SEARCH_ERROR',value,r.stderr[-160:]);return []
+                      return json.loads(p.read_text())
+                  except (ValueError, OSError,subprocess.TimeoutExpired): return []
+          links=[]
+          for fid,h,a,ko in matches:
+              query={1635361:'Kampala City',1655357:'Gabes',1655360:'Megrine',1655362:'Ben Arous',1637016:'Karditsas',1634482:'Arar',1634483:'Hetten',1634486:'Al Qalah'}.get(fid,h)
+              teams=lookup('--query',query)
+              print('SEARCH',fid,[(x['name'],x['country']) for x in teams[:3]])
+              for x in teams[:1]:
+                  for event in lookup('--team-id',x['team_id']):
+                      if event.get('kickoff_utc') and stamp(event['kickoff_utc'])==ko:
+                          print('FOUND',fid,event['home_team'],event['away_team'],event['match_link'])
+                          links.append(event)
           print('LISTED',len(links))
           batch={}
           for fid,h,a,ko in matches:
@@ -57,9 +79,9 @@ jobs:
                   url=x.get('match_link','')
                   if not url.startswith('https://www.oddsportal.com/football/'): continue
                   parts=set(name(url).split())
-                  if all((set(team(t).split())-{'al','united','sc','fc','as','us','club','city'})&parts for t in [h,a]): urls.append(url)
+                  if stamp(x['kickoff_utc'])==ko and all((set(team(t).split())-{'al','united','sc','fc','as','us','club','city'})&parts for t in [h,a]): urls.append(url)
               print('DISCOVERY',fid,urls[:2])
-              if len(urls)==1: batch[urls[0]]=(fid,h,a,ko)
+              if len(set(urls))==1: batch[urls[0]]=(fid,h,a,ko)
           if batch:
               records=call(['--match-link',','.join(batch),'--market','over_under','--target-bookmaker','Pinnacle','--odds-history','--concurrency','1'],460)
               for x in records:
