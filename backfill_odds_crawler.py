@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-足球赔率自动采集与 T-15 分钟临盘守护脚本 v4.2（巡检与全局扫描统一 + API-FB分组保留 + G3/P2双边独立冻结）
+足球赔率自动采集与 T-15 分钟临盘守护脚本 v4.6（双边最晚/未来时间戳拦截 + UTC对象比较 + G3/P2重启一致性 + 旧版A级降级同步 + 版本入库）
 ================================================================================
 完整落实 V3.2 审计全部 12 项 P0/P1 修复：
   [01/02] 严格时间上下界校验：provider_quote_utc 必须存在且满足
@@ -40,8 +40,11 @@ from openpyxl.utils import get_column_letter
 
 USER_AGENT = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
 BJ_TZ = timezone(timedelta(hours=8))
-SCRIPT_VERSION = "V4.3"
+SCRIPT_VERSION = "V4.6"
 MODEL_VERSION = "V1.0_FROZEN"
+PROB_ENGINE_VERSION = "M0_V1.1"
+RULE_ENGINE_VERSION = "STRICT4_G3P2_V1.5"
+DB_SCHEMA_VERSION = "V4.6"
 
 EURO_LEAGUES = [
     "E0", "E1", "E2", "E3", "EC",
@@ -240,31 +243,35 @@ def validate_t15_temporal_integrity(
     checked_utc: datetime,
     kickoff_bj: Optional[datetime],
     max_age_min: float = 30.0,
+    provider_quote_max_utc: str = "",
 ) -> Tuple[bool, Optional[float], str]:
     """
-    [P0-1 & P0-2] 严格时间上下界校验：
-      1. 必须具备有效 provider_quote_utc（缺失直接拒绝）；
-      2. 必须满足 provider_quote_utc <= downloaded_utc <= checked_utc < kickoff_utc；
-      3. 必须满足 0 <= quote_age_min <= max_age_min（负数或超龄均拒绝）。
+    [V4.6 P0-1] 严格时间上下界校验（UTC datetime 对象比较）：
+      1. 必须具备有效最早/最晚 provider_quote_utc（缺失直接拒绝）；
+      2. 最晚报价时间必须满足 pq_max_dt <= downloaded_utc <= checked_utc < kickoff_utc（拦截双边中任一腿为未来时间）；
+      3. 最早报价时间必须满足 0 <= quote_age_min <= max_age_min（拦截双边中任一腿过期）。
     """
     pq_dt = _parse_iso_utc(provider_quote_utc)
     if pq_dt is None:
         return False, None, "拒绝T15(缺少供应商报价时间戳)"
+    pq_max_dt = _parse_iso_utc(provider_quote_max_utc) if provider_quote_max_utc else pq_dt
+    if pq_max_dt is None:
+        return False, None, "拒绝T15(最晚腿报价时间戳无效)"
 
     dl_dt = _parse_iso_utc(downloaded_utc)
     if dl_dt is None:
         return False, None, "拒绝T15(缺少实际下载时间戳)"
-    if pq_dt > dl_dt + timedelta(seconds=5):
-        return False, round((checked_utc - pq_dt).total_seconds() / 60.0, 1), "拒绝T15(供应商时间晚于下载时间)"
+    if pq_max_dt > checked_utc:
+        return False, round((checked_utc - pq_max_dt).total_seconds() / 60.0, 1), "拒绝T15(存在未来时间戳腿)"
+    if pq_max_dt > dl_dt + timedelta(seconds=5):
+        return False, round((checked_utc - pq_max_dt).total_seconds() / 60.0, 1), "拒绝T15(供应商时间晚于下载时间)"
     if dl_dt > checked_utc + timedelta(seconds=5):
         return False, round((checked_utc - pq_dt).total_seconds() / 60.0, 1), "拒绝T15(下载时间晚于检查时间)"
-    if pq_dt > checked_utc:
-        return False, round((checked_utc - pq_dt).total_seconds() / 60.0, 1), "拒绝T15(未来时间戳)"
 
     if kickoff_bj is not None:
         ko_utc = kickoff_bj.replace(tzinfo=BJ_TZ).astimezone(timezone.utc)
-        if checked_utc >= ko_utc or pq_dt >= ko_utc:
-            return False, round((checked_utc - pq_dt).total_seconds() / 60.0, 1), "拒绝T15(已开赛或赛后时间戳)"
+        if checked_utc >= ko_utc or pq_max_dt >= ko_utc:
+            return False, round((checked_utc - pq_max_dt).total_seconds() / 60.0, 1), "拒绝T15(已开赛或赛后时间戳)"
 
     age_min = round((checked_utc - pq_dt).total_seconds() / 60.0, 1)
     if age_min < 0:
@@ -965,35 +972,125 @@ def load_oddspapi_markets(api_key: str, cache_dir: Path) -> Dict[str, Dict[str, 
     return out
 
 
+def _oddspapi_is_excluded_market(text: str) -> bool:
+    """[V4.5 P0-2] 严格排除半场、单队、角球、红黄牌、球员及特殊时段盘口。"""
+    t = f" {text.lower()} "
+    bad_terms = (
+        "first half", "1st half", "2nd half", "second half", "half time", "halftime",
+        " 1h ", " 2h ", " half ",
+        "home team", "away team", "team total", "home goals", "away goals",
+        "home total", "away total", "home over", "away over", "home under", "away under",
+        "corner", "card", "booking", "yellow", "red card", "shot", "foul", "offside",
+        "throw", "player", "goalscorer", "scorer", "interval", "10 min", "15 min",
+        "odd/even", "even/odd", "both teams", "btts", "clean sheet", "win to nil",
+        "penalty", "extra time", "overtime", "to qualify", "method of",
+    )
+    return any(b in t for b in bad_terms)
+
+
+def _oddspapi_is_ft_ou_market(mid: str, mname: str, sides: List[Tuple[str, float, bool, Optional[float], str]]) -> bool:
+    """[V4.5 P0-2] 仅允许全场进球大小球（market 1010 或规范全场进球盘口名；无meta时仅认纯over/under）。"""
+    if str(mid) == "1010":
+        return True
+    mn = re.sub(r"\s+", " ", (mname or "").strip().lower())
+    if _oddspapi_is_excluded_market(mn):
+        return False
+    if any(_oddspapi_is_excluded_market(s[0]) for s in sides):
+        return False
+    if mn:
+        allowed_exact = {
+            "total goals", "full time total goals", "fulltime total goals",
+            "goals over/under", "over/under", "match goals",
+            "goal line", "asian total", "asian total goals", "total goals over/under",
+        }
+        if mn in allowed_exact:
+            return True
+        if re.fullmatch(r"(?:full\s*time\s+)?(?:total\s+goals|goals\s+over/under|over/under|match\s+goals)(?:\s*\d+(?:\.\d+)?)?", mn):
+            return True
+        return False
+    # 无 markets_meta 时，仅认 bookmakerOutcomeId 含 over/under 且不含任何黑名单关键词的纯二元大小盘
+    s_txt = f"{sides[0][0]} {sides[1][0]}"
+    return ("over" in s_txt and "under" in s_txt)
+
+
+def _oddspapi_is_ft_ah_market(mname: str, sides: List[Tuple[str, float, bool, Optional[float], str]]) -> bool:
+    """[V4.5 P0-2] 仅允许全场亚洲让球盘（规范全场亚盘名；无meta时仅认纯home/away）。"""
+    mn = re.sub(r"\s+", " ", (mname or "").strip().lower())
+    if _oddspapi_is_excluded_market(mn):
+        return False
+    # 注意：AH 的 sides[i][0] 含有 home/away，不能用含 "home"/"away" 单词的黑名单，只检查非 home/away 的黑名单
+    side_txt = f" {sides[0][0]} {sides[1][0]} ".lower()
+    ah_bad = ("half", "corner", "card", "booking", "shot", "foul", "offside", "player", "team", "extra time", "overtime")
+    if any(b in side_txt for b in ah_bad):
+        return False
+    if mn:
+        allowed_exact = {
+            "asian handicap", "full time asian handicap", "fulltime asian handicap",
+            "handicap", "match handicap", "asian handicap (0.0)",
+        }
+        if mn in allowed_exact or mn.startswith("asian handicap "):
+            return True
+        return False
+    return (("home" in sides[0][0] and "away" in sides[1][0]) or ("away" in sides[0][0] and "home" in sides[1][0]))
+
+
+def _dt_utc_pair(ts_list: List[str]) -> Tuple[str, str]:
+    """将多条腿的 ISO 时间字符串全部解析为 UTC datetime，返回 (最早UTC, 最晚UTC)；任一无效则返回 ('', '')。"""
+    if not ts_list or any(not t for t in ts_list):
+        return "", ""
+    dts: List[datetime] = []
+    for t in ts_list:
+        dt = _parse_iso_utc(t)
+        if dt is None:
+            return "", ""
+        dts.append(dt)
+    return min(dts).strftime("%Y-%m-%dT%H:%M:%SZ"), max(dts).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def _oddspapi_extract_ou_ah_from_book(
     book_obj: Dict[str, Any],
     markets_meta: Dict[str, Dict[str, Any]],
-) -> Tuple[Optional[Tuple[float, float, float]], Optional[Tuple[float, float]], Optional[Tuple[float, float, float]], Optional[Tuple[float, float, float]], str]:
-    """从 OddsPapi 单个 bookmakerOdds 对象提取 1X2 / OU2.5 / 主大小球 / 主亚盘 及最新 changedAt。"""
+) -> Tuple[
+    Optional[Tuple[float, float, float]],
+    Optional[Tuple[float, float]],
+    Optional[Tuple[float, float, float]],
+    Optional[Tuple[float, float, float]],
+    str,
+    Dict[str, str],
+    Dict[str, str],
+]:
+    """[V4.6 P0-1/P0-2] 逐市场独立提取双边完整腿 UTC 最早与最晚时间戳 (ts_map, ts_max_map)。"""
     mkts = book_obj.get("markets") or {}
-    latest_ts = ""
+    ts_map: Dict[str, str] = {"1X2": "", "OU25": "", "MAIN_OU": "", "AH": ""}
+    ts_max_map: Dict[str, str] = {"1X2": "", "OU25": "", "MAIN_OU": "", "AH": ""}
+    all_leg_dts: List[datetime] = []
 
-    def _upd_ts(p_obj: Dict[str, Any]) -> None:
-        nonlocal latest_ts
+    def _leg_ts(p_obj: Dict[str, Any]) -> str:
         ts = str(p_obj.get("bookmakerChangedAt") or p_obj.get("changedAt") or "")
-        if ts and ts > latest_ts:
-            latest_ts = ts
+        dt = _parse_iso_utc(ts)
+        if dt is not None:
+            all_leg_dts.append(dt)
+            return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+        return ""
 
-    # 1. 1X2 (market 101)
+    # 1. 1X2 (market 101) — 3 腿必须全部具备有效 UTC 时间戳
     m1x2 = None
     m101 = mkts.get("101")
     if isinstance(m101, dict) and m101.get("marketActive", True):
         oc = m101.get("outcomes") or {}
         legs = []
+        leg_ts_list: List[str] = []
         for oid in ("101", "102", "103"):
             p0 = (oc.get(oid) or {}).get("players", {}).get("0", {})
             if p0.get("active") is not False and _to_float(p0.get("price")):
                 legs.append(float(p0["price"]))
-                _upd_ts(p0)
+                leg_ts_list.append(_leg_ts(p0))
         if len(legs) == 3 and all(x > 1.0 for x in legs):
             m1x2 = (legs[0], legs[1], legs[2])
+            t_min, t_max = _dt_utc_pair(leg_ts_list)
+            ts_map["1X2"], ts_max_map["1X2"] = t_min, t_max
 
-    # 2. O/U 2.5 (market 1010)
+    # 2. O/U 2.5 (market 1010) — 双边腿必须同时具备有效 UTC 时间戳
     ou25 = None
     m1010 = mkts.get("1010")
     if isinstance(m1010, dict) and m1010.get("marketActive", True):
@@ -1003,12 +1100,12 @@ def _oddspapi_extract_ou_ah_from_book(
         ov_p, un_p = _to_float(ov.get("price")), _to_float(un.get("price"))
         if ov.get("active") is not False and un.get("active") is not False and ov_p and un_p and ov_p > 1.0 and un_p > 1.0:
             ou25 = (ov_p, un_p)
-            _upd_ts(ov)
-            _upd_ts(un)
+            t_min, t_max = _dt_utc_pair([_leg_ts(ov), _leg_ts(un)])
+            ts_map["OU25"], ts_max_map["OU25"] = t_min, t_max
 
-    # 3. 通用扫描所有大小球与亚盘（结合 markets_meta 或 bookmakerOutcomeId 如 "2.75/over", "-0.5/home"）
-    ou_cands: List[Tuple[bool, float, float, float, float]] = []
-    ah_cands: List[Tuple[bool, float, float, float, float]] = []
+    # 3. 通用扫描所有全场大小球与亚盘（严格全场白名单 + 逐市场双边时间戳）
+    ou_cands: List[Tuple[bool, float, float, float, float, str, str]] = []
+    ah_cands: List[Tuple[bool, float, float, float, float, str, str]] = []
     for mid, mobj in mkts.items():
         if not isinstance(mobj, dict) or mobj.get("marketActive") is False:
             continue
@@ -1038,12 +1135,12 @@ def _oddspapi_extract_ou_ah_from_book(
                 m_num = re.search(r"([+-]?\d+(?:\.\d+)?)", oname or mname)
                 if m_num:
                     line_val = _to_float(m_num.group(1))
-            sides.append((f"{boid} {oname}".strip(), pr, bool(p0.get("mainLine")), line_val, str(p0.get("bookmakerChangedAt") or p0.get("changedAt") or "")))
+            sides.append((f"{boid} {oname}".strip(), pr, bool(p0.get("mainLine")), line_val, _leg_ts(p0)))
         if len(sides) != 2:
             continue
 
-        is_ou = ("over/under" in mname or "total" in mname or "over" in sides[0][0] or "over" in sides[1][0] or mid == "1010")
-        is_ah = ("asian handicap" in mname or "handicap" in mname or ("home" in sides[0][0] and "away" in sides[1][0]) or ("away" in sides[0][0] and "home" in sides[1][0]))
+        is_ou = _oddspapi_is_ft_ou_market(str(mid), mname, sides)
+        is_ah = _oddspapi_is_ft_ah_market(mname, sides)
 
         if is_ou and not is_ah:
             ov_s = next((s for s in sides if "over" in s[0] or "大" in s[0]), None)
@@ -1052,47 +1149,48 @@ def _oddspapi_extract_ou_ah_from_book(
                 t_line = ov_s[3]
                 if 0.5 <= t_line <= 6.5:
                     is_main = ov_s[2] or un_s[2]
-                    ou_cands.append((is_main, abs(ov_s[1] - un_s[1]), t_line, ov_s[1], un_s[1]))
-                    for ts in (ov_s[4], un_s[4]):
-                        if ts and ts > latest_ts:
-                            latest_ts = ts
+                    t_min, t_max = _dt_utc_pair([ov_s[4], un_s[4]])
+                    ou_cands.append((is_main, abs(ov_s[1] - un_s[1]), t_line, ov_s[1], un_s[1], t_min, t_max))
                     if abs(t_line - 2.5) < 1e-6 and ou25 is None:
                         ou25 = (ov_s[1], un_s[1])
-        elif is_ah:
+                        ts_map["OU25"], ts_max_map["OU25"] = t_min, t_max
+        elif is_ah and not is_ou:
             hm_s = next((s for s in sides if "home" in s[0] or "1" == s[0]), None)
             aw_s = next((s for s in sides if "away" in s[0] or "2" == s[0]), None)
             if hm_s and aw_s and hm_s[3] is not None:
                 h_line = hm_s[3]
                 is_main = hm_s[2] or aw_s[2]
-                ah_cands.append((is_main, abs(hm_s[1] - aw_s[1]), h_line, hm_s[1], aw_s[1]))
-                for ts in (hm_s[4], aw_s[4]):
-                    if ts and ts > latest_ts:
-                        latest_ts = ts
+                t_min, t_max = _dt_utc_pair([hm_s[4], aw_s[4]])
+                ah_cands.append((is_main, abs(hm_s[1] - aw_s[1]), h_line, hm_s[1], aw_s[1], t_min, t_max))
 
     main_ou = None
     if ou_cands:
         ou_cands.sort(key=lambda x: (0 if x[0] else 1, x[1]))
         main_ou = (ou_cands[0][2], ou_cands[0][3], ou_cands[0][4])
+        ts_map["MAIN_OU"], ts_max_map["MAIN_OU"] = ou_cands[0][5], ou_cands[0][6]
 
     main_ah = None
     if ah_cands:
         ah_cands.sort(key=lambda x: (0 if x[0] else 1, x[1]))
         main_ah = (ah_cands[0][2], ah_cands[0][3], ah_cands[0][4])
+        ts_map["AH"], ts_max_map["AH"] = ah_cands[0][5], ah_cands[0][6]
 
-    return m1x2, ou25, main_ou, main_ah, latest_ts
+    latest_ts = max(all_leg_dts).strftime("%Y-%m-%dT%H:%M:%SZ") if all_leg_dts else ""
+    return m1x2, ou25, main_ou, main_ah, latest_ts, ts_map, ts_max_map
 
 
-def _parse_oddspapi_odds_payload_detailed(
+def _parse_oddspapi_odds_payload_v46(
     odds_json: Dict[str, Any],
     markets_meta: Dict[str, Dict[str, Any]],
     phase: str = "OPEN",
-) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Tuple[float, float, float]], Dict[str, Tuple[float, float]], str, Dict[str, str]]:
-    """[V4.1 P0-1] 逐公司独立提取报价时间戳 group_quote_utc，绝不允许不同公司共用同一最新时间戳。"""
+) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Tuple[float, float, float]], Dict[str, Tuple[float, float]], str, Dict[str, str], Dict[str, str]]:
+    """[V4.6 P0-1] 逐公司且逐市场独立提取最早/最晚 UTC 报价时间戳 (group_quote_utc, group_quote_max_utc)。"""
     groups: Dict[str, Dict[str, Any]] = {}
     group_quote_utc: Dict[str, str] = {}
+    group_quote_max_utc: Dict[str, str] = {}
     m0_1x2: Dict[str, Tuple[float, float, float]] = {}
     m0_ou25: Dict[str, Tuple[float, float]] = {}
-    best_ts = ""
+    best_dt: Optional[datetime] = None
     fallback_ts = str(odds_json.get("updatedAt") or "")
 
     book_odds = odds_json.get("bookmakerOdds") or {}
@@ -1101,10 +1199,12 @@ def _parse_oddspapi_odds_payload_detailed(
             continue
         if bobj.get("suspended"):
             continue
-        m1x2, ou25, main_ou, main_ah, ts = _oddspapi_extract_ou_ah_from_book(bobj, markets_meta)
-        bm_ts = ts or str(bobj.get("changedAt") or bobj.get("updatedAt") or "")
-        if ts and ts > best_ts:
-            best_ts = ts
+        m1x2, ou25, main_ou, main_ah, ts, ts_map, ts_max_map = _oddspapi_extract_ou_ah_from_book(bobj, markets_meta)
+        has_any_leg_ts = bool(ts)
+        bm_level_ts = "" if has_any_leg_ts else str(bobj.get("changedAt") or bobj.get("updatedAt") or "")
+        ts_dt = _parse_iso_utc(ts)
+        if ts_dt is not None and (best_dt is None or ts_dt > best_dt):
+            best_dt = ts_dt
 
         if slug in ODDSPAPI_M0_MAP:
             m0_name = ODDSPAPI_M0_MAP[slug]
@@ -1113,43 +1213,51 @@ def _parse_oddspapi_odds_payload_detailed(
             if ou25:
                 m0_ou25[m0_name] = ou25
 
+        def _set_g(gkey: str, gval: Dict[str, Any], mkt_k: str) -> None:
+            groups[gkey] = gval
+            group_quote_utc[gkey] = ts_map.get(mkt_k) or bm_level_ts
+            group_quote_max_utc[gkey] = ts_max_map.get(mkt_k) or bm_level_ts
+
         if slug == "bet365":
             if m1x2:
                 k_h, k_d, k_a = ("B365H", "B365D", "B365A") if phase == "OPEN" else ("B365CH", "B365CD", "B365CA")
-                groups["B365_1X2"] = {k_h: m1x2[0], k_d: m1x2[1], k_a: m1x2[2]}
-                group_quote_utc["B365_1X2"] = bm_ts
+                _set_g("B365_1X2", {k_h: m1x2[0], k_d: m1x2[1], k_a: m1x2[2]}, "1X2")
             if ou25:
                 k_o, k_u = ("B365>2.5", "B365<2.5") if phase == "OPEN" else ("B365C>2.5", "B365C<2.5")
-                groups["B365_OU25"] = {k_o: ou25[0], k_u: ou25[1]}
-                group_quote_utc["B365_OU25"] = bm_ts
+                _set_g("B365_OU25", {k_o: ou25[0], k_u: ou25[1]}, "OU25")
             if main_ah:
                 k_h, k_o, k_a = ("AHh", "B365AHH", "B365AHA") if phase == "OPEN" else ("AHCh", "B365CAHH", "B365CAHA")
-                groups["B365_AH"] = {k_h: main_ah[0], k_o: main_ah[1], k_a: main_ah[2]}
-                group_quote_utc["B365_AH"] = bm_ts
+                _set_g("B365_AH", {k_h: main_ah[0], k_o: main_ah[1], k_a: main_ah[2]}, "AH")
         elif slug == "pinnacle":
             if main_ou:
                 k_t, k_o, k_u = ("PIN_MAIN_OU_LINE", "PIN_MAIN_OU_OVER", "PIN_MAIN_OU_UNDER") if phase == "OPEN" else ("PIN_CLOSE_OU_LINE", "PIN_CLOSE_OU_OVER", "PIN_CLOSE_OU_UNDER")
                 gkey = "PIN_OPEN_MAIN_OU" if phase == "OPEN" else "PIN_CLOSE_MAIN_OU"
-                groups[gkey] = {k_t: main_ou[0], k_o: main_ou[1], k_u: main_ou[2]}
-                group_quote_utc[gkey] = bm_ts
+                _set_g(gkey, {k_t: main_ou[0], k_o: main_ou[1], k_u: main_ou[2]}, "MAIN_OU")
             if main_ah:
                 k_h, k_o, k_a = ("PIN_OPEN_AH", "PIN_OPEN_AHH", "PIN_OPEN_AHA") if phase == "OPEN" else ("PIN_CLOSE_AH", "PIN_CLOSE_AHH", "PIN_CLOSE_AHA")
                 gkey = "PIN_OPEN_AH" if phase == "OPEN" else "PIN_CLOSE_AH"
-                groups[gkey] = {k_h: main_ah[0], k_o: main_ah[1], k_a: main_ah[2]}
-                group_quote_utc[gkey] = bm_ts
+                _set_g(gkey, {k_h: main_ah[0], k_o: main_ah[1], k_a: main_ah[2]}, "AH")
         elif slug == "singbet":
             if main_ah:
                 k_h, k_o, k_a = ("SINGBET_INIT_H", "SINGBET_INIT_AHH", "SINGBET_INIT_AHA") if phase == "OPEN" else ("SINGBET_T15_H", "SINGBET_T15_AHH", "SINGBET_T15_AHA")
                 gkey = "SINGBET_INIT_AH" if phase == "OPEN" else "SINGBET_T15_AH"
-                groups[gkey] = {k_h: main_ah[0], k_o: main_ah[1], k_a: main_ah[2]}
-                group_quote_utc[gkey] = bm_ts
+                _set_g(gkey, {k_h: main_ah[0], k_o: main_ah[1], k_a: main_ah[2]}, "AH")
             if main_ou:
                 k_t, k_o, k_u = ("SINGBET_INIT_T", "SINGBET_INIT_OVER", "SINGBET_INIT_UNDER") if phase == "OPEN" else ("SINGBET_T15_T", "SINGBET_T15_OVER", "SINGBET_T15_UNDER")
                 gkey = "SINGBET_INIT_OU" if phase == "OPEN" else "SINGBET_T15_OU"
-                groups[gkey] = {k_t: main_ou[0], k_o: main_ou[1], k_u: main_ou[2]}
-                group_quote_utc[gkey] = bm_ts
+                _set_g(gkey, {k_t: main_ou[0], k_o: main_ou[1], k_u: main_ou[2]}, "MAIN_OU")
 
-    return groups, m0_1x2, m0_ou25, best_ts or fallback_ts, group_quote_utc
+    best_ts_s = best_dt.strftime("%Y-%m-%dT%H:%M:%SZ") if best_dt is not None else fallback_ts
+    return groups, m0_1x2, m0_ou25, best_ts_s, group_quote_utc, group_quote_max_utc
+
+
+def _parse_oddspapi_odds_payload_detailed(
+    odds_json: Dict[str, Any],
+    markets_meta: Dict[str, Dict[str, Any]],
+    phase: str = "OPEN",
+) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Tuple[float, float, float]], Dict[str, Tuple[float, float]], str, Dict[str, str]]:
+    groups, m0_1x2, m0_ou25, best_ts_s, group_quote_utc, _ = _parse_oddspapi_odds_payload_v46(odds_json, markets_meta, phase=phase)
+    return groups, m0_1x2, m0_ou25, best_ts_s, group_quote_utc
 
 
 def _parse_oddspapi_odds_payload(
@@ -1301,7 +1409,7 @@ def fetch_oddspapi_prematch(
     return records
 
 
-def fetch_oddspapi_single_fixture_t15(api_key: str, fixture_id: str, cache_dir: Path) -> Optional[Tuple[Dict[str, Any], str, str, str, Dict[str, Dict[str, Any]], Dict[str, str]]]:
+def fetch_oddspapi_single_fixture_t15(api_key: str, fixture_id: str, cache_dir: Path) -> Optional[Tuple[Dict[str, Any], str, str, str, Dict[str, Dict[str, Any]], Dict[str, str], Dict[str, str]]]:
     if not api_key or not fixture_id:
         return None
     markets_meta = load_oddspapi_markets(api_key, cache_dir)
@@ -1787,6 +1895,7 @@ class PrematchSnapshotLedger:
         ]:
             self._ensure_column("research_group_observations", col, cdef)
         self._ensure_column("t15_market_evidence", "time_granularity", "TEXT DEFAULT ''")
+        self._ensure_column("t15_market_evidence", "time_evidence_grade", "TEXT DEFAULT ''")
         self.conn.execute("""
             CREATE TABLE IF NOT EXISTS t15_market_conflicts (
                 match_key TEXT NOT NULL,
@@ -1828,6 +1937,39 @@ class PrematchSnapshotLedger:
             ("prob_grade", "TEXT DEFAULT ''"),
         ]:
             self._ensure_column("research_rule_snapshots", col, cdef)
+        for tbl in ("frozen_initial_predictions", "research_rule_snapshots", "t15_market_evidence"):
+            for vcol, vdef in [
+                ("script_version", "TEXT DEFAULT ''"),
+                ("prob_engine_version", "TEXT DEFAULT ''"),
+                ("rule_engine_version", "TEXT DEFAULT ''"),
+                ("db_schema_version", "TEXT DEFAULT ''"),
+            ]:
+                self._ensure_column(tbl, vcol, vdef)
+        self.conn.execute("""
+            CREATE TABLE IF NOT EXISTS legacy_quarantined_research_rules (
+                match_key TEXT NOT NULL,
+                rule_code TEXT NOT NULL,
+                quarantined_utc TEXT NOT NULL,
+                quarantine_reason TEXT NOT NULL,
+                p_val REAL,
+                o_val REAL,
+                n_1x2_books INTEGER DEFAULT 0,
+                verdict TEXT DEFAULT '',
+                raw_row_json TEXT NOT NULL,
+                PRIMARY KEY (match_key, rule_code)
+            )
+        """)
+        self.conn.execute("""
+            CREATE TABLE IF NOT EXISTS legacy_quarantined_t15_evidence (
+                match_key TEXT NOT NULL,
+                bookmaker TEXT NOT NULL,
+                market TEXT NOT NULL,
+                quarantined_utc TEXT NOT NULL,
+                quarantine_reason TEXT NOT NULL,
+                raw_row_json TEXT NOT NULL,
+                PRIMARY KEY (match_key, bookmaker, market)
+            )
+        """)
         self._migrate_legacy_frozen_predictions()
         self.conn.commit()
 
@@ -1929,6 +2071,140 @@ class PrematchSnapshotLedger:
                         (now_s, mk, "SYNCED_VALID_FROZEN", "同步旧库合法冻结状态为FROZEN", json.dumps({"prev_state": snap[1]}, ensure_ascii=False)),
                     )
                     stats["synced"] += 1
+        # [V4.5 P0-3] 审计旧库 research_rule_snapshots（G3/P2 边界舍入、缺失家数或不可用冻结）
+        rr_cols = [r[1] for r in self.conn.execute("PRAGMA table_info(research_rule_snapshots)").fetchall()]
+        rr_rows = self.conn.execute("SELECT * FROM research_rule_snapshots").fetchall()
+        for r in rr_rows:
+            rd = dict(zip(rr_cols, r))
+            mk = rd["match_key"]
+            rc = str(rd.get("rule_code") or "")
+            p_v = _to_float(rd.get("p_val"))
+            o_v = _to_float(rd.get("o_val"))
+            n_b = int(rd.get("n_1x2_books") or 0)
+            is_usable = int(rd.get("is_usable") or 0)
+            is_hit = int(rd.get("is_hit") or 0)
+            bad_reason = ""
+            row_sv = str(rd.get("script_version") or "").strip()
+            if is_usable != 1:
+                bad_reason = f"旧库研究组无效冻结(is_usable={is_usable})"
+            elif n_b < 2:
+                bad_reason = f"旧库研究组1X2家数不足(n_1x2_books={n_b}<2)"
+            elif p_v is None:
+                bad_reason = "旧库研究组缺少有效P"
+            elif rc not in ("G3", "P2") and o_v is None:
+                bad_reason = "旧库研究组缺少有效O"
+            else:
+                # 若 frozen_initial_predictions 中存在原始 m0_1x2_json，重算全精度未舍入 P_RAW
+                fr_row = self.conn.execute(
+                    "SELECT m0_1x2_json FROM frozen_initial_predictions WHERE match_key = ?", (mk,)
+                ).fetchone()
+                p_raw_check = p_v
+                if fr_row and fr_row[0]:
+                    try:
+                        m0_raw = json.loads(fr_row[0])
+                        if isinstance(m0_raw, dict):
+                            ph_l, pa_l = [], []
+                            for bm in M0_SIX_BOOKS:
+                                v = m0_raw.get(bm)
+                                if isinstance(v, (list, tuple)) and len(v) == 3:
+                                    h, d, a = float(v[0]), float(v[1]), float(v[2])
+                                    if h > 1.0 and d > 1.0 and a > 1.0:
+                                        s = (1.0 / h) + (1.0 / d) + (1.0 / a)
+                                        ph_l.append((1.0 / h) / s)
+                                        pa_l.append((1.0 / a) / s)
+                            if len(ph_l) >= 2:
+                                p_raw_check = max(sum(ph_l) / len(ph_l), sum(pa_l) / len(pa_l))
+                    except Exception:
+                        pass
+                if rc == "G3" and is_hit == 1 and p_raw_check < 0.70 - 1e-12:
+                    bad_reason = f"旧库G3临界舍入误命中(P_RAW={p_raw_check:.6f}<0.70)"
+                elif rc == "G3" and is_hit == 1 and abs(p_raw_check - 0.70) < 1e-6 and not (fr_row and fr_row[0]) and row_sv < "V4.4":
+                    bad_reason = f"旧库G3疑似舍入边界0.7000且无原始1X2证据(P={p_raw_check:.6f})"
+                elif rc == "P2" and is_hit == 1 and p_raw_check < 0.55 - 1e-12:
+                    bad_reason = f"旧库P2临界舍入误命中(P_RAW={p_raw_check:.6f}<0.55)"
+            if bad_reason:
+                self.conn.execute(
+                    """INSERT OR IGNORE INTO legacy_quarantined_research_rules
+                       (match_key, rule_code, quarantined_utc, quarantine_reason, p_val, o_val, n_1x2_books, verdict, raw_row_json)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (mk, rc, now_s, bad_reason, p_v, o_v, n_b, str(rd.get("verdict") or ""), json.dumps(rd, ensure_ascii=False, default=str)),
+                )
+                self.conn.execute("DELETE FROM research_rule_snapshots WHERE match_key = ? AND rule_code = ?", (mk, rc))
+                self.conn.execute(
+                    "INSERT INTO migration_audit_log (migrated_utc, match_key, action, reason, detail_json) VALUES (?, ?, ?, ?, ?)",
+                    (now_s, mk, "QUARANTINED_LEGACY_RESEARCH_RULE", bad_reason, json.dumps({"rule_code": rc}, ensure_ascii=False)),
+                )
+                stats["research_quarantined"] = stats.get("research_quarantined", 0) + 1
+
+        # [V4.5 P0-3] 审计旧库 t15_market_evidence（缺下载时间/双边水位不完整/异常时效的虚假 verified=1）
+        t15_cols = [r[1] for r in self.conn.execute("PRAGMA table_info(t15_market_evidence)").fetchall()]
+        t15_rows = self.conn.execute("SELECT * FROM t15_market_evidence WHERE verified = 1").fetchall()
+        for r in t15_rows:
+            rd = dict(zip(t15_cols, r))
+            mk = rd["match_key"]
+            bm = str(rd.get("bookmaker") or "")
+            mkt = str(rd.get("market") or "")
+            dl_u = str(rd.get("downloaded_utc") or "").strip()
+            pq_u = str(rd.get("provider_quote_utc") or "").strip()
+            age_m = _to_float(rd.get("quote_age_min"))
+            o1 = _to_float(rd.get("odds_home"))
+            o2 = _to_float(rd.get("odds_away"))
+            o3 = _to_float(rd.get("odds_draw"))
+            t15_sv = str(rd.get("script_version") or "").strip()
+            t15_bad = ""
+            if not dl_u or not pq_u:
+                t15_bad = "旧库T15缺少downloaded_utc或provider_quote_utc"
+            elif not (_is_valid_price(o1) and _is_valid_price(o2)) or (mkt == "1X2" and not _is_valid_price(o3)):
+                t15_bad = "旧库T15双边/三项水位不完整"
+            elif age_m is None or age_m < 0:
+                t15_bad = f"旧库T15报价时效异常(age={age_m})"
+            elif t15_sv < "V4.5":
+                t15_bad = f"旧版({t15_sv or 'V4.4及以前'})临盘证据缺少逐市场独立时间证明，禁止作A级统计"
+            if t15_bad:
+                self.conn.execute(
+                    """INSERT OR IGNORE INTO legacy_quarantined_t15_evidence
+                       (match_key, bookmaker, market, quarantined_utc, quarantine_reason, raw_row_json)
+                       VALUES (?, ?, ?, ?, ?, ?)""",
+                    (mk, bm, mkt, now_s, t15_bad, json.dumps(rd, ensure_ascii=False, default=str)),
+                )
+                self.conn.execute(
+                    """UPDATE t15_market_evidence
+                       SET verified = 0, time_evidence_grade = 'D', reject_reason = ?
+                       WHERE match_key = ? AND bookmaker = ? AND market = ?""",
+                    (f"旧库迁移降级: {t15_bad}", mk, bm, mkt),
+                )
+                self.conn.execute(
+                    "INSERT INTO migration_audit_log (migrated_utc, match_key, action, reason, detail_json) VALUES (?, ?, ?, ?, ?)",
+                    (now_s, mk, "DOWNGRADED_LEGACY_T15_EVIDENCE", t15_bad, json.dumps({"bookmaker": bm, "market": mkt}, ensure_ascii=False)),
+                )
+                # [V4.6 Task 07] 同步清理 prematch_snapshots.t15_payload_json 中对应的旧核验锁定字段，确保后续导出一致
+                ps_row = self.conn.execute(
+                    "SELECT t15_payload_json FROM prematch_snapshots WHERE match_key = ?", (mk,)
+                ).fetchone()
+                if ps_row and ps_row[0]:
+                    try:
+                        t15_pl = json.loads(ps_row[0])
+                        if isinstance(t15_pl, dict):
+                            drop_map = {
+                                ("Bet365", "1X2"): ("B365CH", "B365CD", "B365CA"),
+                                ("Bet365", "OU25"): ("B365C>2.5", "B365C<2.5"),
+                                ("Bet365", "AH"): ("AHCh", "B365CAHH", "B365CAHA"),
+                                ("Pinnacle", "CLOSE_OU"): ("PIN_CLOSE_OU_LINE", "PIN_CLOSE_OU_OVER", "PIN_CLOSE_OU_UNDER"),
+                                ("Pinnacle", "CLOSE_AH"): ("PIN_CLOSE_AH", "PIN_CLOSE_AHH", "PIN_CLOSE_AHA"),
+                                ("Crown", "T15_AH"): ("CROWN_T15_H", "CROWN_T15_AHH", "CROWN_T15_AHA"),
+                                ("Crown", "T15_OU"): ("CROWN_T15_T", "CROWN_T15_OVER", "CROWN_T15_UNDER"),
+                                ("Singbet", "T15_AH"): ("SINGBET_T15_H", "SINGBET_T15_AHH", "SINGBET_T15_AHA"),
+                                ("Singbet", "T15_OU"): ("SINGBET_T15_T", "SINGBET_T15_OVER", "SINGBET_T15_UNDER"),
+                            }
+                            for dk in drop_map.get((bm, mkt), ()):
+                                t15_pl.pop(dk, None)
+                            self.conn.execute(
+                                "UPDATE prematch_snapshots SET t15_payload_json = ? WHERE match_key = ?",
+                                (json.dumps(t15_pl, ensure_ascii=False), mk),
+                            )
+                    except Exception:
+                        pass
+                stats["t15_quarantined"] = stats.get("t15_quarantined", 0) + 1
         return stats
 
     def ensure_registered(
@@ -1960,21 +2236,37 @@ class PrematchSnapshotLedger:
         checked_utc: Optional[datetime] = None, time_granularity: str = "",
     ) -> None:
         now_s = (checked_utc or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        gran = time_granularity or ""
+        if not verified:
+            t_grade = "D"
+        elif gran == "BOOKMAKER_QUOTE":
+            t_grade = "A"
+        elif gran == "PROVIDER_SNAPSHOT":
+            t_grade = "B"
+        else:
+            t_grade = "C"
         self.conn.execute(
             """INSERT INTO t15_market_evidence
                (match_key, bookmaker, market, line_val, odds_home, odds_away, odds_draw,
-                provider_quote_utc, downloaded_utc, source_sha256, quote_age_min, verified, reject_reason, recorded_utc, time_granularity)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                provider_quote_utc, downloaded_utc, source_sha256, quote_age_min, verified, reject_reason, recorded_utc,
+                time_granularity, time_evidence_grade, script_version, prob_engine_version, rule_engine_version, db_schema_version)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                ON CONFLICT(match_key, bookmaker, market) DO UPDATE SET
                  line_val = excluded.line_val, odds_home = excluded.odds_home, odds_away = excluded.odds_away,
                  odds_draw = excluded.odds_draw, provider_quote_utc = excluded.provider_quote_utc,
                  downloaded_utc = excluded.downloaded_utc, source_sha256 = excluded.source_sha256,
                  quote_age_min = excluded.quote_age_min, verified = excluded.verified,
                  reject_reason = excluded.reject_reason, recorded_utc = excluded.recorded_utc,
-                 time_granularity = excluded.time_granularity""",
+                 time_granularity = excluded.time_granularity,
+                 time_evidence_grade = excluded.time_evidence_grade,
+                 script_version = excluded.script_version,
+                 prob_engine_version = excluded.prob_engine_version,
+                 rule_engine_version = excluded.rule_engine_version,
+                 db_schema_version = excluded.db_schema_version""",
             (match_key, bookmaker, market, line_val, odds_home, odds_away, odds_draw,
              provider_quote_utc or "", downloaded_utc or "", source_sha256 or "",
-             quote_age_min, 1 if verified else 0, reject_reason or "", now_s, time_granularity or ""),
+             quote_age_min, 1 if verified else 0, reject_reason or "", now_s, gran, t_grade,
+             SCRIPT_VERSION, PROB_ENGINE_VERSION, RULE_ENGINE_VERSION, DB_SCHEMA_VERSION),
         )
         self.conn.commit()
 
@@ -2027,10 +2319,12 @@ class PrematchSnapshotLedger:
         now_s = (checked_utc or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
         self.conn.execute(
             """INSERT OR IGNORE INTO research_rule_snapshots
-               (match_key, rule_code, frozen_utc, p_val, o_val, line_val, ah_line, ou_line, odd_1, odd_2, n_1x2_books, m0_bookmakers, prob_grade, verdict, is_hit, is_usable, source_sha256)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+               (match_key, rule_code, frozen_utc, p_val, o_val, line_val, ah_line, ou_line, odd_1, odd_2, n_1x2_books, m0_bookmakers, prob_grade, verdict, is_hit, is_usable, source_sha256,
+                script_version, prob_engine_version, rule_engine_version, db_schema_version)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (match_key, rule_code, now_s, p_val, o_val, line_val, ah_line, ou_line, odd_1, odd_2, n_1x2_books, m0_bookmakers or "", prob_grade or "", verdict,
-             1 if is_hit else 0, 1 if is_usable else 0, source_sha256 or ""),
+             1 if is_hit else 0, 1 if is_usable else 0, source_sha256 or "",
+             SCRIPT_VERSION, PROB_ENGINE_VERSION, RULE_ENGINE_VERSION, DB_SCHEMA_VERSION),
         )
         self.conn.commit()
 
@@ -2231,8 +2525,9 @@ class PrematchSnapshotLedger:
                 crown_init_ah_verified, crown_init_ou_verified, pin_init_ou_verified, pin_init_ah_verified,
                 source_sha256, provider_quote_utc, captured_utc, model_version, prediction_state,
                 strict_rule_verdict, track2_verdict, verdict_cat, usable_strict,
-                rule_condition_note, settleable_sample, research_group_verdict)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                rule_condition_note, settleable_sample, research_group_verdict,
+                script_version, prob_engine_version, rule_engine_version, db_schema_version)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (
                 match_key,
                 data.get("p_init"), data.get("o_init"),
@@ -2260,6 +2555,7 @@ class PrematchSnapshotLedger:
                 data.get("verdict_cat", ""), 1 if data.get("usable_strict") else 0,
                 data.get("rule_condition_note", ""), 1 if data.get("settleable_sample") else 0,
                 data.get("research_group_verdict", ""),
+                SCRIPT_VERSION, PROB_ENGINE_VERSION, RULE_ENGINE_VERSION, DB_SCHEMA_VERSION,
             ),
         )
         self.conn.execute("UPDATE prematch_snapshots SET lifecycle_state = 'FROZEN' WHERE match_key = ?", (match_key,))
@@ -2480,6 +2776,8 @@ def compute_m0_and_strict_rules(
 
     payload["m0_quality_grade"] = f"1X2:{_grade(n_1x2)} | OU:{_grade(n_ou)}"
     payload["prob_basis"] = f"M0(1X2:{n_1x2}/6, OU:{n_ou}/6)"
+    payload["n_1x2_books"] = n_1x2
+    payload["n_ou_books"] = n_ou
 
     p_val, fav_side = None, ""
     used_m0_books = [bm for bm in M0_SIX_BOOKS if bm in m0_1x2 or bm in m0_ou25]
@@ -2496,16 +2794,17 @@ def compute_m0_and_strict_rules(
                 pa_list.append((1.0 / a) / s)
         mean_ph, mean_pd, mean_pa = sum(ph_list) / len(ph_list), sum(pd_list) / len(pd_list), sum(pa_list) / len(pa_list)
         p_val, fav_side = (mean_ph, "主队") if mean_ph >= mean_pa else (mean_pa, "客队")
-        payload["devig_P"], payload["devig_fav"] = round(p_val, 4), fav_side
-        payload["HOME_PROB_INIT"] = round(mean_ph, 4)
-        payload["DRAW_PROB_INIT"] = round(mean_pd, 4)
-        payload["AWAY_PROB_INIT"] = round(mean_pa, 4)
+        # [V4.4 Task 01/02] 规则判断与数据库保存全精度未舍入概率；Excel 仅在单元格显示层格式化为 0.00%
+        payload["devig_P"], payload["devig_fav"] = p_val, fav_side
+        payload["HOME_PROB_INIT"] = mean_ph
+        payload["DRAW_PROB_INIT"] = mean_pd
+        payload["AWAY_PROB_INIT"] = mean_pa
 
     o_val = None
     if n_ou >= 1:
         po_list = [(1.0 / m0_ou25[bm][0]) / ((1.0 / m0_ou25[bm][0]) + (1.0 / m0_ou25[bm][1])) for bm in M0_SIX_BOOKS if bm in m0_ou25]
         o_val = sum(po_list) / len(po_list)
-        payload["devig_O25"] = round(o_val, 4)
+        payload["devig_O25"] = o_val
 
     crown_h, crown_t, pin_t = _to_float(payload.get("CROWN_INIT_H")), _to_float(payload.get("CROWN_INIT_T")), _to_float(payload.get("PIN_MAIN_OU_LINE"))
 
@@ -2698,9 +2997,13 @@ def compute_research_group_rules(
     crown_t = _to_float(payload.get("CROWN_INIT_T"))
     pin_ah = _to_float(payload.get("PIN_OPEN_AH"))
 
-    prob_basis = str(payload.get("prob_basis") or "")
-    m_1x2 = re.search(r"1X2:(\d+)/6", prob_basis)
-    n_1x2 = int(m_1x2.group(1)) if m_1x2 else (2 if p_val is not None and not prob_basis else 0)
+    raw_n1x2 = payload.get("n_1x2_books")
+    if raw_n1x2 is not None and str(raw_n1x2).strip() != "":
+        n_1x2 = int(raw_n1x2)
+    else:
+        prob_basis = str(payload.get("prob_basis") or "")
+        m_1x2 = re.search(r"1X2:(\d+)/6", prob_basis)
+        n_1x2 = int(m_1x2.group(1)) if m_1x2 else 0
     if n_1x2 >= 6:
         prob_grade = "A"
     elif n_1x2 >= 4:
@@ -2868,6 +3171,7 @@ def process_t15_incremental_markets(
             "PROVIDER_SNAPSHOT" if "apifb" in str(mc.get("kind") or "").lower() else "BOOKMAKER_QUOTE"
         ))
         g_ts_map = mc.get("group_quote_utc") or {}
+        g_max_ts_map = mc.get("group_quote_max_utc") or {}
         default_prov = str(mc.get("provider_quote_utc") or mc.get("meta", {}).get("provider_quote_utc") or "")
         for gname, gdict in (mc.get("groups") or {}).items():
             if not gdict:
@@ -2894,12 +3198,14 @@ def process_t15_incremental_markets(
             oa_n = _to_float(gdict.get("B365CA") or gdict.get("B365A") or gdict.get("B365C<2.5") or gdict.get("B365<2.5") or gdict.get("B365CAHA") or gdict.get("B365AHA") or gdict.get("CROWN_T15_AHA") or gdict.get("CROWN_T15_UNDER") or gdict.get("PIN_CLOSE_OU_UNDER") or gdict.get("PIN_CLOSE_AHA"))
             od_n = _to_float(gdict.get("B365CD") or gdict.get("B365D"))
 
+            g_prov_max = str(g_max_ts_map.get(gname) or "") if g_max_ts_map else ""
             g_ok, g_age, g_msg = validate_t15_temporal_integrity(
                 provider_quote_utc=g_prov,
                 downloaded_utc=mc_dl,
                 checked_utc=now_utc,
                 kickoff_bj=kickoff_bj,
                 max_age_min=max_t15_quote_age_min,
+                provider_quote_max_utc=g_prov_max,
             )
             if g_ok:
                 comp_ok, comp_msg = _validate_t15_market_completeness(mk_n, lv_n, oh_n, oa_n, od_n)
@@ -3253,11 +3559,12 @@ def run_pipeline(
                 if oddspapi_key and op_fid_str:
                     t15_res = fetch_oddspapi_single_fixture_t15(oddspapi_key, op_fid_str, cache_dir)
                     if t15_res:
-                        _, r_sha, r_prov, r_dl, r_groups, r_g_ts = t15_res
+                        r_sha, r_prov, r_dl, r_groups, r_g_ts = t15_res[1], t15_res[2], t15_res[3], t15_res[4], t15_res[5]
+                        r_g_max_ts = t15_res[6] if len(t15_res) > 6 else {}
                         t15_source_cands.append({
                             "kind": "oddspapi_t15", "is_prematch": True, "cache_status": "FRESH_DOWNLOAD",
                             "source_sha256": r_sha, "provider_quote_utc": r_prov, "downloaded_utc": r_dl,
-                            "groups": r_groups, "group_quote_utc": r_g_ts,
+                            "groups": r_groups, "group_quote_utc": r_g_ts, "group_quote_max_utc": r_g_max_ts,
                             "time_granularity": "BOOKMAKER_QUOTE", "meta": {"source_tag": "OddsPapi-T15", "provider_quote_utc": r_prov, "downloaded_utc": r_dl, "time_granularity": "BOOKMAKER_QUOTE"},
                         })
                 elif api_football_key and fid_str:
@@ -3638,7 +3945,7 @@ def run_pipeline(
     if "赔率补齐审计汇总" in wb.sheetnames:
         del wb["赔率补齐审计汇总"]
     ws_sum = wb.create_sheet("赔率补齐审计汇总")
-    ws_sum["A1"] = "皇冠 + Bet365 + 平博 赛前与 T-15m 临盘采集汇总 (v4.3)"
+    ws_sum["A1"] = "皇冠 + Bet365 + 平博 赛前与 T-15m 临盘采集汇总 (v4.4)"
     ws_sum["A1"].font = Font(name="Microsoft YaHei", size=12, bold=True)
     n_in = max(1, metrics["input_fixtures"])
     for i, (k, v) in enumerate([
@@ -3715,11 +4022,12 @@ def run_t15_closing_only_tick(
             if oddspapi_key and opfid:
                 res_op = fetch_oddspapi_single_fixture_t15(oddspapi_key, opfid, cache_dir)
                 if res_op:
-                    _, r_sha, r_prov, r_dl, r_groups, r_g_ts = res_op
+                    r_sha, r_prov, r_dl, r_groups, r_g_ts = res_op[1], res_op[2], res_op[3], res_op[4], res_op[5]
+                    r_g_max_ts = res_op[6] if len(res_op) > 6 else {}
                     t15_source_cands.append({
                         "kind": "oddspapi_t15", "is_prematch": True, "cache_status": "FRESH_DOWNLOAD",
                         "source_sha256": r_sha, "provider_quote_utc": r_prov, "downloaded_utc": r_dl,
-                        "groups": r_groups, "group_quote_utc": r_g_ts,
+                        "groups": r_groups, "group_quote_utc": r_g_ts, "group_quote_max_utc": r_g_max_ts,
                         "time_granularity": "BOOKMAKER_QUOTE", "meta": {"source_tag": "OddsPapi-T15", "provider_quote_utc": r_prov, "downloaded_utc": r_dl, "time_granularity": "BOOKMAKER_QUOTE"},
                     })
             if api_football_key and afid:

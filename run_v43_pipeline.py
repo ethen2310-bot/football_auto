@@ -118,7 +118,7 @@ def _print_sqlite_diagnostics(snap_db: Path, logger: StepLogger) -> Dict[str, An
         t15_rows = []
         try:
             t15_rows = conn.execute(
-                "SELECT verified, COALESCE(time_granularity, ''), COUNT(*) FROM t15_market_evidence GROUP BY verified, COALESCE(time_granularity, '')"
+                "SELECT COALESCE(time_evidence_grade, ''), COALESCE(time_granularity, ''), COUNT(*) FROM t15_market_evidence GROUP BY COALESCE(time_evidence_grade, ''), COALESCE(time_granularity, '')"
             ).fetchall()
         except Exception:
             pass
@@ -139,7 +139,7 @@ def _print_sqlite_diagnostics(snap_db: Path, logger: StepLogger) -> Dict[str, An
             logger.log("[DIAG] 独立研究组(G3/P2)冻结统计: 暂无冻结记录")
 
         if t15_rows:
-            t15_str = [f"verified={v}/gran={g or 'UNKNOWN'}:{cnt}" for v, g, cnt in t15_rows]
+            t15_str = [f"grade={v or '-'}/gran={g or 'UNKNOWN'}:{cnt}" for v, g, cnt in t15_rows]
             logger.log(f"[DIAG] T-15 临盘证据分布: {', '.join(t15_str)}")
         if conflicts:
             logger.log(f"[DIAG][WARN] 发现 {len(conflicts)} 条同轮报价冲突已隔离:")
@@ -205,7 +205,7 @@ def main() -> int:
     # [STEP 2/5]
     if args.verify:
         logger.log("[STEP 2/5] 运行 V4.1 / V4.2 / V4.3 回归自检套件...")
-        for tname in ("test_v41_regression.py", "test_v42_regression.py", "test_v43_regression.py"):
+        for tname in ("test_v41_regression.py", "test_v42_regression.py", "test_v43_regression.py", "test_v44_regression.py"):
             tpath = ROOT_DIR / tname
             if not tpath.exists():
                 logger.log(f"  [SKIP] 未找到 {tname}")

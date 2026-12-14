@@ -25,7 +25,7 @@ def make_test_xl(path: Path, ko_bj: str = "2026-12-15 04:00:00", home: str = "�
 
 
 def run_all() -> None:
-    tdir = Path(__file__).resolve().parent / "logs" / "_tmp_v41"
+    tdir = Path(__file__).resolve().parent.parent / "intermediate" / "v41_tests"
     if tdir.exists():
         shutil.rmtree(tdir)
     tdir.mkdir(parents=True)
@@ -214,14 +214,14 @@ def run_all() -> None:
 
     # 4. [P0-3] P2 原口径 (P>=55%, |PIN_H| in {0.25, 0.50, 0.75}, 同向, 平博初盘核验) + 全部正式规则回归
     # 4a. P=60%, PIN_H=-0.75 (unverified -> 待核; verified -> P2命中)
-    p_p2_unv = {"devig_P": 0.60, "devig_fav": "主队", "PIN_OPEN_AH": -0.75, "PIN_OPEN_AHH": 1.92, "PIN_OPEN_AHA": 1.94}
+    p_p2_unv = {"devig_P": 0.60, "n_1x2_books": 2, "devig_fav": "主队", "PIN_OPEN_AH": -0.75, "PIN_OPEN_AHH": 1.92, "PIN_OPEN_AHA": 1.94}
     rg_unv = boc.compute_research_group_rules(dict(p_p2_unv), {"pin_init_ah_verified": False})
     assert "P2待核" in rg_unv["p2_verdict"], f"Unverified PIN_OPEN_AH must not hit P2: {rg_unv}"
     rg_ver = boc.compute_research_group_rules(dict(p_p2_unv), {"pin_init_ah_verified": True})
     assert "P2命中" in rg_ver["p2_verdict"], f"P=60%, H=-0.75 verified must hit P2: {rg_ver}"
 
     # 4b. P=70%, PIN_H=-0.50 verified -> P2命中 (no < 0.65 cap!)
-    p_p2_70 = {"devig_P": 0.70, "devig_fav": "主队", "PIN_OPEN_AH": -0.50, "PIN_OPEN_AHH": 1.90, "PIN_OPEN_AHA": 1.95}
+    p_p2_70 = {"devig_P": 0.70, "n_1x2_books": 2, "devig_fav": "主队", "PIN_OPEN_AH": -0.50, "PIN_OPEN_AHH": 1.90, "PIN_OPEN_AHA": 1.95}
     rg_70 = boc.compute_research_group_rules(dict(p_p2_70), {"pin_init_ah_verified": True})
     assert "P2命中" in rg_70["p2_verdict"], f"P=70%, H=-0.50 verified must hit P2: {rg_70}"
 

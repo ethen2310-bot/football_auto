@@ -467,16 +467,19 @@ def generate_reports(
         for rc in rule_cal
     )
 
-    # 读取 V4.1 采集台账摘要（如已运行过一键采集）
-    v41_db_path = Path(rep_dir).parent / "data" / "prematch_snapshots_v41.sqlite"
-    v41_xlsx_exists = (Path(rep_dir) / "Prematch_latest_v4_1.xlsx").exists()
+    # 读取 V4.3 采集台账摘要（如已运行过一键采集）
+    v43_db_path = Path(rep_dir).parent / "data" / "prematch_snapshots_v43.sqlite"
+    if not v43_db_path.exists():
+        v43_db_path = Path(rep_dir).parent / "data" / "prematch_snapshots_v41.sqlite"
+    v43_xlsx_name = "Prematch_latest_v4_3.xlsx" if (Path(rep_dir) / "Prematch_latest_v4_3.xlsx").exists() else "Prematch_latest_v4_1.xlsx"
+    v41_xlsx_exists = (Path(rep_dir) / v43_xlsx_name).exists()
     v41_total = 0
     v41_collecting = 0
     v41_frozen = 0
-    if v41_db_path.exists():
+    if v43_db_path.exists():
         try:
             import sqlite3 as _sq
-            _vc = _sq.connect(v41_db_path)
+            _vc = _sq.connect(v43_db_path)
             for _st, _cnt in _vc.execute("SELECT lifecycle_state, COUNT(*) FROM prematch_snapshots GROUP BY lifecycle_state").fetchall():
                 v41_total += int(_cnt)
                 if _st == "COLLECTING":
@@ -486,7 +489,7 @@ def generate_reports(
             _vc.close()
         except Exception:
             pass
-    v41_badge_txt = f"V4.1 已登记 {v41_total} 场 · 采集中 {v41_collecting} · 冻结 {v41_frozen}" if v41_total else "V4.3 采集器就绪"
+    v41_badge_txt = f"V4.3 已登记 {v41_total} 场 · 采集中 {v41_collecting} · 冻结 {v41_frozen}" if v41_total else "V4.3 采集器就绪"
 
     html_doc = f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -675,7 +678,7 @@ def generate_reports(
       <span class="status-pill"><span class="dot"></span>上次同步：{_esc(last_sync_bj)}</span>
       <span class="status-pill">API 今日剩余：<b>{_esc(api_rem_str)}</b></span>
       <span class="status-pill">{_esc(v41_badge_txt)}</span>
-      {('<a class="status-pill" href="/reports/Prematch_latest_v4_1.xlsx" style="color:var(--green);border-color:rgba(16,185,129,0.45)">📥 下载 V4.1 采集表</a>' if v41_xlsx_exists else '')}
+      {('<a class="status-pill" href="/reports/{v43_xlsx_name}" style="color:var(--green);border-color:rgba(16,185,129,0.45)">📥 下载 V4.3 采集表</a>' if v41_xlsx_exists else '')}
       <button id="collect-btn" class="action-btn" onclick="triggerCollect()">⚡ 一键自动采集</button>
       <a class="action-btn" style="background:linear-gradient(135deg,#334155,#1e293b);color:#e2e8f0" href="{_esc(manual_action_url)}" target="_blank" rel="noopener">☁️ GitHub 筛选</a>
     </div>
@@ -893,7 +896,9 @@ function setRadarFilter(f, btn) {{
   radarFilter = f;
   btn.parentElement.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  
+  renderRadar();
+}}
+
 function copyLog() {{
   const text = document.getElementById('repro-log-pre').textContent || '';
   if (navigator.clipboard) {{
@@ -909,6 +914,11 @@ async function triggerCollect() {{
   if (window.location.protocol === 'file:') {{
     banner.classList.add('show');
     msgEl.textContent = '当前为本地静态文件预览模式：请双击 start_mac.command / start_windows.bat（或运行 python3 dashboard_server.py）启动本地看板服务后点击采集。';
+    return;
+  }}
+  if (window.location.hostname.endsWith('github.io')) {{
+    banner.classList.add('show');
+    msgEl.textContent = '当前为 GitHub Pages 静态托管页面：请点击右侧「☁️ GitHub 筛选」触发云端运行，或在本地运行 python3 dashboard_server.py 启动服务后点击采集。';
     return;
   }}
   btn.disabled = true;
@@ -949,7 +959,7 @@ async function pollCollectStatus() {{
     metaEl.textContent = st.last_started ? ('开始: ' + st.last_started + (st.last_finished ? ' · 完成: ' + st.last_finished : '')) : '';
     if (st.log_tail && st.log_tail.length) {{
       logEl.style.display = 'block';
-      logEl.textContent = st.log_tail.join('\n');
+      logEl.textContent = st.log_tail.join('\\n');
       logEl.scrollTop = logEl.scrollHeight;
     }}
     if (!st.running) {{
@@ -975,8 +985,6 @@ function downloadLog() {{
   a.href = URL.createObjectURL(blob);
   a.download = 'football_screen_repro.log';
   a.click();
-}}
-renderRadar();
 }}
 
 function setHitRule(r, btn) {{

@@ -25,7 +25,7 @@ def make_test_xl(path: Path, ko_bj: str = "2026-12-15 04:00:00", home: str = "é˜
 
 
 def run_all() -> None:
-    tdir = Path(__file__).resolve().parent / "logs" / "_tmp_v42"
+    tdir = Path(__file__).resolve().parent.parent / "intermediate" / "v42_tests"
     if tdir.exists():
         shutil.rmtree(tdir)
     tdir.mkdir(parents=True)
