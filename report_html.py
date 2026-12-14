@@ -22,6 +22,7 @@ import csv
 import html
 import json
 import sqlite3
+from display_hk import enrich, STATUS, direction, line_cn
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -189,6 +190,7 @@ def generate_reports(
             ]
         except Exception:
             coverage_rows = []
+        enrich(conn, radar_rows, locked_rows)
         conn.close()
 
     # Export CSVs
@@ -350,7 +352,13 @@ def generate_reports(
             "bj_time": _to_bj_time(r.get("kickoff_iso")),
             "league": r.get("league_name") or "",
             "match": r.get("match_name") or "",
+            "cn": r["cn_match"], "lg": r["cn_league"],
             "status": r.get("status_short") or "",
+            "cn_status": STATUS.get(r.get("status_short"),r.get("status_short") or ""),
+            "ah": line_cn(r.get("crown_init_h")), "ct": line_cn(r.get("crown_init_t"),True),
+            "pt": line_cn(r.get("pin_init_t"),True),
+            "ah_w": r["crown_init_h_hk"], "ct_w": r["crown_init_t_hk"], "pt_w": r["pin_init_t_hk"],
+            "selection": direction(r.get("bet_side"), r.get("exec_bet_line")),
             "p": _fmt_pct(r.get("m0_prop_P")),
             "fav": r.get("m0_fav_side") or "",
             "o": _fmt_pct(r.get("m0_prop_O25")),
@@ -376,7 +384,7 @@ def generate_reports(
             "rule": m["rule"],
             "p": _fmt_pct(m["p"], 1),
             "o": _fmt_pct(m["o"], 1),
-            "dir": m["direction"],
+            "dir": direction(m["direction"],m["line"]),
             "line": "—" if m["line"] is None else str(m["line"]),
             "hk": _fmt_num(m["hk_odds"], 2),
             "score": m["score"],
@@ -395,6 +403,7 @@ def generate_reports(
             "bj_time": _to_bj_time(r.get("kickoff_iso")),
             "league": r.get("league_name") or "",
             "match": r.get("match_name") or "",
+            "cn": r["cn_match"], "lg": r["cn_league"],
             "p": _fmt_pct(r.get("m0_prop_P")),
             "fav": r.get("m0_fav_side") or "",
             "o": _fmt_pct(r.get("m0_prop_O25")),
@@ -402,7 +411,7 @@ def generate_reports(
             "asian_tag": r.get("asian_source_tag") or "NONE",
             "status": r.get("rule_status") or "",
             "rule": r.get("rule_code") or "—",
-            "bet": f"{r.get('bet_side') or ''} {'' if r.get('exec_bet_line') is None else r.get('exec_bet_line')}".strip() or "—",
+            "bet": direction(r.get("bet_side"),r.get("exec_bet_line")),
             "score": f"{r['home_goals_90m']}-{r['away_goals_90m']}" if r.get("home_goals_90m") is not None else "待赛果",
             "state": r.get("state_label") or "待结算",
             "pnl_str": _fmt_pnl(r.get("net_pnl")) if r.get("net_pnl") is not None else "—",
@@ -506,7 +515,7 @@ def generate_reports(
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>足球量化全自动研究看板 V4.6.1</title>
+<title>足球量化全自动研究看板 V4.6.2</title>
 <style>
   :root {{
     --bg: #0b1120;
@@ -682,7 +691,7 @@ def generate_reports(
   <header>
     <div class="brand">
       <h1>⚽ 足球量化全自动研究看板</h1>
-      <span class="ver">V4.6.1 · API-Football v3</span>
+      <span class="ver">V4.6.2 · API-Football v3</span>
     </div>
     <div class="status-bar">
       <span class="status-pill"><span class="dot"></span>赛程快照：{_esc(last_sync_bj)}</span>
@@ -750,7 +759,7 @@ def generate_reports(
         <button class="f-btn" onclick="setRadarFilter('PENDING', this)">🟡 待核 ({radar_pending})</button>
         <button class="f-btn" onclick="setRadarFilter('WAIT', this)">⏳ 待出赔率 ({radar_waiting})</button>
       </div>
-      <input class="search-box" id="radar-search" placeholder="搜索联赛或球队..." oninput="clearTimeout(searchTimer);searchTimer=setTimeout(renderRadar,150)" />
+      <input class="search-box" id="radar-search" placeholder="中英文搜索球队或联赛" oninput="clearTimeout(searchTimer);searchTimer=setTimeout(renderRadar,150)" />
     </div>
     <div class="table-wrap">
       <table>
@@ -759,11 +768,11 @@ def generate_reports(
             <th>开赛时间(北京)</th>
             <th>联赛</th>
             <th>对阵</th>
-            <th>M0 胜率 P</th>
-            <th>M0 大2.5 O</th>
-            <th>初盘 (皇冠 / 平博)</th>
-            <th>下注状态</th>
-            <th>推荐方向与盘口</th>
+            <th>强队胜率 P</th>
+            <th>大2.5球概率 O</th>
+            <th>中文盘口 · 港赔</th>
+            <th>筛选状态</th>
+            <th>候选方向与盘口</th>
             <th>判定说明</th>
           </tr>
         </thead>
@@ -799,7 +808,7 @@ def generate_reports(
             <th>命中规则</th>
             <th>P / O</th>
             <th>下注方向与盘口</th>
-            <th>水位</th>
+            <th>港赔水位</th>
             <th>90分比分</th>
             <th>结算状态</th>
             <th>单注净收益(元)</th>
@@ -1048,13 +1057,13 @@ function renderRadar(target=0) {{
     if (radarFilter === 'BET' && !(r.signal.includes('可下注') || r.signal.includes('预命中'))) return false;
     if (radarFilter === 'PENDING' && !r.signal.includes('待核')) return false;
     if (radarFilter === 'WAIT' && !r.signal.includes('待出赔率')) return false;
-    if (q && !(r.match.toLowerCase().includes(q) || r.league.toLowerCase().includes(q))) return false;
+    if (q && !(r.cn.toLowerCase().includes(q) || r.lg.toLowerCase().includes(q) || r.match.toLowerCase().includes(q) || r.league.toLowerCase().includes(q))) return false;
     return true;
   }});
   const tb = document.getElementById('radar-tbody');
   const pages=Math.ceil(list.length/40);
   page=Math.max(0, Math.min(target,pages-1));
-  document.getElementById('page-info').textContent = '共 '+list.length+' 场 · '+(pages?page+1:0)+' / '+pages+' 页 · 北京时间 · 初盘证据需复核';
+  document.getElementById('page-info').textContent = '共 '+list.length+' 场 · '+(pages?page+1:0)+' / '+pages+' 页 · 北京时间 · 港赔水位 · 首采主盘不等于已核实初盘';
   document.getElementById('prev').disabled=page===0;
   document.getElementById('next').disabled=page+1>=pages;
   if (!list.length) {{
@@ -1062,12 +1071,13 @@ function renderRadar(target=0) {{
     return;
   }}
   tb.innerHTML = list.slice(page*40,page*40+40).map(r => {{
-    const betStr = r.rule ? `<span class="pill pill-rule">${{esc(r.rule)}}</span> <b>${{esc(r.side)}} ${{esc(r.line)}}</b> ${{r.hk ? '@' + esc(r.hk) : ''}}` : '<span class="muted">—</span>';
-    const asianStr = `皇冠: ${{esc(r.crown_h)}}/${{esc(r.crown_t)}} · 平博: ${{esc(r.pin_t)}}`;
+    const betStr = r.rule ? `<span class="pill pill-rule">${{esc(r.rule)}}</span> <b>${{esc(r.selection)}}</b> ${{r.hk ? '@' + esc(r.hk) : ''}}` : '<span class="muted">—</span>';
+    const market=(label,line,water)=>line==='—'?'':`<div style="white-space:nowrap"><b>${{label}} ${{esc(line)}}</b><br><span style="color:var(--green)">${{esc(water)}}</span></div>`;
+    const asianStr = [market('皇冠',r.ah,r.ah_w),market('皇冠大小',r.ct,r.ct_w),market('平博大小',r.pt,r.pt_w)].join('') || '—';
     return `<tr>
       <td class="mono">${{esc(r.bj_time)}}</td>
-      <td>${{esc(r.league)}}</td>
-      <td><b>${{esc(r.match)}}</b> <span class="muted" style="font-size:11px">${{esc(r.status)}}</span></td>
+      <td title="${{esc(r.league)}}">${{esc(r.lg)}}</td>
+      <td><b title="${{esc(r.match)}}">${{esc(r.cn)}}</b> <span class="muted" style="font-size:11px">${{esc(r.cn_status)}}</span></td>
       <td>${{esc(r.p)}} <span class="muted">${{esc(r.fav)}}</span></td>
       <td>${{esc(r.o)}}</td>
       <td class="muted" style="font-size:12px">${{asianStr}}</td>
@@ -1101,7 +1111,7 @@ function renderHits() {{
         <td><b>${{esc(m.match)}}</b></td>
         <td><span class="pill pill-rule">${{esc(m.rule)}}</span></td>
         <td class="muted">${{esc(m.p)}} / ${{esc(m.o)}}</td>
-        <td><b>${{esc(m.dir)}} ${{esc(m.line)}}</b></td>
+        <td><b>${{esc(m.dir)}}</b></td>
         <td class="mono">${{esc(m.hk)}}</td>
         <td class="mono"><b>${{esc(m.score)}}</b></td>
         <td>${{resultPill(m.res)}}</td>
@@ -1124,8 +1134,8 @@ function renderLocked() {{
   }}
   tb.innerHTML = LOCKED_DATA.map(r => `<tr>
     <td class="mono">${{esc(r.bj_time)}}</td>
-    <td>${{esc(r.league)}}</td>
-    <td><b>${{esc(r.match)}}</b></td>
+    <td title="${{esc(r.league)}}">${{esc(r.lg)}}</td>
+    <td><b title="${{esc(r.match)}}">${{esc(r.cn)}}</b></td>
     <td class="muted">${{esc(r.p)}} / ${{esc(r.o)}}</td>
     <td><span class="pill pill-muted">${{esc(r.asian_tag)}}</span></td>
     <td>${{r.status === '命中' ? `<span class="pill pill-bet">${{esc(r.rule)}}</span>` : `<span class="pill pill-muted">${{esc(r.status)}}</span>`}}</td>
