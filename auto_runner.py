@@ -728,7 +728,8 @@ class AutomatedResearchRunner:
         now_iso = now.isoformat()
         window_fixtures = self.store.get_fixtures_in_window(now_ts=now_ts, hours_back=3, hours_ahead=int(hours_ahead))
         if not window_fixtures:
-            self.store.replace_radar_24h([])
+            if self.store.get_radar_24h():
+                raise RuntimeError("扫描为空，保留上次赛程快照，请核对 API 配额及时间窗口")
             return {"scanned_24h": 0, "actionable_bets": 0, "pending_check": 0}
 
         # Load already locked records by fixture_id

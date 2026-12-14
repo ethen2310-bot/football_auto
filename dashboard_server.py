@@ -79,9 +79,9 @@ def _regenerate_dashboard() -> None:
     from report_html import generate_reports
 
     cfg = _load_cfg()
-    db_path = DATA_DIR / "auto_research.sqlite"
+    db_path = DATA_DIR / "football_auto.sqlite"
     AutoStore(str(db_path))
-    hist_json = DATA_DIR / "historical_274_hits.json"
+    hist_json = DATA_DIR / "historical_settled_hits.json"
     latest_log = LOGS_DIR / "latest_run.log"
     generate_reports(
         db_path=str(db_path),

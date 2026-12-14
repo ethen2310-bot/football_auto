@@ -33,7 +33,7 @@ def _mask_key(val: str) -> str:
     v = (val or "").strip()
     if not v or "粘贴" in v or "YOUR_" in v.upper() or len(v) < 12:
         return "未配置(走免费公开源/离线回归)"
-    return f"已配置(len={len(v)}, {v[:4]}****{v[-2:]})"
+    return "已配置"
 
 
 def _is_real_key(val: str) -> bool:
@@ -205,7 +205,7 @@ def main() -> int:
     # [STEP 2/5]
     if args.verify:
         logger.log("[STEP 2/5] 运行 V4.1 / V4.2 / V4.3 回归自检套件...")
-        for tname in ("test_v41_regression.py", "test_v42_regression.py", "test_v43_regression.py", "test_v44_regression.py"):
+        for tname in ("test_v41_regression.py", "test_v42_regression.py", "test_v43_regression.py", "test_v44_regression.py", "test_v45_regression.py", "test_v46_regression.py", "test_auto_v2.py"):
             tpath = ROOT_DIR / tname
             if not tpath.exists():
                 logger.log(f"  [SKIP] 未找到 {tname}")
@@ -259,9 +259,15 @@ def main() -> int:
             ar_cmd.extend(["--screen-now", "--hours-ahead", str(args.hours_ahead)])
         rc_ar = _run_stream(ar_cmd, logger, env={"API_FOOTBALL_KEY": apifb_key})
         logger.log(f"[STEP 4/5] auto_runner.py 完成，退出码 rc={rc_ar}")
+        if rc_ar:
+            logger.log("[ERROR] 赛程筛选失败，停止发布")
+            return rc_ar
     else:
         logger.log("[STEP 4/5] 未配置有效 API_FOOTBALL_KEY 或 auto_mode=skip，跳过 auto_runner 联动（仅使用 V4.3 采集结果）")
 
+        if args.auto_mode != "skip":
+            logger.log("[ERROR] API_FOOTBALL_KEY 未配置，保留上次看板")
+            return 1
     # [STEP 5/5]
     logger.log("[STEP 5/5] 刷新研究看板 HTML (reports/dashboard_report.html & index.html)...")
     try:
@@ -270,9 +276,9 @@ def main() -> int:
         from auto_store import AutoStore
         from report_html import generate_reports
 
-        db_auto = DATA_DIR / "auto_research.sqlite"
+        db_auto = DATA_DIR / "football_auto.sqlite"
         AutoStore(str(db_auto))
-        hist_json = DATA_DIR / "historical_274_hits.json"
+        hist_json = DATA_DIR / "historical_settled_hits.json"
         generate_reports(
             db_path=str(db_auto),
             reports_dir=str(REPORTS_DIR),

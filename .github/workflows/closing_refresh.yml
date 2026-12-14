@@ -42,6 +42,6 @@ jobs:
           git add data/ reports/ logs/ index.html
           if ! git diff --cached --quiet; then
             git commit -m "auto: v4.3 refresh T-15m closing line evidence"
-            git pull --rebase -X theirs origin main || true
+            git pull --rebase origin main
             git push
           fi

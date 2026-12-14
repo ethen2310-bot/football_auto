@@ -35,6 +35,13 @@ def _esc(val: Any) -> str:
     return html.escape("" if val is None else str(val), quote=True)
 
 
+def _valid_probability(value):
+    try:
+        return 0 <= float(value) <= 1
+    except (TypeError, ValueError, OverflowError):
+        return False
+
+
 def _fmt_pct(val: Any, digits: int = 2) -> str:
     if val is None or val == "":
         return "—"
@@ -162,8 +169,8 @@ def generate_reports(
                     "SELECT * FROM radar_24h_snapshots ORDER BY kickoff_ts ASC, fixture_id ASC"
                 ).fetchall()
             ]
-        except Exception:
-            radar_rows = []
+        except sqlite3.Error as exc:
+            raise RuntimeError("赛程快照读取失败") from exc
 
         try:
             run_row = conn.execute(
@@ -243,10 +250,10 @@ def generate_reports(
         hg, ag = r.get("home_goals_90m"), r.get("away_goals_90m")
         if hg is None or ag is None:
             continue
-        if r.get("m0_prop_P") is not None and r.get("m0_fav_side") in ("主队", "客队"):
+        if _valid_probability(r.get("m0_prop_P")) and r.get("m0_fav_side") in ("主队", "客队"):
             y_p = 1.0 if ((r["m0_fav_side"] == "主队" and hg > ag) or (r["m0_fav_side"] == "客队" and ag > hg)) else 0.0
             brier_p_vals.append((float(r["m0_prop_P"]) - y_p) ** 2)
-        if r.get("m0_prop_O25") is not None:
+        if _valid_probability(r.get("m0_prop_O25")):
             y_o = 1.0 if (hg + ag) >= 3 else 0.0
             brier_o_vals.append((float(r["m0_prop_O25"]) - y_o) ** 2)
     brier_p = round(sum(brier_p_vals) / len(brier_p_vals), 6) if brier_p_vals else None
@@ -259,10 +266,10 @@ def generate_reports(
             hg, ag = r.get("home_goals_90m"), r.get("away_goals_90m")
             if hg is None or ag is None:
                 continue
-            if r.get("m0_prop_P") is not None and r.get("m0_fav_side") in ("主队", "客队"):
+            if _valid_probability(r.get("m0_prop_P")) and r.get("m0_fav_side") in ("主队", "客队"):
                 yp = 1.0 if ((r["m0_fav_side"] == "主队" and hg > ag) or (r["m0_fav_side"] == "客队" and ag > hg)) else 0.0
                 bp.append((float(r["m0_prop_P"]) - yp) ** 2)
-            if r.get("m0_prop_O25") is not None:
+            if _valid_probability(r.get("m0_prop_O25")):
                 yo = 1.0 if (hg + ag) >= 3 else 0.0
                 bo.append((float(r["m0_prop_O25"]) - yo) ** 2)
         return {
@@ -325,12 +332,15 @@ def generate_reports(
 
     # 24h Radar summary counts
     radar_total = len(radar_rows)
+    radar_ns = sum(r.get("status_short") == "NS" for r in radar_rows)
     radar_bets = sum(1 for r in radar_rows if "可下注" in (r.get("bet_signal") or "") or "预命中" in (r.get("bet_signal") or ""))
     radar_pending = sum(1 for r in radar_rows if "待核" in (r.get("bet_signal") or ""))
     radar_waiting = sum(1 for r in radar_rows if "待出赔率" in (r.get("bet_signal") or ""))
 
     now_bj = datetime.now(BJ_TZ).strftime("%Y-%m-%d %H:%M 北京时间")
     last_sync_bj = _to_bj_time(latest_run.get("run_at_iso")) if latest_run.get("run_at_iso") else now_bj
+    scan_time = max((r.get("updated_utc_iso") or "" for r in radar_rows), default="")
+    last_sync_bj = _to_bj_time(scan_time) if scan_time else "暂无赛程快照"
     api_rem = latest_run.get("api_daily_remaining")
     api_rem_str = f"{api_rem} 次" if api_rem is not None else "待同步"
 
@@ -422,17 +432,17 @@ def generate_reports(
 
     radar_card_cls = "kpi-card kpi-highlight" if radar_bets > 0 else "kpi-card"
     radar_sub_msg = (
-        f"🔥 当前有 <b>{radar_bets}</b> 场命中下注信号！"
+        f"🔥 当前有 <b>{radar_bets}</b> 场规则候选！"
         if radar_bets > 0
-        else (f"已扫描 {radar_total} 场 · {radar_pending} 场待核 · 暂无命中" if radar_total > 0 else "等待云端首次拉取 24h 赛程")
+        else (f"已扫描 {radar_total} 场 · {radar_pending} 场待核 · 暂无命中" if radar_total > 0 else "等待云端拉取赛程")
     )
 
 
 
-    latest_log_text = "尚无主动筛选日志。点击右上角「🎯 主动筛选比赛」或在本地运行 python3 auto_runner.py --screen-now 后，这里将显示包含代码 SHA-256 指纹、参数快照、API 配额与逐场筛选明细的完整复现日志。"
+    latest_log_text = "尚无主动筛选日志。点击右上角「🎯 主动筛选比赛」或在本地运行 python3 auto_runner.py --screen-now 后，这里将显示包含代码 SHA-256 指纹、参数快照、API 配额与逐场筛选明细的日志摘要。"
     if latest_log_path and Path(latest_log_path).exists():
         try:
-            latest_log_text = Path(latest_log_path).read_text(encoding="utf-8")
+            latest_log_text = Path(latest_log_path).read_text(encoding="utf-8")[-16000:]
         except Exception:
             pass
     manual_action_url = f"https://github.com/{github_repo}/actions/workflows/manual_screen.yml"
@@ -496,7 +506,7 @@ def generate_reports(
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>足球量化全自动研究看板 V2.3</title>
+<title>足球量化全自动研究看板 V4.6.1</title>
 <style>
   :root {{
     --bg: #0b1120;
@@ -672,15 +682,15 @@ def generate_reports(
   <header>
     <div class="brand">
       <h1>⚽ 足球量化全自动研究看板</h1>
-      <span class="ver">V2.3 · API-Football v3</span>
+      <span class="ver">V4.6.1 · API-Football v3</span>
     </div>
     <div class="status-bar">
-      <span class="status-pill"><span class="dot"></span>上次同步：{_esc(last_sync_bj)}</span>
+      <span class="status-pill"><span class="dot"></span>赛程快照：{_esc(last_sync_bj)}</span>
       <span class="status-pill">API 今日剩余：<b>{_esc(api_rem_str)}</b></span>
       <span class="status-pill">{_esc(v41_badge_txt)}</span>
-      {('<a class="status-pill" href="/reports/{v43_xlsx_name}" style="color:var(--green);border-color:rgba(16,185,129,0.45)">📥 下载 V4.3 采集表</a>' if v41_xlsx_exists else '')}
+      {(f'<a class="status-pill" href="reports/{v43_xlsx_name}" style="color:var(--green);border-color:rgba(16,185,129,0.45)">📥 下载 V4.3 采集表</a>' if v41_xlsx_exists else '')}
       <button id="collect-btn" class="action-btn" onclick="triggerCollect()">⚡ 一键自动采集</button>
-      <a class="action-btn" style="background:linear-gradient(135deg,#334155,#1e293b);color:#e2e8f0" href="{_esc(manual_action_url)}" target="_blank" rel="noopener">☁️ GitHub 筛选</a>
+      <a class="action-btn" style="background:linear-gradient(135deg,#334155,#1e293b);color:#e2e8f0" href="{_esc(manual_action_url)}" target="_blank" rel="noopener">☁️ GitHub 主动筛选比赛</a>
     </div>
   </header>
   <div id="collect-banner" class="collect-banner">
@@ -693,7 +703,7 @@ def generate_reports(
 
   <section class="kpi-grid">
     <div class="{radar_card_cls}">
-      <div class="kpi-label"><span>🔥 最近 24 小时下注信号</span><span>{radar_total} 场已扫描</span></div>
+      <div class="kpi-label"><span>🔥 规则候选（含预命中）</span><span>{radar_total} 场已扫描</span></div>
       <div class="kpi-value {'pos' if radar_bets > 0 else ''}">{radar_bets} <span style="font-size:14px;font-weight:500;color:var(--muted)">场命中</span></div>
       <div class="kpi-sub">{radar_sub_msg}</div>
     </div>
@@ -719,8 +729,8 @@ def generate_reports(
   </section>
 
   <nav class="tabs">
-    <button class="tab-btn active" onclick="switchTab('radar', this)">🔥 24小时赛程与下注监测 <span class="tab-count">{radar_total}</span></button>
-    <button class="tab-btn" onclick="switchTab('hits', this)">🏆 最新历史结算命中比赛 <span class="tab-count">{len(merged_hits)}</span></button>
+    <button class="tab-btn active" onclick="switchTab('radar', this)">🔥 赛程与规则筛选 <span class="tab-count">{radar_total}</span></button>
+    <button class="tab-btn" onclick="switchTab('hits', this)">🏆 历史结算（待复核） <span class="tab-count">{len(merged_hits)}</span></button>
     <button class="tab-btn" onclick="switchTab('locked', this)">🔒 前瞻封存存证账本 <span class="tab-count">{len(locked_rows)}</span></button>
     <button class="tab-btn" onclick="switchTab('audit', this)">📡 覆盖率审计与分级校准 <span class="tab-count">{len(coverage_rows)}</span></button>
     <button class="tab-btn" onclick="switchTab('logs', this)">📜 复现运行日志</button>
@@ -728,14 +738,19 @@ def generate_reports(
 
   <!-- TAB 1: 24H RADAR -->
   <section id="tab-radar" class="tab-panel active">
+    <div class="toolbar"><span id="page-info"></span><div>
+      <button class="f-btn" id="prev" onclick="renderRadar(page-1)">上一页</button>
+      <button class="f-btn" id="next" onclick="renderRadar(page+1)">下一页</button>
+    </div></div>
     <div class="toolbar">
       <div class="filter-group" id="radar-filters">
         <button class="f-btn active" onclick="setRadarFilter('ALL', this)">全部 ({radar_total})</button>
-        <button class="f-btn" onclick="setRadarFilter('BET', this)">🔥 可下注命中 ({radar_bets})</button>
+        <button class="f-btn" onclick="setRadarFilter('NS', this)">快照未开赛 ({radar_ns})</button>
+        <button class="f-btn" onclick="setRadarFilter('BET', this)">🔥 规则候选 ({radar_bets})</button>
         <button class="f-btn" onclick="setRadarFilter('PENDING', this)">🟡 待核 ({radar_pending})</button>
         <button class="f-btn" onclick="setRadarFilter('WAIT', this)">⏳ 待出赔率 ({radar_waiting})</button>
       </div>
-      <input class="search-box" id="radar-search" placeholder="搜索联赛或球队..." oninput="renderRadar()" />
+      <input class="search-box" id="radar-search" placeholder="搜索联赛或球队..." oninput="clearTimeout(searchTimer);searchTimer=setTimeout(renderRadar,150)" />
     </div>
     <div class="table-wrap">
       <table>
@@ -890,6 +905,8 @@ function switchTab(id, btn) {{
   document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
   document.getElementById('tab-' + id).classList.add('active');
   btn.classList.add('active');
+  if(id==='hits') renderHits();
+  if(id==='locked') renderLocked();
 }}
 
 function setRadarFilter(f, btn) {{
@@ -902,7 +919,7 @@ function setRadarFilter(f, btn) {{
 function copyLog() {{
   const text = document.getElementById('repro-log-pre').textContent || '';
   if (navigator.clipboard) {{
-    navigator.clipboard.writeText(text).then(() => alert('已复制完整复现日志到剪贴板'));
+    navigator.clipboard.writeText(text).then(() => alert('已复制页面日志摘要'));
   }}
 }}
 let _collectPollTimer = null;
@@ -918,7 +935,7 @@ async function triggerCollect() {{
   }}
   if (window.location.hostname.endsWith('github.io')) {{
     banner.classList.add('show');
-    msgEl.textContent = '当前为 GitHub Pages 静态托管页面：请点击右侧「☁️ GitHub 筛选」触发云端运行，或在本地运行 python3 dashboard_server.py 启动服务后点击采集。';
+    msgEl.textContent = '当前为 GitHub Pages 静态托管页面：请点击右侧「☁️ GitHub 主动筛选比赛」触发云端运行，或在本地运行 python3 dashboard_server.py 启动服务后点击采集。';
     return;
   }}
   btn.disabled = true;
@@ -1023,9 +1040,11 @@ function resultPill(res) {{
   return `<span class="pill pill-muted">${{esc(res)}}</span>`;
 }}
 
-function renderRadar() {{
+let page=0, searchTimer;
+function renderRadar(target=0) {{
   const q = (document.getElementById('radar-search').value || '').trim().toLowerCase();
   const list = RADAR_DATA.filter(r => {{
+    if (radarFilter === 'NS' && r.status !== 'NS') return false;
     if (radarFilter === 'BET' && !(r.signal.includes('可下注') || r.signal.includes('预命中'))) return false;
     if (radarFilter === 'PENDING' && !r.signal.includes('待核')) return false;
     if (radarFilter === 'WAIT' && !r.signal.includes('待出赔率')) return false;
@@ -1033,11 +1052,16 @@ function renderRadar() {{
     return true;
   }});
   const tb = document.getElementById('radar-tbody');
+  const pages=Math.ceil(list.length/40);
+  page=Math.max(0, Math.min(target,pages-1));
+  document.getElementById('page-info').textContent = '共 '+list.length+' 场 · '+(pages?page+1:0)+' / '+pages+' 页 · 北京时间 · 初盘证据需复核';
+  document.getElementById('prev').disabled=page===0;
+  document.getElementById('next').disabled=page+1>=pages;
   if (!list.length) {{
-    tb.innerHTML = `<tr><td colspan="9" class="empty-box">当前筛选条件下暂无 24 小时内比赛记录（云端每 3 小时自动拉取一次 API-Football 赛程与赔率）</td></tr>`;
+    tb.innerHTML = `<tr><td colspan="9" class="empty-box">${{RADAR_DATA.length?'没有符合条件的比赛，请切换到全部或清空搜索':'暂无赛程快照，请检查 GitHub Actions 采集日志和 API 配额'}}</td></tr>`;
     return;
   }}
-  tb.innerHTML = list.map(r => {{
+  tb.innerHTML = list.slice(page*40,page*40+40).map(r => {{
     const betStr = r.rule ? `<span class="pill pill-rule">${{esc(r.rule)}}</span> <b>${{esc(r.side)}} ${{esc(r.line)}}</b> ${{r.hk ? '@' + esc(r.hk) : ''}}` : '<span class="muted">—</span>';
     const asianStr = `皇冠: ${{esc(r.crown_h)}}/${{esc(r.crown_t)}} · 平博: ${{esc(r.pin_t)}}`;
     return `<tr>
@@ -1114,17 +1138,22 @@ function renderLocked() {{
 }}
 
 renderRadar();
-renderHits();
-renderLocked();
+if(location.hostname.endsWith('github.io')) document.getElementById('collect-btn').hidden=true;
 </script>
 </body>
 </html>
 """
 
     dash_path = rep_dir / "dashboard_report.html"
-    dash_path.write_text(html_doc, encoding="utf-8")
+    def publish(path):
+        from tempfile import NamedTemporaryFile
+        with NamedTemporaryFile(mode="w", dir=path.parent, delete=False, encoding="utf-8") as tmp:
+            tmp.write(html_doc)
+        Path(tmp.name).chmod(0o644)
+        Path(tmp.name).replace(path)
+    publish(dash_path)
     if root_index_html:
-        Path(root_index_html).write_text(html_doc, encoding="utf-8")
+        publish(Path(root_index_html))
 
 
     excel_path = rep_dir / "daily_research_report.xlsx"
@@ -1133,7 +1162,7 @@ renderLocked();
         import openpyxl
         wb = openpyxl.Workbook()
         ws1 = wb.active
-        ws1.title = "24小时赛程雷达"
+        ws1.title = "赛程雷达"
         ws1.append(["开赛时间(北京)", "联赛", "对阵", "状态", "M0胜率P", "M0大2.5", "皇冠初让", "皇冠初大小", "平博初大小", "下注信号", "规则", "方向", "盘口", "水位", "说明"])
         for r in radar_rows:
             ws1.append([

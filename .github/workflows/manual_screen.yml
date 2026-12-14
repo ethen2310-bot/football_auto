@@ -38,22 +38,44 @@ jobs:
 
       - name: 🎯 执行 V4.3 主动筛选并打印完整排查日志
         env:
+          HOURS: ${{ github.event.inputs.hours_ahead || '24' }}
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
         run: |
+          [[ "$HOURS" =~ ^([1-9]|[1-6][0-9]|7[0-2])$ ]] || exit 2
           VERIFY_FLAG=""
           if [ "${{ github.event.inputs.run_verify }}" != "false" ]; then
             VERIFY_FLAG="--verify"
           fi
-          python3 -u run_v43_pipeline.py --mode full $VERIFY_FLAG --hours-ahead "${{ github.event.inputs.hours_ahead || '24' }}"
+          python3 -u run_v43_pipeline.py --mode full $VERIFY_FLAG --hours-ahead "$HOURS"
 
       - name: Commit Reproducible Logs, Vault & Updated Dashboard
         run: |
           git config user.name "football-auto-bot"
           git config user.email "football-auto-bot@users.noreply.github.com"
-          git add data/ vault/ reports/ logs/ index.html
+          git add data/ reports/ logs/ index.html
+          if [ -d vault ]; then git add vault/; fi
           if ! git diff --cached --quiet; then
             git commit -m "manual: v4.3 active match screening & step-by-step log"
-            git pull --rebase -X theirs origin main || true
+            git pull --rebase origin main
             git push
           fi
+
+      - name: Prepare dashboard for Pages
+        run: |
+          mkdir -p _site/reports
+          cp index.html _site/
+          cp reports/dashboard_report.html reports/radar_24h.csv _site/reports/
+          cp reports/*.xlsx _site/reports/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  publish:
+    runs-on: ubuntu-latest
+    needs: manual-screen
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4

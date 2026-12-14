@@ -1,9 +1,12 @@
 name: Auto Football Research Pipeline (V4.3 + V2.5)
 
 on:
+  push:
+    branches: [main]
+    paths: ['auto_runner.py', 'report_html.py', 'run_v43_pipeline.py']
   schedule:
     # 每 1 小时自动运行一次（60分钟间隔 < 120分钟赛前锁单窗口，杜绝漏单）
-    - cron: "15 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -39,9 +42,29 @@ jobs:
         run: |
           git config user.name "football-auto-bot"
           git config user.email "football-auto-bot@users.noreply.github.com"
-          git add data/ vault/ reports/ logs/ index.html
+          git add data/ reports/ logs/ index.html
+          if [ -d vault ]; then git add vault/; fi
           if ! git diff --cached --quiet; then
             git commit -m "auto: v4.3 sync odds, lock pre-match signals & logs"
-            git pull --rebase -X theirs origin main || true
+            git pull --rebase origin main
             git push
           fi
+
+      - name: Prepare dashboard for Pages
+        run: |
+          mkdir -p _site/reports
+          cp index.html _site/
+          cp reports/dashboard_report.html reports/radar_24h.csv _site/reports/
+          cp reports/*.xlsx _site/reports/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  publish:
+    runs-on: ubuntu-latest
+    needs: run-pipeline
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
