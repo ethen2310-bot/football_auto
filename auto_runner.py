@@ -225,7 +225,12 @@ class AutomatedResearchRunner:
         total_snapshots = 0
         tracked_fixture_ids = set()
 
-        for offset in range(lookahead + 1):
+        offsets=list(range(lookahead+1))
+        if now_dt is None and getattr(self.client,'_transport',None) is None:
+            extra=2+now.hour%6
+            if extra not in offsets and (self.client.last_daily_remaining or 0)>1000:
+                offsets.append(extra)
+        for offset in offsets:
             ymd = (now + timedelta(days=offset)).strftime("%Y-%m-%d")
             raw_fixtures = self.client.fetch_fixtures_by_date(ymd)
             parsed_fixtures = [parse_fixture_record(item) for item in raw_fixtures]
@@ -243,12 +248,16 @@ class AutomatedResearchRunner:
                 date_ymd=ymd,
                 max_pages=int(self.cfg.get("odds_max_pages_per_date", 15)),
             )
+            if now_dt is None:
+                captured_iso=datetime.now(timezone.utc).isoformat()
             batch_snaps: List[Dict[str, Any]] = []
             for item in raw_odds:
                 fid = int((item.get("fixture") or {}).get("id") or 0)
                 if league_filter and fid not in tracked_fixture_ids:
                     continue
                 batch_snaps.extend(parse_odds_response_item(item, captured_iso))
+            if offset>lookahead:
+                batch_snaps=[x for x in batch_snaps if x['bookmaker'] in ('Pinnacle','Crown') and x['is_main_line'] and x['market'] in ('AH','OU')]
             total_snapshots += self.store.append_snapshots(batch_snaps)
             pmeta = getattr(self.client, "last_pagination_meta", {}) or {}
             self.store.record_daily_coverage(
@@ -1028,6 +1037,40 @@ class AutomatedResearchRunner:
             github_repo=str(self.cfg.get("github_repo") or "ethen2310-bot/football_auto"),
         )
 
+    def audit_pending(self):
+        archive=self.reports_dir/'audit_20261215.json'
+        initial=not archive.exists()
+        ids=[1622876,1622877,1629514,1654612,1650661,1634482,1634483,1554241,1622878,1654611,1604095,1634485,1634486,1654610,1643148,1643149,1643150,1643151,1650663,1632578,1635361,1635363,1637016,1655357,1655360,1655361,1655362,1624440,1622675,1645907,1628633,1628639,1631027,1560104,1565553,1600849,1637925,1657013,1548579,1584498,1555571,1612300,1648693,1560297,1551904,1551905,1621104,1621107,1621111,1621112,1621113,1621114,1621115,1621116,1621117,1596067,1656694,1647147,1655319,1598774,1603110,1598777,1602587,1600395,1603107,1618496,1557822,1588447,1596007,1596058,1596540,1596545,1596566,1596956,1596980,1597007,1597011,1638207,1647903,1654365,1640241,1640242,1648232,1634490,1634491,1634492,1621417,1629172,1648224,1634493,1642092,1642095,1604094,1604096,1634496,1619209,1619210,1619211,1619212,1619213,1635364,1635365,1655364,1655365,1655366,1655369,1655370,1619214,1627802,1628393,1635366,1638251,1655323,1656695,1621704,1621706,1621419,1621705,1628909,1649110,1557317,1611482,1627146,1648106,1652988,1654364,1656654] if initial else []
+        prior={int(r['fixture_id']):r for r in self.store.get_radar_24h() if '待核' in r['bet_signal']}
+        ids=list(dict.fromkeys(ids+list(prior)))
+        try:
+            fresh={int(m['fixture']['id']):parse_fixture_record(m) for m in self.client.fetch_fixtures_by_ids(ids)}
+        except APIFootballError:
+            fresh={}
+        audit=[]
+        for fid in ids:
+            f=fresh.get(fid,{})
+            d=dict(fid=fid,status=f.get('status_short','?'),ko=f.get('kickoff_iso'),match=f.get('match_name'))
+            audit.append(d)
+            if len(audit)>180 or (self.client.last_daily_remaining is not None and self.client.last_daily_remaining<600):
+                d['error']='reserve'
+                continue
+            try:
+                raw=self.client.fetch_prematch_odds(fixture_id=fid,max_pages=1)
+                at=datetime.now(timezone.utc)
+                q=[x for item in raw for x in parse_odds_response_item(item,at.isoformat()) if x['fixture_id']==fid]
+                d.update(at=at.isoformat(),crown=sum(x['bookmaker']=='Crown' for x in q),pin=[x['line'] for x in q if x['bookmaker']=='Pinnacle' and x['market']=='OU' and x['is_main_line']],euro=[[x['bookmaker'],x['market'],x['home_or_over'],x['draw'],x['away_or_under'],x['api_update_iso']] for x in q if x['bookmaker'] in M0_SIX_BOOKS and (x['market']=='1X2' or (x['market']=='OU' and float(x['line'])==2.5))])
+                r=prior.get(fid)
+                if r and not r['is_locked'] and f.get('status_short')=='NS' and f['kickoff_ts']==r['kickoff_ts'] and f['match_name']==r['match_name'] and at.timestamp()<r['kickoff_ts']-60*int(self.cfg.get('cutoff_minutes',5)):
+                    self.store.append_snapshots(q)
+            except Exception as exc:
+                d['error']=type(exc).__name__
+        body=json.dumps(audit,ensure_ascii=False)
+        (self.reports_dir/'pending_audit.json').write_text(body,encoding='utf8')
+        if initial and all('error' not in d for d in audit):
+            archive.write_text(body,encoding='utf8')
+        print('PENDING_AUDIT',len(audit),sum('error' in d for d in audit))
+
     def run_all(self, now_dt: Optional[datetime] = None) -> Dict[str, Any]:
         t0_reqs = self.client.requests_made_this_run
         c_res = self.stage_collect(now_dt=now_dt)
@@ -1037,6 +1080,9 @@ class AutomatedResearchRunner:
         ex_res = self.stage_refresh_execution(now_dt=now_dt)
         r24_res = self.stage_scan_24h(now_dt=now_dt)
         s_res = self.stage_settle(now_dt=now_dt)
+        if now_dt is None and getattr(self.client,'_transport',None) is None:
+            self.audit_pending()
+            r24_res=self.stage_scan_24h()
         reqs_used = self.client.requests_made_this_run - t0_reqs
         self.store.log_run(
             mode="all",
