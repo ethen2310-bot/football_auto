@@ -1,0 +1,47 @@
+[2026-12-15 19:57:16 BJ] ========================================================================
+[2026-12-15 19:57:16 BJ] 🚀 启动足球量化 V4.3 流水线 | mode=t15 | verify=False
+[2026-12-15 19:57:16 BJ] ========================================================================
+[2026-12-15 19:57:16 BJ] [STEP 1/5] 环境与配置自检...
+[2026-12-15 19:57:16 BJ]   Python=3.11.18 | ROOT=football_auto
+[2026-12-15 19:57:16 BJ]   输入赛程=Prematch_34.xlsx (exists=True) | 皇冠覆盖=manual_crown_overrides.csv (exists=True)
+[2026-12-15 19:57:16 BJ]   快照库=prematch_snapshots_v43.sqlite | 导出表=Prematch_latest_v4_3.xlsx
+[2026-12-15 19:57:16 BJ]   API_FOOTBALL_KEY: 已配置
+[2026-12-15 19:57:16 BJ]   ODDSPAPI_KEY    : 未配置(走免费公开源/离线回归)
+[2026-12-15 19:57:16 BJ] [STEP 2/5] 跳过回归自检（如需开启请传 --verify）
+[2026-12-15 19:57:16 BJ] [STEP 3/5] 执行 V4.3 赔率采集引擎 (backfill_odds_crawler.py, mode=t15)...
+    | [T15-ONLY] 巡检完成，本轮触发锁定 0 场
+[2026-12-15 19:57:16 BJ] [STEP 3/5] 采集进程结束，退出码 rc=0
+[2026-12-15 19:57:16 BJ] [DIAG] SQLite 总登记=36 | 状态分布={'COLLECTING': 8, 'EXPIRED': 26, 'FROZEN': 2} | 严格四规则冻结=2
+[2026-12-15 19:57:16 BJ] [DIAG] 独立研究组(G3/P2)冻结统计: 暂无冻结记录
+[2026-12-15 19:57:16 BJ] [DIAG] T-15 同轮报价冲突记录: 0 条
+[2026-12-15 19:57:16 BJ] [STEP 4/5] 检测到有效 API-Football 密钥，联动执行 auto_runner.py (closing)...
+    | {
+    |   "closing_refresh": {
+    |     "checked": 0,
+    |     "execution_updated": 0,
+    |     "updates": []
+    |   },
+    |   "report": {
+    |     "dashboard_html": "/home/runner/work/football_auto/football_auto/reports/dashboard_report.html",
+    |     "excel_report": "/home/runner/work/football_auto/football_auto/reports/daily_research_report.xlsx",
+    |     "root_index_html": "/home/runner/work/football_auto/football_auto/index.html",
+    |     "radar_csv": "/home/runner/work/football_auto/football_auto/reports/radar_24h.csv",
+    |     "locked_csv": "/home/runner/work/football_auto/football_auto/reports/locked_signals.csv",
+    |     "settled_csv": "/home/runner/work/football_auto/football_auto/reports/settled_ledger.csv",
+    |     "radar_24h_total": 153,
+    |     "radar_24h_bets": 0,
+    |     "historical_hits_count": 274,
+    |     "total_locked": 151,
+    |     "total_settled_matches": 143,
+    |     "settled_triggered_bets": 0,
+    |     "strict_crown_settled_bets": 0,
+    |     "brier_p": 0.247769,
+    |     "brier_o": 0.240854
+    |   }
+    | }
+[2026-12-15 19:57:16 BJ] [STEP 4/5] auto_runner.py 完成，退出码 rc=0
+[2026-12-15 19:57:16 BJ] [STEP 5/5] 刷新研究看板 HTML (reports/dashboard_report.html & index.html)...
+[2026-12-15 19:57:16 BJ] [STEP 5/5] 看板 HTML 刷新成功 ✅
+[2026-12-15 19:57:16 BJ] ========================================================================
+[2026-12-15 19:57:16 BJ] ✅ V4.7 流水线全部完成 | 耗时 0.62s | 日志已保存: logs/v43_run_20261215_195716.log
+[2026-12-15 19:57:16 BJ] ========================================================================
