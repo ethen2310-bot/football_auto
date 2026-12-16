@@ -182,7 +182,7 @@
       <span class="ver">V4.7 · API-Football + OddsHarvester</span>
     </div>
     <div class="status-bar">
-      <span class="status-pill">网页补采 · 目标 0 · 链接 0 · 新证据 0</span>
+      <span class="status-pill">网页补采暂无近期记录</span>
       <span class="status-pill"><span class="dot"></span>赛程快照：12-16 11:41</span>
       <span class="status-pill">API 今日剩余：<b>7406 次</b></span>
       <span class="status-pill">V4.3 已登记 36 场 · 采集中 8 · 冻结 2</span>
@@ -397,150 +397,28 @@
       </div>
       <span class="muted" style="font-size:12px">本地也可双击 screen_now_windows.bat / screen_now_mac.command 或执行 python3 auto_runner.py --screen-now</span>
     </div>
-    <pre class="log-box" id="repro-log-pre">[2026-12-16 11:40:56 BJ] ========================================================================
-[2026-12-16 11:40:56 BJ] 🚀 启动足球量化 V4.3 流水线 | mode=full | verify=True
-[2026-12-16 11:40:56 BJ] ========================================================================
-[2026-12-16 11:40:56 BJ] [STEP 1/5] 环境与配置自检...
-[2026-12-16 11:40:56 BJ]   Python=3.12.16 | ROOT=football_auto
-[2026-12-16 11:40:56 BJ]   输入赛程=Prematch_34.xlsx (exists=True) | 皇冠覆盖=manual_crown_overrides.csv (exists=True)
-[2026-12-16 11:40:56 BJ]   快照库=prematch_snapshots_v43.sqlite | 导出表=Prematch_latest_v4_3.xlsx
-[2026-12-16 11:40:56 BJ]   API_FOOTBALL_KEY: 已配置
-[2026-12-16 11:40:56 BJ]   ODDSPAPI_KEY    : 未配置(走免费公开源/离线回归)
-[2026-12-16 11:40:56 BJ] [STEP 2/5] 运行 V4.1 / V4.2 / V4.3 回归自检套件...
-[2026-12-16 11:40:56 BJ]   -&gt; 执行 test_v41_regression.py ...
-    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 1 | T15拒 0
-    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 1 | T15拒 0
-    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 1 | 代理 0 | T15锁 0 | T15拒 0
-    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 1 | 代理 0 | T15锁 0 | T15拒 0
-    | ALL V4.1 REGRESSION TESTS PASSED!
-[2026-12-16 11:40:57 BJ]   -&gt; 执行 test_v42_regression.py ...
-    | [T15-TICK] 轻量巡检触发单场 T-15m 锁定: 1 场
-    | [T15-TICK] 轻量巡检触发单场 T-15m 锁定: 1 场
-    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 0 | T15拒 0
-    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 0 | T15拒 0
-    | ALL V4.2 REGRESSION TESTS PASSED!
-[2026-12-16 11:40:57 BJ]   -&gt; 执行 test_v43_regression.py ...
-    | [DONE] 匹配 1/1 | 有效 1 | 严格命中 0 | 代理 0 | T15锁 0 | T15拒 0
-    | ALL V4.3 REGRESSION TESTS PASSED!
-[2026-12-16 11:40:58 BJ]   -&gt; 执行 test_v44_regression.py ...
-    | ALL V4.4 REGRESSION TESTS PASSED!
-[2026-12-16 11:40:58 BJ]   -&gt; 执行 test_v45_regression.py ...
-    | [PASS] V4.5 P0-1 OddsPapi 逐市场时间隔离
-    | [PASS] V4.5 P0-2 OddsPapi 严格全场白名单
-    | [PASS] V4.5 P0-3 旧库研究组与 T15 迁移审计隔离
-    | [PASS] V4.5 P1 版本常量与文件头统一
-    | ALL V4.5 REGRESSION CHECKS PASSED!
-[2026-12-16 11:40:58 BJ]   -&gt; 执行 test_v46_regression.py ...
-    | [PASS] V4.6 P0-1 双边未来时间戳拦截与UTC对象比较
-    | [PASS] V4.6 P0-2 G3/P2 缺O样本连续重启一致性
-    | [PASS] V4.6 P0-3 旧版V14 A级临盘降级与快照同步
-    | [PASS] V4.6 P1 版本常量与入库校验
-    | ALL V4.6 REGRESSION CHECKS PASSED!
-[2026-12-16 11:40:58 BJ]   -&gt; 执行 test_auto_v2.py ...
-    | test_01_pagination_and_rate_limit_headers (__main__.TestAutoV2EndToEnd.test_01_pagination_and_rate_limit_headers) ... ok
-    | test_02_parsers_and_m1_isolation (__main__.TestAutoV2EndToEnd.test_02_parsers_and_m1_isolation) ... ok
-    | test_03_earliest_opening_line_m1yan_aet_settlement_and_immutability (__main__.TestAutoV2EndToEnd.test_03_earliest_opening_line_m1yan_aet_settlement_and_immutability) ... ok
-    | test_04_proxy_segregation_mode (__main__.TestAutoV2EndToEnd.test_04_proxy_segregation_mode) ... ok
-    | test_05_demo_simulation_generates_dashboard (__main__.TestAutoV2EndToEnd.test_05_demo_simulation_generates_dashboard) ... ok
-    | test_06_v22_audit_fixes_singbet_strict_exec_cutoff_and_late_opening (__main__.TestAutoV2EndToEnd.test_06_v22_audit_fixes_singbet_strict_exec_cutoff_and_late_opening) ... ok
-    | test_07_v23_temporal_leakage_decoupled_closing_strict_m1_and_missing_exec_brier (__main__.TestAutoV2EndToEnd.test_07_v23_temporal_leakage_decoupled_closing_strict_m1_and_missing_exec_brier) ... ok
-    | test_08_active_screen_now_and_reproducible_log (__main__.TestAutoV2EndToEnd.test_08_active_screen_now_and_reproducible_log) ... ok
-    | ----------------------------------------------------------------------
-    | Ran 8 tests in 0.373s
-    | OK
-[2026-12-16 11:40:59 BJ]   -&gt; 执行 test_crown_pending.py ...
-    | ..
-    | ----------------------------------------------------------------------
-    | Ran 2 tests in 0.000s
-    | OK
-[2026-12-16 11:40:59 BJ]   -&gt; 执行 test_v47_regression.py ...
-    | [PASS] V4.7 API-FOOTBALL 皇冠+平博初盘解析
-    | [PASS] V4.7 OddsPapi /historical-odds 最早真实初盘提取
-    | [PASS] V4.7 Odds-API.io 皇冠+平博直连解析
-    | [PASS] V4.7 OddsHarvester JSON 皇冠+平博历史初盘解析
-    | ALL V4.7 REGRESSION CHECKS PASSED!
-[2026-12-16 11:40:59 BJ]   -&gt; 执行 test_harvest_live.py ...
-    | [V47] live pending targets: 1
-    | [V47] listing 20261217 1
-    | [V47] sample: [(&#x27;https://www.oddsportal.com/football/home-away/&#x27;, &#x27;2026-12-17 03:40:59 UTC&#x27;)]
-    | [V47] matched listing URLs: 1
-    | [V47] details Crown 1 returned 1
-    | [V47] accepted markets [&#x27;crown_h&#x27;, &#x27;pin_t&#x27;]
-    | [V47] new evidence records: 1
-[2026-12-16 11:40:59 BJ] [STEP 2/5] 全部回归自检通过 ✅
-[2026-12-16 11:40:59 BJ] [STEP 3/5] 执行 V4.3 赔率采集引擎 (backfill_odds_crawler.py, mode=full)...
-    | [DONE] 匹配 8/34 | 有效 8 | 严格命中 0 | 代理 7 | T15锁 0 | T15拒 0
-[2026-12-16 11:41:01 BJ] [STEP 3/5] 采集进程结束，退出码 rc=0
-[2026-12-16 11:41:01 BJ] [DIAG] SQLite 总登记=36 | 状态分布={&#x27;COLLECTING&#x27;: 8, &#x27;EXPIRED&#x27;: 26, &#x27;FROZEN&#x27;: 2} | 严格四规则冻结=2
-[2026-12-16 11:41:01 BJ] [DIAG] 独立研究组(G3/P2)冻结统计: 暂无冻结记录
-[2026-12-16 11:41:01 BJ] [DIAG] T-15 同轮报价冲突记录: 0 条
-[2026-12-16 11:41:01 BJ] [STEP 4/5] 检测到有效 API-Football 密钥，联动执行 auto_runner.py (all)...
-    | PENDING_AUDIT 67 0
+    <pre class="log-box" id="repro-log-pre">[2026-12-16 13:51:20 BJ] ========================================================================
+[2026-12-16 13:51:20 BJ] 🚀 启动足球量化 V4.3 流水线 | mode=t15 | verify=False
+[2026-12-16 13:51:20 BJ] ========================================================================
+[2026-12-16 13:51:20 BJ] [STEP 1/5] 环境与配置自检...
+[2026-12-16 13:51:20 BJ]   Python=3.11.18 | ROOT=football_auto
+[2026-12-16 13:51:20 BJ]   输入赛程=Prematch_34.xlsx (exists=True) | 皇冠覆盖=manual_crown_overrides.csv (exists=True)
+[2026-12-16 13:51:20 BJ]   快照库=prematch_snapshots_v43.sqlite | 导出表=Prematch_latest_v4_3.xlsx
+[2026-12-16 13:51:20 BJ]   API_FOOTBALL_KEY: 已配置
+[2026-12-16 13:51:20 BJ]   ODDSPAPI_KEY    : 未配置(走免费公开源/离线回归)
+[2026-12-16 13:51:20 BJ] [STEP 2/5] 跳过回归自检（如需开启请传 --verify）
+[2026-12-16 13:51:20 BJ] [STEP 3/5] 执行 V4.3 赔率采集引擎 (backfill_odds_crawler.py, mode=t15)...
+    | [T15-ONLY] 巡检完成，本轮触发锁定 0 场
+[2026-12-16 13:51:20 BJ] [STEP 3/5] 采集进程结束，退出码 rc=0
+[2026-12-16 13:51:20 BJ] [DIAG] SQLite 总登记=36 | 状态分布={&#x27;COLLECTING&#x27;: 8, &#x27;EXPIRED&#x27;: 26, &#x27;FROZEN&#x27;: 2} | 严格四规则冻结=2
+[2026-12-16 13:51:20 BJ] [DIAG] 独立研究组(G3/P2)冻结统计: 暂无冻结记录
+[2026-12-16 13:51:20 BJ] [DIAG] T-15 同轮报价冲突记录: 0 条
+[2026-12-16 13:51:20 BJ] [STEP 4/5] 检测到有效 API-Football 密钥，联动执行 auto_runner.py (closing)...
     | {
-    |   &quot;collect&quot;: {
-    |     &quot;fixtures_fetched&quot;: 326,
-    |     &quot;snapshots_saved&quot;: 13348
-    |   },
-    |   &quot;lock&quot;: {
-    |     &quot;matches_locked&quot;: 0,
-    |     &quot;locked_ids&quot;: []
-    |   },
     |   &quot;closing_refresh&quot;: {
     |     &quot;checked&quot;: 0,
     |     &quot;execution_updated&quot;: 0,
     |     &quot;updates&quot;: []
-    |   },
-    |   &quot;radar_24h&quot;: {
-    |     &quot;scanned_24h&quot;: 146,
-    |     &quot;actionable_bets&quot;: 0,
-    |     &quot;pending_check&quot;: 67
-    |   },
-    |   &quot;settle&quot;: {
-    |     &quot;matches_settled&quot;: 6,
-    |     &quot;settled&quot;: [
-    |       {
-    |         &quot;lock_id&quot;: &quot;LOCK_APIFB_1593685_20ae55de77&quot;,
-    |         &quot;rule_code&quot;: &quot;&quot;,
-    |         &quot;score_90m&quot;: &quot;0-1&quot;,
-    |         &quot;state_label&quot;: &quot;非投注场次仅记赛果&quot;,
-    |         &quot;net_pnl&quot;: 0.0
-    |       },
-    |       {
-    |         &quot;lock_id&quot;: &quot;LOCK_APIFB_1640241_65a6a8373a&quot;,
-    |         &quot;rule_code&quot;: &quot;&quot;,
-    |         &quot;score_90m&quot;: &quot;0-6&quot;,
-    |         &quot;state_label&quot;: &quot;非投注场次仅记赛果&quot;,
-    |         &quot;net_pnl&quot;: 0.0
-    |       },
-    |       {
-    |         &quot;lock_id&quot;: &quot;LOCK_APIFB_1569479_ecbaa5b293&quot;,
-    |         &quot;rule_code&quot;: &quot;&quot;,
-    |         &quot;score_90m&quot;: &quot;6-0&quot;,
-    |         &quot;state_label&quot;: &quot;非投注场次仅记赛果&quot;,
-    |         &quot;net_pnl&quot;: 0.0
-    |       },
-    |       {
-    |         &quot;lock_id&quot;: &quot;LOCK_APIFB_1598780_6823c9765f&quot;,
-    |         &quot;rule_code&quot;: &quot;&quot;,
-    |         &quot;score_90m&quot;: &quot;1-1&quot;,
-    |         &quot;state_label&quot;: &quot;非投注场次仅记赛果&quot;,
-    |         &quot;net_pnl&quot;: 0.0
-    |       },
-    |       {
-    |         &quot;lock_id&quot;: &quot;LOCK_APIFB_1648232_4b5f742a04&quot;,
-    |         &quot;rule_code&quot;: &quot;&quot;,
-    |         &quot;score_90m&quot;: &quot;2-0&quot;,
-    |         &quot;state_label&quot;: &quot;非投注场次仅记赛果&quot;,
-    |         &quot;net_pnl&quot;: 0.0
-    |       },
-    |       {
-    |         &quot;lock_id&quot;: &quot;LOCK_APIFB_1640242_7946028e51&quot;,
-    |         &quot;rule_code&quot;: &quot;&quot;,
-    |         &quot;score_90m&quot;: &quot;3-1&quot;,
-    |         &quot;state_label&quot;: &quot;非投注场次仅记赛果&quot;,
-    |         &quot;net_pnl&quot;: 0.0
-    |       }
-    |     ]
     |   },
     |   &quot;report&quot;: {
     |     &quot;dashboard_html&quot;: &quot;/home/runner/work/football_auto/football_auto/reports/dashboard_report.html&quot;,
@@ -558,17 +436,15 @@
     |     &quot;strict_crown_settled_bets&quot;: 0,
     |     &quot;brier_p&quot;: 0.243935,
     |     &quot;brier_o&quot;: 0.243835
-    |   },
-    |   &quot;api_requests_used&quot;: 94,
-    |   &quot;api_daily_remaining&quot;: 7406
+    |   }
     | }
-[2026-12-16 11:41:54 BJ] [STEP 4/5] auto_runner.py 完成，退出码 rc=0
-[2026-12-16 11:41:54 BJ] [STEP 5/5] 刷新研究看板 HTML (reports/dashboard_report.html &amp; index.html)...
+[2026-12-16 13:51:21 BJ] [STEP 4/5] auto_runner.py 完成，退出码 rc=0
+[2026-12-16 13:51:21 BJ] [STEP 5/5] 刷新研究看板 HTML (reports/dashboard_report.html &amp; index.html)...
 </pre>
   </section>
 
   <footer>
-    自动生成时间：2026-12-16 11:41 北京时间 · 历史归档与前瞻实盘严格分栏隔离 · 赛果均按 90 分钟常规时间结算（不含加时与点球）
+    自动生成时间：2026-12-16 13:51 北京时间 · 历史归档与前瞻实盘严格分栏隔离 · 赛果均按 90 分钟常规时间结算（不含加时与点球）
   </footer>
 </div>
 
