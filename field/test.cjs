@@ -18,3 +18,17 @@ test(calc({W:{'皇*':['1/2/3']}},true).p===null)
 test(new Set(board.rows.map(x=>x.id)).size===board.rows.length)
 board.rows.forEach(classify)
 `,{})
+vm.runInNewContext(js.replace("setInterval(render,60000)",""),{
+ location:{protocol:'file:'}, document:{getElementById:id=>({value:'',selectedIndex:0})}
+})
+vm.runInNewContext(js.slice(0,js.lastIndexOf('start()'))+`
+let t={'韦*':['0.95 2.5 0.95'],'立*':['0.95 2.5 0.95']}
+if(Math.abs(infer(t)-.5)>1e-6)throw Error('Poisson inversion')
+if(calc({T:t}).o!==.5)throw Error('HK conversion')
+const fake={id:'1',kick:'2099-01-01 12:00',home:'A',away:'B'}
+board.rows.push(fake)
+const line='1,2099-01-01 12:00,A vs B,'
+const extra=',2020-01-01 12:00,https://example.org/a'
+let m=parseCSV([header,...['Bet365,W,,1.55,4,5','Pinnacle,W,,1.55,4,5','Crown,H,-0.5,0.9,,0.9'].map(s=>line+s+extra)].join('\\n'))
+if(rules(calc(m['1'].raw,true)).hit!=='T1 主让半球')throw Error('manual')
+`,{})

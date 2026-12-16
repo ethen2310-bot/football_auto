@@ -83,6 +83,9 @@ def build():
     for k,v in rows.items():v['active']=k in active and k not in conflicts
     todo=[x for x in active.values() if rows[x['id']]['active']]
     todo.sort(key=lambda x:(rows[x['id']].get('attempt',''),x['kick']))
+    # Reserve slots for matches approaching kickoff while rotating the rest.
+    near=[x for x in todo if x['kick']<=(now()+dt.timedelta(hours=2)).strftime('%Y-%m-%d %H:%M')][:12]
+    todo=near+[x for x in todo if x not in near]
     count=0
     with cf.ThreadPoolExecutor(3) as pool:
         for r in pool.map(collect,todo[:36]):
@@ -94,7 +97,9 @@ def build():
                 with (DATA/(r['kick'][:10]+'.jsonl')).open('a',encoding='utf8') as f:f.write(json.dumps(r,ensure_ascii=False)+'\n')
             x.update(r);count+=1
     board=dict(at=stamp(),ok=count,total=len(todo),errors=errors,rows=sorted(rows.values(),key=lambda x:x['kick']))
-    if not board['rows'] and old['rows']:board['rows']=old['rows'];errors.append('显示上次留档')
+    if not board['rows'] and old['rows']:
+        board['rows']=old['rows'];errors.append('显示上次留档')
+        for x in board['rows']:x['active']=False
     save(file,board)
     text=(HERE/'board.html').read_text(encoding='utf8').replace('__BOARD__',json.dumps(board,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
     (ROOT/'index.html').write_text(text,encoding='utf8')

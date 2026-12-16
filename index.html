@@ -10,7 +10,7 @@
 <main><div id="stats" class="stats"></div><div id="alert"></div>
 <div class="tools"><input type="search" id="search" placeholder="搜索球队、联赛、比赛 ID" oninput="reset()"><select id="date" onchange="reset()"></select><select id="order" onchange="reset()"><option>开赛先后</option><option>胜率从高到低</option><option>大 2.5 从高到低</option></select><div class="space"></div><button id="source" onclick="el('help').showModal()">来源日志 ↗</button></div>
 <div class="layout"><section><div id="tabs" class="tabs"></div><div class="row head"><span>北京</span><span>对阵 / 联赛</span><span>强队 P</span><span>大2.5 O</span><span>初盘判断</span></div><div id="list"></div><div class="flex pad" id="pager"></div></section><aside id="detail"></aside></div>
-<footer class="muted">FIELD 05　·　仅作数据研究与独立模拟　·　90 分钟含补时　·　网页采集时间不等于开盘时间</footer></main>
+<footer class="muted">FIELD 05　·　仅作数据研究与独立模拟　·　90 分钟含补时　·　网页采集时间不等于开盘时间　·　估算不入筛</footer></main>
 <dialog id="help"><button style="float:right" onclick="el('help').close()">关闭</button><h2>数据与证据</h2><div id="log"></div><p>公开 HTML 的“皇*”“平*”仅按原名观察。观察组用 Bet3**、威廉希*、韦*、平*、Interwett**、立* 的可用初始报价，分别去水后等权平均。大小球只用正好 2.5 的双边港水。每项至少两家。不可与原 M0 混算。</p>
 <h3>补充有明确来源的初盘</h3><p>选择比赛后下载对应模板。用你已核实的记录填写，欧赔为十进制，亚洲盘为港水，主让填负。每个市场一行，删除无证据行。时间为北京时间，须在开赛前。导入仅保存在当前浏览器，按场替换，支持备份。手工声明仍需独立审核。</p>
 <button onclick="template()">下载当前场模板</button> <button onclick="el('file').click()">导入 CSV</button> <button onclick="backup()">备份</button><input id="file" type="file" accept=".csv" hidden onchange="upload(this)"><p id="msg"></p></dialog>
@@ -27,6 +27,35 @@ function asian(s,k){
  let line=k==='H'&&n>=0?n*(l.startsWith('受')?1:-1)/4:v.length===1?v[0]:v.length===2&&v[1]-v[0]===.5?(v[0]+v[1])/2:NaN
  return Number.isFinite(line)&&Number.isInteger(line*4)&&(k==='H'||line>0)?[+a[0],line,+a[2]]:null
 }
+// Asian total: price is expressed per decisive half stake. Refunds cancel.
+function infer(T){
+ const values=[]
+ for(const b of mask){
+  const q=asian(T?.[b]?.[0],'T')
+  if(!q||q[1]>8)continue
+  const [u,l,v]=q, target=(1+v)/((1+u)+(1+v))
+  function share(mu){
+   let w=0,d=0,pr=Math.exp(-mu)
+   for(let i=0;i<45;i++){
+    for(const leg of [Math.floor(2*l)/2,Math.ceil(2*l)/2]){
+      if(i>leg)w+=pr
+      if(i<leg)d+=pr
+    }
+    pr*=mu/(i+1)
+   }
+   return w/(w+d)
+  }
+  let lo=0,hi=18
+  for(let j=0;j<30;j++){
+   let z=(lo+hi)/2
+   if(share(z)<target)lo=z;else hi=z
+  }
+  values.push(1-Math.exp(-hi)*(1+hi+hi*hi/2))
+ }
+ return avg(values)
+}
+const estimated=new Map(board.rows.map(x=>[x.id,infer(x.raw.T)]))
+
 function calc(raw,named=false,col=0){
  let home=[],away=[],over=[]
  for(const b of named?full:mask){
@@ -35,7 +64,7 @@ function calc(raw,named=false,col=0){
    let z=w.reduce((s,x)=>s+1/x,0);home.push(1/w[0]/z);away.push(1/w[2]/z)
   }
   let t=asian(raw.T?.[b]?.[col],'T')
-  if(t?.[1]===2.5)over.push((1+t[2])/(2+t[0]+t[2]))
+  if(t?.[1]===2.5)over.push((1+t[2])/((1+t[0])+(1+t[2])))
  }
  let h=avg(home),a=avg(away),p=h==null?null:Math.max(h,a),o=avg(over),c=named?'Crown':'皇*',b=named?'Pinnacle':'平*'
  return {h,a,p,o,n:home.length,m:over.length,H:asian(raw.H?.[c]?.[col],'H')?.[1],T:asian(raw.T?.[c]?.[col],'T')?.[1],U:asian(raw.T?.[b]?.[col],'T')?.[1]}
@@ -57,7 +86,7 @@ function classify(x){
  let named=!!raw,v=calc(raw||x.raw,named),r=rules(v),live=calc(x.raw,false,1),past=x.kick<=stamp()
  const stale=!x.active||x.changed||x.errors.length||!x.at||Date.now()-Date.parse(x.at.replace(' ','T')+'+08:00')>10800000
  let kind=past?4:stale?3:r.hit?named?1:2:r.wait?3:5
- return {...x,...v,...r,live,named,kind,label:['','复核 '+r.hit.split(' ')[0],'观察 '+r.hit.split(' ')[0],!x.active?'赛程待核':x.changed?'初盘变更':x.errors.length?'采集异常':!x.at?'待采集':stale?'快照过期':r.wait,'已到开赛点','未触发'][kind]}
+ return {...x,...v,...r,estimate:estimated.get(x.id),live,named,kind,label:['','复核 '+r.hit.split(' ')[0],'观察 '+r.hit.split(' ')[0],!x.active?'赛程待核':x.changed?'初盘变更':x.errors.length?'采集异常':!x.at?'待采集':stale?'快照过期':r.wait,'已到开赛点','未触发'][kind]}
 }
 const labels=['赛前全部','手工复核','网页观察','待核','已到开赛点','未触发']
 function reset(){page=0;id='';render()}
@@ -76,7 +105,7 @@ function render(){
  page=Math.max(0,Math.min(page,Math.ceil(filtered.length/14)-1))
  let part=filtered.slice(page*14,page*14+14)
  if(!part.some(x=>x.id===id))id=part[0]?.id
- el('list').innerHTML=part.map(x=>'<button class="row '+(x.id===id?'focus':'')+'" onclick="pick('+x.id+')"><span>'+x.kick.slice(11)+'<small>'+x.kick.slice(5,10)+'</small></span><span><b>'+esc(x.home)+' · '+esc(x.away)+'</b><small>'+esc(x.league||'待补联赛')+'　'+(x.named?'本机证据':x.n+' 家欧赔')+'</small></span><b class="'+(x.p>=.7?'green':'')+'">'+pct(x.p)+'</b><span>'+pct(x.o)+'</span><span class="badge '+(x.kind===1?'yes':x.kind===2?'maybe':'')+'">'+x.label+'</span></button>').join('')||'<p class="pad">该分组没有比赛。可切换至赛前全部或已到开赛点。</p>'
+ el('list').innerHTML=part.map(x=>'<button class="row '+(x.id===id?'focus':'')+'" onclick="pick('+x.id+')"><span>'+x.kick.slice(11)+'<small>'+x.kick.slice(5,10)+'</small></span><span><b>'+esc(x.home)+' · '+esc(x.away)+'</b><small>'+esc(x.league||'待补联赛')+'　'+(x.named?'本机证据':x.n+' 家欧赔')+'</small></span><b class="'+(x.p>=.7?'green':'')+'">'+pct(x.p)+'</b><span>'+(x.o==null&&x.estimate!=null?'<small>估 '+pct(x.estimate)+'</small>':pct(x.o))+'</span><span class="badge '+(x.kind===1?'yes':x.kind===2?'maybe':'')+'">'+x.label+'</span></button>').join('')||'<p class="pad">该分组没有比赛。可切换至赛前全部或已到开赛点。</p>'
  el('pager').innerHTML='<span class="muted">'+filtered.length+' 场 · 第 '+(page+1)+' 页</span><div class="space"></div><button onclick="page--;render()" '+(!page?'disabled':'')+'>上一页</button><button onclick="page++;render()" '+((page+1)*14>=filtered.length?'disabled':'')+'>下一页</button>'
  detail(part.find(x=>x.id===id))
 }
@@ -84,7 +113,7 @@ function pick(i){id=String(i);render();if(innerWidth<981)el('detail').scrollInto
 function detail(x){
  if(!x){el('detail').innerHTML='点击比赛查看判定过程';return}
  const tri=x.p==null?[]:[x.h,1-x.h-x.a,x.a],shape=x.named?'皇冠':'皇*',pin=x.named?'平博':'平*'
- el('detail').innerHTML='<div class="flex"><small>判定明细 / '+x.id+'</small><span class="badge">'+x.label+'</span></div><h2>'+esc(x.home)+' vs '+esc(x.away)+'</h2><small>'+x.kick+' 北京 · '+esc(x.league)+'</small><div class="bar">'+tri.map(v=>'<i style="width:'+v*100+'%"></i>').join('')+'</div><div class="flex">'+tri.map((v,i)=>'<span>'+'主平客'[i]+' '+pct(v)+'</span>').join('')+'</div><p>大 2.5　<b>'+pct(x.o)+'</b>　<small>初盘 '+x.m+' 家</small></p><div class="block"><b>'+shape+' 让球 '+(x.H==null?'—':x.H<0?'主让 '+(-x.H):x.H===0?'平手':'客让 '+x.H)+'</b><p>'+shape+' 大小 '+(x.T??'—')+'　'+pin+' 大小 '+(x.U??'—')+'</p><small>网页即时参考 P '+pct(x.live.p)+' · O '+pct(x.live.o)+'，不参与初筛</small></div><div class="block"><b>'+(x.kind===1||x.kind===2?x.label.split(' ')[0]+' · '+x.hit:x.label)+'</b>'+x.tests.map(([n,v,d,t])=>'<div class="rule"><div class="flex"><b>'+n+'</b><span>'+(v===true?d:v===false?'未满足':v)+'</span></div><small>'+t+'</small></div>').join('')+'</div><small>高优先级缺证时暂停后续入选。网页脱敏只作观察。'+esc(x.errors.join(' / '))+'</small>'+
+ el('detail').innerHTML='<div class="flex"><small>判定明细 / '+x.id+'</small><span class="badge">'+x.label+'</span></div><h2>'+esc(x.home)+' vs '+esc(x.away)+'</h2><small>'+x.kick+' 北京 · '+esc(x.league)+'</small><div class="bar">'+tri.map(v=>'<i style="width:'+v*100+'%"></i>').join('')+'</div><div class="flex">'+tri.map((v,i)=>'<span>'+'主平客'[i]+' '+pct(v)+'</span>').join('')+'</div><p>大 2.5　<b>'+pct(x.o)+'</b>　<small>初盘 '+x.m+' 家</small></p><details><summary>跨盘口估算大 2.5　'+pct(x.estimate)+'</summary>仅供对照。对网页初盘逐家去水，按整盘退款与四分之一盘拆分，反解泊松总进球后换算大 2.5。至少两家。估算值不参与规则、排序或封存。</details><div class="block"><b>'+shape+' 让球 '+(x.H==null?'—':x.H<0?'主让 '+(-x.H):x.H===0?'平手':'客让 '+x.H)+'</b><p>'+shape+' 大小 '+(x.T??'—')+'　'+pin+' 大小 '+(x.U??'—')+'</p><small>网页即时参考 P '+pct(x.live.p)+' · O '+pct(x.live.o)+'，不参与初筛</small></div><div class="block"><b>'+(x.kind===1||x.kind===2?x.label.split(' ')[0]+' · '+x.hit:x.label)+'</b>'+x.tests.map(([n,v,d,t])=>'<div class="rule"><div class="flex"><b>'+n+'</b><span>'+(v===true?d:v===false?'未满足':v)+'</span></div><small>'+t+'</small></div>').join('')+'</div><small>高优先级缺证时暂停后续入选。网页脱敏只作观察。'+esc(x.errors.join(' / '))+'</small>'+
  (x.named?'<details><summary>本机导入记录</summary><pre>'+esc(manual[x.id].lines.join('\n'))+'</pre></details>':'')+
  ['W','H','T'].map((k,i)=>'<details><summary>'+['欧赔','让球 · 港水','大小 · 港水'][i]+' ｜ 网页明细</summary><table><tr><th>原名<th>初盘<th>即时</tr>'+Object.entries(x.raw[k]||{}).map(([b,v])=>'<tr><td>'+esc(b)+'</td><td>'+esc(v[0])+'</td><td>'+esc(v[1])+'</td></tr>').join('')+'</table></details>').join('')+'<p><small>最近有效采集 '+(x.at||'—')+'</small></p><a target="_blank" rel="noopener" href="https://m.dongdianqiu.com/peilv/'+x.id+'">欧赔原页 ↗</a>　<a target="_blank" rel="noopener" href="https://m.dongdianqiu.com/yapan/'+x.id+'">亚盘原页 ↗</a>'
 }
@@ -94,7 +123,7 @@ function save(name,lines){
 }
 function download(){
  render()
- save('场边-'+stamp().slice(0,10),['ID,开球北京,主,客,初盘强队P,大2.5,主队让球线,皇冠或皇星总盘,平博或平星总盘,证据,状态,方向,采集北京',...filtered.map(x=>[x.id,x.kick,x.home,x.away,x.p,x.o,x.H,x.T,x.U,x.named?'手工全名':'网页脱敏',x.label,[1,2].includes(x.kind)?x.hit:'',x.at].map(v=>'"'+String(v??'').replace(/^[=+@\-]/,s=>typeof v==='number'?s:"'"+s).replaceAll('"','""')+'"').join(','))])
+ save('场边-'+stamp().slice(0,10),['ID,开球北京,主,客,初盘强队P,大2.5,估算大2.5仅研究,主队让球线,皇冠或皇星总盘,平博或平星总盘,证据,状态,方向,采集北京',...filtered.map(x=>[x.id,x.kick,x.home,x.away,x.p,x.o,x.estimate,x.H,x.T,x.U,x.named?'手工全名':'网页脱敏',x.label,[1,2].includes(x.kind)?x.hit:'',x.at].map(v=>'"'+String(v??'').replace(/^[=+@\-]/,s=>typeof v==='number'?s:"'"+s).replaceAll('"','""')+'"').join(','))])
 }
 function template(){
  let x=rows.find(x=>x.id===id);if(!x)return
@@ -129,6 +158,7 @@ function start(){
  el('sub').textContent='网页采集 '+board.at+'　·　本轮更新 '+board.ok+' 场　·　无 API 密钥'
  el('log').textContent='懂球帝公开网页 · 本轮 '+board.ok+' / '+board.total+' 场更新。'+board.errors.join('；')
  if(!board.ok||board.errors.length||Date.now()-Date.parse(board.at.replace(' ','T')+'+08:00')>10800000)el('alert').innerHTML='<div class="note">来源异常或快照过期，旧数据仅供查阅。请查看来源日志。</div>'
+ if(!location.protocol.startsWith('file')) setInterval(()=>{if(!document.hidden&&!el('help').open&&!el('search').value&&page===0&&tab===0)location.reload()},1800000);
  if(!board.rows.some(x=>x.kick>stamp()))tab=4
  render();setInterval(render,60000)
 }
