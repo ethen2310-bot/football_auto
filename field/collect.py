@@ -1,0 +1,102 @@
+"""Public HTML only. Beijing times. Never turn masked labels into named books."""
+import concurrent.futures as cf, csv, datetime as dt, hashlib, html, json, os, re, time, urllib.request
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+HERE=ROOT/'field'
+DATA=ROOT/'data'/'field'
+BASE='https://m.dongdianqiu.com/'
+TZ=dt.timezone(dt.timedelta(hours=8))
+def now():return dt.datetime.now(TZ)
+def stamp():return now().strftime('%Y-%m-%d %H:%M:%S')
+def elements(tag,s):return re.findall(fr'<{tag}\b[^>]*>(.*?)</{tag}>',s,re.S|re.I)
+def clean(s):return ' '.join(html.unescape(re.sub('<[^>]*>','',s)).split())
+def digest(b):return hashlib.sha256(b).hexdigest()
+def get(path):
+    if os.getenv('FIELD_CACHE'):
+        file=Path(os.environ['FIELD_CACHE'])/path.replace('/','_')
+        b=file.read_bytes()
+    else:
+        time.sleep(1)
+        with urllib.request.urlopen(urllib.request.Request(BASE+path,headers={'User-Agent':'FootballResearch/5.0 (public pre-match tables)'}),timeout=25) as r:
+            if not r.geturl().startswith(BASE):raise ValueError('不同来源')
+            b=r.read(3000000)
+    return b.decode(),digest(b)
+def schedule(day):
+    s,_=get('zhishu/daxiao/'+day)
+    if now().strptime(day,'%Y-%m-%d').strftime('%m月%d日').replace('月0','月').lstrip('0') not in clean(elements('h1',s)[0]):raise ValueError('日期不匹配')
+    rows=[]
+    for tr in elements('tr',s):
+        m=re.search(r'href="/yapan/(\d+)"[^>]*>(.*?)</a>',tr)
+        if not m:continue
+        tm=clean(elements('td',tr)[0]);pair=re.split(r'\s+vs\s+',clean(m[2]),flags=re.I)
+        if len(pair)!=2 or not re.fullmatch(r'\d\d:\d\d',tm):continue
+        rows.append(dict(id=m[1],kick=day+' '+tm,home=pair[0],away=pair[1]))
+    return rows
+def parse(s,x,kind):
+    title=clean(elements('title',s)[0])
+    if not re.sub(r'^周.\d+\s*','',title).startswith(x['home']+'vs'+x['away']) or 'datetime="'+x['kick'].replace(' ','T')+':00+08:00"' not in s:raise ValueError('对阵或时间冲突')
+    tabs=elements('table',s);raw={}
+    for j,k in enumerate(['W'] if kind=='peilv' else ['H','T']):
+        tab=tabs[j];head=clean(elements('tr',tab)[0])
+        if '初盘' not in head or '即时' not in head or ('大/盘/小' in head)!=(k=='T') or ('胜/平/负' in head)!=(k=='W'):raise ValueError('列名变化')
+        raw[k]={}
+        for row in elements('tr',tab):
+            cells=list(map(clean,elements('td',row)))
+            if len(cells)<3:continue
+            if cells[0] in raw[k]:raise ValueError('公司重名')
+            raw[k][cells[0]]=cells[1:3]
+        if not raw[k]:raise ValueError('缺报价')
+    return raw,title.split('｜')[-1].split('_')[0] if '｜' in title else '足球'
+def collect(x):
+    record=dict(x,at=stamp(),raw={},hashes={},errors=[])
+    for k in ('peilv','yapan'):
+        try:
+            s,h=get(k+'/'+x['id'])
+            raw,league=parse(s,x,k)
+            record['raw'].update(raw);record['league']=league;record['hashes'][k]=h
+        except Exception as exc:record['errors'].append(k+' '+str(exc)[:70])
+    record['at']=stamp()
+    return record
+def save(path,obj):
+    tmp=path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':')),encoding='utf8')
+    tmp.replace(path)
+def build():
+    DATA.mkdir(parents=True,exist_ok=True)
+    file=DATA/'board.json'
+    old=json.loads(file.read_text(encoding='utf8')) if file.exists() else {'rows':[]}
+    rows={x['id']:x for x in old['rows'] if x['kick']>(now()-dt.timedelta(days=2)).strftime('%Y-%m-%d %H:%M')}
+    errors=[];active={};conflicts=set()
+    for n in range(3):
+        day=str(now().date()+dt.timedelta(days=n))
+        try:
+            found=schedule(day)
+            if not found:errors.append(day+' 无有效赛程')
+            for x in found:
+                if x['kick']<=stamp():continue
+                key=x['id']
+                if key in rows and any(rows[key][k]!=x[k] for k in x):
+                    conflicts.add(key);errors.append(key+' 赛程变化');continue
+                active[key]=x
+                rows.setdefault(key,dict(x,raw={},errors=[]))
+        except Exception as exc:errors.append(day+' '+str(exc)[:70])
+    for k,v in rows.items():v['active']=k in active and k not in conflicts
+    todo=[x for x in active.values() if rows[x['id']]['active']]
+    todo.sort(key=lambda x:(rows[x['id']].get('attempt',''),x['kick']))
+    count=0
+    with cf.ThreadPoolExecutor(3) as pool:
+        for r in pool.map(collect,todo[:36]):
+            x=rows[r['id']];x.update(attempt=r['at'],errors=r['errors'])
+            if r['at']>=x['kick'] or r['errors']:continue
+            if 'raw' in x and x['raw'] and any(v[0]!=r['raw'].get(k,{}).get(b,[None])[0] for k,t in x['raw'].items() for b,v in t.items() if b in r['raw'].get(k,{})):
+                x['changed']=True
+            if not x['raw'] or x['raw']!=r['raw']:
+                with (DATA/(r['kick'][:10]+'.jsonl')).open('a',encoding='utf8') as f:f.write(json.dumps(r,ensure_ascii=False)+'\n')
+            x.update(r);count+=1
+    board=dict(at=stamp(),ok=count,total=len(todo),errors=errors,rows=sorted(rows.values(),key=lambda x:x['kick']))
+    if not board['rows'] and old['rows']:board['rows']=old['rows'];errors.append('显示上次留档')
+    save(file,board)
+    text=(HERE/'board.html').read_text(encoding='utf8').replace('__BOARD__',json.dumps(board,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
+    (ROOT/'index.html').write_text(text,encoding='utf8')
+    print(board['at'],count,len(todo),errors)
+if __name__=='__main__':build()

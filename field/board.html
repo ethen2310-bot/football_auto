@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>场边 FIELD · 赛前研究室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4ef;color:#182f2b;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main,header>div{max-width:1480px;margin:auto;padding:0 4%}header{background:#0c302c;color:#fff}nav,.flex,.tools,.row,.tabs{display:flex;align-items:center;gap:12px}nav{height:72px;border-bottom:1px solid #ffffff25}nav strong{font-size:21px;letter-spacing:2px}nav small{color:#a2bcb4;letter-spacing:2px}.space{flex:1}button,input,select{background:white;color:inherit;padding:10px 14px;border:1px solid #d8e1d9;border-radius:8px;font:inherit;cursor:pointer}button:hover{border-color:#18a584}nav button{background:#1b4841;border-color:#4b6c65}.lime{background:#cbfc76;color:#10362b;border-color:transparent;font-weight:700}h1{font-size:clamp(25px,3vw,38px);margin:7px 0;letter-spacing:1px}h2{margin:7px 0;font-size:20px}p{margin:6px 0}.hero{position:relative;padding:30px 0 58px;overflow:hidden}.pitch{position:absolute;right:0;top:4px;width:43%;height:100%}.eyebrow{font:bold 12px monospace;letter-spacing:2px;color:#c3f783}.hero p{color:#bed4ca}.stats{position:relative;margin-top:-32px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card,aside,section{border-radius:13px;background:white;border:1px solid #dee5dc;box-shadow:0 4px 14px #15312204;min-width:0}.card{padding:15px 21px;text-align:left}.card b{font-size:30px;display:block;line-height:1.3}.card.on{box-shadow:inset 0 0 0 2px #12876c}.muted,small{color:#657974;font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,32%);gap:18px;align-items:start;margin:16px 0}.tools,.tabs{flex-wrap:wrap}.tools{margin-top:20px}.tools input{width:230px;max-width:100%;cursor:text}.tabs{padding:15px 18px;gap:4px}.tabs button{padding:6px 10px;border-color:transparent}.tabs .on,.dark{background:#113e36;color:white}.row{width:100%;border-radius:0;border:0;border-top:1px solid #edf1ed;display:grid;grid-template-columns:66px minmax(120px,1fr) 61px 61px 98px;padding:15px 18px;text-align:left;gap:8px}.row:hover,.row.focus{background:#f0f9f4}.row.focus{box-shadow:inset 4px 0 #119370}.row small{display:block}.head{font-size:12px;background:#f8f9f6;color:#60736e;padding-block:10px}.badge{display:inline-block;border-radius:6px;padding:4px 8px;color:#687775;background:#eef1ee;font-size:12px;width:fit-content}.maybe{color:#92550b;background:#fff2db}.yes{background:#dbf8e6;color:#00664e}.green{color:#007d60}.bar{display:flex;height:8px;border-radius:8px;overflow:hidden;margin:10px 0}.bar i{background:#128b71}.bar i+i{background:#d2d9ce}.bar i+i+i{background:#5977a9}aside{padding:20px;position:sticky;top:12px;overflow:auto;max-height:95vh}.block{border-top:1px solid #dde7df;margin-top:16px;padding-top:14px}aside .flex{justify-content:space-between}.rule{margin:10px 0;padding:10px;border-radius:8px;background:#f5f7f3}summary,a{color:#00745d;cursor:pointer}summary{padding:10px 0}td,th{padding:6px;text-align:left;border-bottom:1px solid #e1eae4;font-size:12px}table{width:100%;border-collapse:collapse}.pad{padding:16px}.note{background:#fff6df;padding:10px 14px;border-radius:8px;margin-top:12px;color:#81560a}dialog{border:none;border-radius:16px;max-width:min(600px,94%);color:inherit}dialog::backdrop{background:#0e2d2bc0}footer{padding:15px 0 40px}a{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word}b{font-weight:680}
+@media(max-width:980px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none}.pitch{opacity:.34}nav small{display:none}}
+@media(max-width:670px){.pitch,.head span:nth-child(4),.row>:nth-child(4),nav strong span{display:none}.stats{grid-template-columns:1fr 1fr;gap:7px}.card{padding:10px}.card b{font-size:24px}.row{grid-template-columns:48px 1fr 47px 80px;padding:13px 8px;font-size:13px;gap:4px}.tools{gap:6px}.tools input{width:100%}button,select{padding:8px;font-size:13px}nav{gap:6px}.tabs{padding:9px}.tabs button{padding:5px}.badge{padding:4px;font-size:11px}.hero p{font-size:12px}}
+</style>
+<header><div><nav><svg width="30" height="30" viewBox="0 0 30 30"><path fill="#c9fc76" d="M0 4h30l-5 6H0zm0 9h22l-5 6H0zm0 9h14l-5 6H0z"/></svg><strong>场边 <span>FIELD</span></strong><small>FOOTBALL RESEARCH / 05</small><div class="space"></div><button onclick="el('help').showModal()">数据与证据</button><button class="lime" onclick="download()">导出清单 ↓</button></nav>
+<div class="hero"><svg class="pitch" viewBox="0 0 480 190" fill="none"><g stroke="#60998b" opacity=".55" transform="translate(36 11) skewX(-18)"><rect x="20" y="6" width="420" height="160" rx="6"/><circle cx="230" cy="86" r="45"/><path d="M230 6V166M20 42H91V130H20M440 42H369V130H440M20 65H45V107H20M440 65H415V107H440"/></g><path d="M70 130L143 62L242 98Q325 130 424 55" stroke="#c9fc76" stroke-width="2" stroke-dasharray="6 5"/><g fill="#c9fc76"><circle cx="70" cy="130" r="5"/><circle cx="143" cy="62" r="6"/><circle cx="242" cy="98" r="6"/><circle cx="424" cy="55" r="7"/></g><g stroke="#fff" stroke-width="2"><path d="M140 119l10 10m0-10l-10 10m174-68l10 10m0-10l-10 10m18 52l10 10m0-10l-10 10"/></g></svg>
+<div class="eyebrow">MATCHDAY　/　北京时间</div><h1>赛前研究室</h1><p id="sub"></p></div></div></header>
+<main><div id="stats" class="stats"></div><div id="alert"></div>
+<div class="tools"><input type="search" id="search" placeholder="搜索球队、联赛、比赛 ID" oninput="reset()"><select id="date" onchange="reset()"></select><select id="order" onchange="reset()"><option>开赛先后</option><option>胜率从高到低</option><option>大 2.5 从高到低</option></select><div class="space"></div><button id="source" onclick="el('help').showModal()">来源日志 ↗</button></div>
+<div class="layout"><section><div id="tabs" class="tabs"></div><div class="row head"><span>北京</span><span>对阵 / 联赛</span><span>强队 P</span><span>大2.5 O</span><span>初盘判断</span></div><div id="list"></div><div class="flex pad" id="pager"></div></section><aside id="detail"></aside></div>
+<footer class="muted">FIELD 05　·　仅作数据研究与独立模拟　·　90 分钟含补时　·　网页采集时间不等于开盘时间</footer></main>
+<dialog id="help"><button style="float:right" onclick="el('help').close()">关闭</button><h2>数据与证据</h2><div id="log"></div><p>公开 HTML 的“皇*”“平*”仅按原名观察。观察组用 Bet3**、威廉希*、韦*、平*、Interwett**、立* 的可用初始报价，分别去水后等权平均。大小球只用正好 2.5 的双边港水。每项至少两家。不可与原 M0 混算。</p>
+<h3>补充有明确来源的初盘</h3><p>选择比赛后下载对应模板。用你已核实的记录填写，欧赔为十进制，亚洲盘为港水，主让填负。每个市场一行，删除无证据行。时间为北京时间，须在开赛前。导入仅保存在当前浏览器，按场替换，支持备份。手工声明仍需独立审核。</p>
+<button onclick="template()">下载当前场模板</button> <button onclick="el('file').click()">导入 CSV</button> <button onclick="backup()">备份</button><input id="file" type="file" accept=".csv" hidden onchange="upload(this)"><p id="msg"></p></dialog>
+<script>
+const board=__BOARD__
+const el=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const full=['Bet365','William Hill','BetVictor','Pinnacle','Betfair','Betano'],mask=['Bet3**','威廉希*','韦*','平*','Interwett**','立*']
+const stamp=()=>new Date(Date.now()+28800000).toISOString().slice(0,19).replace('T',' '),pct=v=>v==null?'—':(v*100).toFixed(2)+'%',avg=a=>a.length<2?null:a.reduce((s,x)=>s+x,0)/a.length
+function asian(s,k){
+ if(!s)return null
+ const a=s.trim().split(/\s+/);if(a.length!==3||!(+a[0]>0&&+a[2]>0))return null
+ const l=a[1],n=['平手','平/半','半球','半/一','一球','一/球半','球半','球半/两','两球','两/两半','两球半','两半/三','三球','三/三半','三球半','三半/四','四球'].indexOf(l.replace(/^受/,''))
+ const v=l.split('/').map(Number)
+ let line=k==='H'&&n>=0?n*(l.startsWith('受')?1:-1)/4:v.length===1?v[0]:v.length===2&&v[1]-v[0]===.5?(v[0]+v[1])/2:NaN
+ return Number.isFinite(line)&&Number.isInteger(line*4)&&(k==='H'||line>0)?[+a[0],line,+a[2]]:null
+}
+function calc(raw,named=false,col=0){
+ let home=[],away=[],over=[]
+ for(const b of named?full:mask){
+  const w=raw.W?.[b]?.[col]?.split('/').map(Number)
+  if(w?.length===3&&w.every(x=>Number.isFinite(x)&&x>1)){
+   let z=w.reduce((s,x)=>s+1/x,0);home.push(1/w[0]/z);away.push(1/w[2]/z)
+  }
+  let t=asian(raw.T?.[b]?.[col],'T')
+  if(t?.[1]===2.5)over.push((1+t[2])/(2+t[0]+t[2]))
+ }
+ let h=avg(home),a=avg(away),p=h==null?null:Math.max(h,a),o=avg(over),c=named?'Crown':'皇*',b=named?'Pinnacle':'平*'
+ return {h,a,p,o,n:home.length,m:over.length,H:asian(raw.H?.[c]?.[col],'H')?.[1],T:asian(raw.T?.[c]?.[col],'T')?.[1],U:asian(raw.T?.[b]?.[col],'T')?.[1]}
+}
+function rules({p,o,H,T,U,h,a}){
+ let tests=[
+ ['T1',p==null?'缺 P':p<.55||p>=.65?false:H==null?'缺让球':Math.abs(H)===.5&&((h>a&&H<0)||(a>h&&H>0)),(h>a?'主':'客')+'让半球','55% ≤ P < 65% · 强队让半球'],
+ ['M1严',o==null?'缺 O':o>=.52?false:U==null?'缺平博大小':U>=2.75,'小 '+U,'O < 52% · 平博 ≥ 2.75'],
+ ...[[.68,.75,'G1'],[.65,1,'G2新']].map(([q,v,n])=>[n,o!=null&&o<q||H!=null&&Math.abs(H)<v||T!=null&&(T<2.5||T>3)?false:o==null?'缺 O':H==null||T==null?'缺皇冠盘口':true,'大 '+T,'O ≥ '+Math.round(q*100)+'% · |H| ≥ '+v+' · 2.5–3'])
+ ]
+ let first=tests.find(t=>t[1]!==false)
+ return {tests,hit:first?.[1]===true?first[0]+' '+first[2]:'',wait:typeof first?.[1]==='string'?first[1]:''}
+}
+let manual={}
+try{manual=JSON.parse(localStorage.getItem('field5')||'{}')}catch{}
+let tab=0,page=0,id='',rows=[],filtered=[]
+function classify(x){
+ const local=manual[x.id],raw=local?.kick===x.kick&&local.name===x.home+' vs '+x.away?local.raw:null
+ let named=!!raw,v=calc(raw||x.raw,named),r=rules(v),live=calc(x.raw,false,1),past=x.kick<=stamp()
+ const stale=!x.active||x.changed||x.errors.length||!x.at||Date.now()-Date.parse(x.at.replace(' ','T')+'+08:00')>10800000
+ let kind=past?4:stale?3:r.hit?named?1:2:r.wait?3:5
+ return {...x,...v,...r,live,named,kind,label:['','复核 '+r.hit.split(' ')[0],'观察 '+r.hit.split(' ')[0],!x.active?'赛程待核':x.changed?'初盘变更':x.errors.length?'采集异常':!x.at?'待采集':stale?'快照过期':r.wait,'已到开赛点','未触发'][kind]}
+}
+const labels=['赛前全部','手工复核','网页观察','待核','已到开赛点','未触发']
+function reset(){page=0;id='';render()}
+function choose(n){tab=n;reset()}
+function render(){
+ rows=board.rows.map(classify)
+ const date=el('date').value,q=el('search').value.trim().toLowerCase()
+ const base=rows.filter(x=>(!date||x.kick.startsWith(date))&&[x.home,x.away,x.id,x.league].join(' ').toLowerCase().includes(q))
+ const match=(x,n)=>n?x.kind===n:x.kind!==4
+ const count=n=>base.filter(x=>match(x,n)).length
+ el('stats').innerHTML=[0,1,2,3].map((n,i)=>'<button class="card '+(tab===n?'on':'')+'" onclick="choose('+n+')">'+labels[n]+'<b>'+count(n)+'</b><small>'+['按设备时间排除已开赛','全名证据 · 本机','脱敏公司 · 不计正式','查看具体缺项'][i]+'</small></button>').join('')
+ el('tabs').innerHTML=[0,2,1,3,5,4].map(n=>'<button class="'+(tab===n?'on':'')+'" onclick="choose('+n+')">'+labels[n]+' '+count(n)+'</button>').join('')
+ filtered=base.filter(x=>match(x,tab))
+ let k=['','p','o'][el('order').selectedIndex]
+ if(k)filtered.sort((a,b)=>(b[k]??-1)-(a[k]??-1))
+ page=Math.max(0,Math.min(page,Math.ceil(filtered.length/14)-1))
+ let part=filtered.slice(page*14,page*14+14)
+ if(!part.some(x=>x.id===id))id=part[0]?.id
+ el('list').innerHTML=part.map(x=>'<button class="row '+(x.id===id?'focus':'')+'" onclick="pick('+x.id+')"><span>'+x.kick.slice(11)+'<small>'+x.kick.slice(5,10)+'</small></span><span><b>'+esc(x.home)+' · '+esc(x.away)+'</b><small>'+esc(x.league||'待补联赛')+'　'+(x.named?'本机证据':x.n+' 家欧赔')+'</small></span><b class="'+(x.p>=.7?'green':'')+'">'+pct(x.p)+'</b><span>'+pct(x.o)+'</span><span class="badge '+(x.kind===1?'yes':x.kind===2?'maybe':'')+'">'+x.label+'</span></button>').join('')||'<p class="pad">该分组没有比赛。可切换至赛前全部或已到开赛点。</p>'
+ el('pager').innerHTML='<span class="muted">'+filtered.length+' 场 · 第 '+(page+1)+' 页</span><div class="space"></div><button onclick="page--;render()" '+(!page?'disabled':'')+'>上一页</button><button onclick="page++;render()" '+((page+1)*14>=filtered.length?'disabled':'')+'>下一页</button>'
+ detail(part.find(x=>x.id===id))
+}
+function pick(i){id=String(i);render();if(innerWidth<981)el('detail').scrollIntoView()}
+function detail(x){
+ if(!x){el('detail').innerHTML='点击比赛查看判定过程';return}
+ const tri=x.p==null?[]:[x.h,1-x.h-x.a,x.a],shape=x.named?'皇冠':'皇*',pin=x.named?'平博':'平*'
+ el('detail').innerHTML='<div class="flex"><small>判定明细 / '+x.id+'</small><span class="badge">'+x.label+'</span></div><h2>'+esc(x.home)+' vs '+esc(x.away)+'</h2><small>'+x.kick+' 北京 · '+esc(x.league)+'</small><div class="bar">'+tri.map(v=>'<i style="width:'+v*100+'%"></i>').join('')+'</div><div class="flex">'+tri.map((v,i)=>'<span>'+'主平客'[i]+' '+pct(v)+'</span>').join('')+'</div><p>大 2.5　<b>'+pct(x.o)+'</b>　<small>初盘 '+x.m+' 家</small></p><div class="block"><b>'+shape+' 让球 '+(x.H==null?'—':x.H<0?'主让 '+(-x.H):x.H===0?'平手':'客让 '+x.H)+'</b><p>'+shape+' 大小 '+(x.T??'—')+'　'+pin+' 大小 '+(x.U??'—')+'</p><small>网页即时参考 P '+pct(x.live.p)+' · O '+pct(x.live.o)+'，不参与初筛</small></div><div class="block"><b>'+(x.kind===1||x.kind===2?x.label.split(' ')[0]+' · '+x.hit:x.label)+'</b>'+x.tests.map(([n,v,d,t])=>'<div class="rule"><div class="flex"><b>'+n+'</b><span>'+(v===true?d:v===false?'未满足':v)+'</span></div><small>'+t+'</small></div>').join('')+'</div><small>高优先级缺证时暂停后续入选。网页脱敏只作观察。'+esc(x.errors.join(' / '))+'</small>'+
+ (x.named?'<details><summary>本机导入记录</summary><pre>'+esc(manual[x.id].lines.join('\n'))+'</pre></details>':'')+
+ ['W','H','T'].map((k,i)=>'<details><summary>'+['欧赔','让球 · 港水','大小 · 港水'][i]+' ｜ 网页明细</summary><table><tr><th>原名<th>初盘<th>即时</tr>'+Object.entries(x.raw[k]||{}).map(([b,v])=>'<tr><td>'+esc(b)+'</td><td>'+esc(v[0])+'</td><td>'+esc(v[1])+'</td></tr>').join('')+'</table></details>').join('')+'<p><small>最近有效采集 '+(x.at||'—')+'</small></p><a target="_blank" rel="noopener" href="https://m.dongdianqiu.com/peilv/'+x.id+'">欧赔原页 ↗</a>　<a target="_blank" rel="noopener" href="https://m.dongdianqiu.com/yapan/'+x.id+'">亚盘原页 ↗</a>'
+}
+const header='ID,开球北京,对阵,公司,市场,初盘线,主或大,平,客或小,采集北京,初盘证据网址'
+function save(name,lines){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function download(){
+ render()
+ save('场边-'+stamp().slice(0,10),['ID,开球北京,主,客,初盘强队P,大2.5,主队让球线,皇冠或皇星总盘,平博或平星总盘,证据,状态,方向,采集北京',...filtered.map(x=>[x.id,x.kick,x.home,x.away,x.p,x.o,x.H,x.T,x.U,x.named?'手工全名':'网页脱敏',x.label,[1,2].includes(x.kind)?x.hit:'',x.at].map(v=>'"'+String(v??'').replace(/^[=+@\-]/,s=>typeof v==='number'?s:"'"+s).replaceAll('"','""')+'"').join(','))])
+}
+function template(){
+ let x=rows.find(x=>x.id===id);if(!x)return
+ save('初盘证据-'+id,[header,...[...full.flatMap(b=>[b+',W,',b+',T,2.5']),'Crown,H,','Crown,T,','Pinnacle,T,'].map(s=>[id,x.kick,x.home+' vs '+x.away,s,'','','','',''].join(','))])
+}
+function backup(){save('手工证据',[header,...Object.values(manual).flatMap(x=>x.lines)])}
+function parseCSV(s){
+ const res={},lines=s.replace(/^\ufeff/,'').trim().split(/\r?\n/)
+ if(lines.shift()!==header||!lines.length)throw Error('请按模板填写')
+ for(const line of lines){
+ const [key,kick,name,b,k,l,h,d,a,t,url,...rest]=line.split(','),x=board.rows.find(x=>x.id===key)
+ if(!x||kick!==x.kick||name!==x.home+' vs '+x.away||kick<=stamp()||rest.length||!/^https:\/\/[^\s,]+\//.test(url)||!/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(t)||!Number.isFinite(Date.parse(t.replace(' ','T')+'Z'))||new Date(t.replace(' ','T')+'Z').toISOString().slice(0,16).replace('T',' ')!==t||t>=kick||t>stamp())throw Error('对阵、证据网址或赛前时间错误 '+key)
+ if(!['W','H','T'].includes(k)||!(full.includes(b)||b==='Crown')||![h,a].every(z=>/^\d+(\.\d+)?$/.test(z)&&+z>0&&+z<10000))throw Error('公司、市场或双边水位错误')
+ const rec=res[key]??={kick,name,lines:[],raw:{W:{},H:{},T:{}}}
+ const g=rec.raw[k][b]??=[]
+ if(k==='W'){
+ if(b==='Crown'||g.length||l||![h,d,a].every(z=>/^\d+(\.\d+)?$/.test(z)&&+z>1&&+z<10000))throw Error('欧赔无效或重复')
+ g.push([h,d,a].join('/'))
+ }else{
+ if(d||!/^[-+]?\d+(\.\d+)?$/.test(l)||!Number.isInteger(+l*4)||Math.abs(+l)>12||k==='H'&&b!=='Crown'||k==='T'&&+l<=0||g.length)throw Error('每家公司每个市场只允许一条全场主初盘')
+ g.push([h,l,a].join(' '))
+ }
+ rec.lines.push(line)
+ }
+ return res
+}
+async function upload(input){
+ try{let r=parseCSV(await input.files[0].text()),next={...manual,...r};localStorage.setItem('field5',JSON.stringify(next));manual=next;el('msg').textContent='已更新 '+Object.keys(r).length+' 场，仅保存在本机';render()}catch(e){el('msg').textContent=e.message}input.value=''
+}
+function start(){
+ el('date').innerHTML='<option value="">全部日期</option>'+[...new Set(board.rows.map(x=>x.kick.slice(0,10)))].map(v=>'<option>'+v+'</option>').join('')
+ el('sub').textContent='网页采集 '+board.at+'　·　本轮更新 '+board.ok+' 场　·　无 API 密钥'
+ el('log').textContent='懂球帝公开网页 · 本轮 '+board.ok+' / '+board.total+' 场更新。'+board.errors.join('；')
+ if(!board.ok||board.errors.length||Date.now()-Date.parse(board.at.replace(' ','T')+'+08:00')>10800000)el('alert').innerHTML='<div class="note">来源异常或快照过期，旧数据仅供查阅。请查看来源日志。</div>'
+ if(!board.rows.some(x=>x.kick>stamp()))tab=4
+ render();setInterval(render,60000)
+}
+start()
+</script></html>
