@@ -83,10 +83,10 @@ try{manual=JSON.parse(localStorage.getItem('field5')||'{}')}catch{}
 let tab=0,page=0,id='',rows=[],filtered=[]
 function classify(x){
  const local=manual[x.id],raw=local?.kick===x.kick&&local.name===x.home+' vs '+x.away?local.raw:null
- let named=!!raw,v=calc(raw||x.raw,named),r=rules(v),live=calc(x.raw,false,1),past=x.kick<=stamp()
+ let named=!!raw,v=calc(raw||x.raw,named||x.secondary),r=rules(v),live=calc(x.raw,false,1),past=x.kick<=stamp()
  const stale=!x.active||x.changed||x.errors.length||!x.at||Date.now()-Date.parse(x.at.replace(' ','T')+'+08:00')>10800000
  let kind=past?4:stale?3:r.hit?named?1:2:r.wait?3:5
- return {...x,...v,...r,estimate:estimated.get(x.id),live,named,kind,label:['','复核 '+r.hit.split(' ')[0],'观察 '+r.hit.split(' ')[0],!x.active?'赛程待核':x.changed?'初盘变更':x.errors.length?'采集异常':!x.at?'待采集':stale?'快照过期':r.wait,'已到开赛点','未触发'][kind]}
+ return {...x,...v,...r,estimate:estimated.get(x.id),live,named,kind,label:x.secondary?'备用赛程':['','复核 '+r.hit.split(' ')[0],'观察 '+r.hit.split(' ')[0],!x.active?'赛程待核':x.changed?'初盘变更':x.errors.length?'采集异常':!x.at?'待采集':stale?'快照过期':r.wait,'已到开赛点','未触发'][kind]}
 }
 const labels=['赛前全部','手工复核','网页观察','待核','已到开赛点','未触发']
 function reset(){page=0;id='';render()}
@@ -111,6 +111,7 @@ function render(){
 }
 function pick(i){id=String(i);render();if(innerWidth<981)el('detail').scrollIntoView()}
 function detail(x){
+ if(x?.secondary){el('detail').innerHTML='<h2>'+esc(x.home)+' vs '+esc(x.away)+'</h2><p>Football-Data 独立日程 · '+esc(x.kick)+'</p><p>早期报价，不确认开盘。仅供参考，不计入四规则。强队 P '+pct(x.p)+'</p>'+Object.entries(x.raw.W).map(([b,v])=>'<p>'+esc(b)+' '+esc(v[0])+'</p>').join('')+'<a href="https://www.football-data.co.uk/fixtures.csv">下载原表</a>';return}
  if(!x){el('detail').innerHTML='点击比赛查看判定过程';return}
  const tri=x.p==null?[]:[x.h,1-x.h-x.a,x.a],shape=x.named?'皇冠':'皇*',pin=x.named?'平博':'平*'
  el('detail').innerHTML='<div class="flex"><small>判定明细 / '+x.id+'</small><span class="badge">'+x.label+'</span></div><h2>'+esc(x.home)+' vs '+esc(x.away)+'</h2><small>'+x.kick+' 北京 · '+esc(x.league)+'</small><div class="bar">'+tri.map(v=>'<i style="width:'+v*100+'%"></i>').join('')+'</div><div class="flex">'+tri.map((v,i)=>'<span>'+'主平客'[i]+' '+pct(v)+'</span>').join('')+'</div><p>大 2.5　<b>'+pct(x.o)+'</b>　<small>初盘 '+x.m+' 家</small></p><details><summary>跨盘口估算大 2.5　'+pct(x.estimate)+'</summary>仅供对照。对网页初盘逐家去水，按整盘退款与四分之一盘拆分，反解泊松总进球后换算大 2.5。至少两家。估算值不参与规则、排序或封存。</details><div class="block"><b>'+shape+' 让球 '+(x.H==null?'—':x.H<0?'主让 '+(-x.H):x.H===0?'平手':'客让 '+x.H)+'</b><p>'+shape+' 大小 '+(x.T??'—')+'　'+pin+' 大小 '+(x.U??'—')+'</p><small>网页即时参考 P '+pct(x.live.p)+' · O '+pct(x.live.o)+'，不参与初筛</small></div><div class="block"><b>'+(x.kind===1||x.kind===2?x.label.split(' ')[0]+' · '+x.hit:x.label)+'</b>'+x.tests.map(([n,v,d,t])=>'<div class="rule"><div class="flex"><b>'+n+'</b><span>'+(v===true?d:v===false?'未满足':v)+'</span></div><small>'+t+'</small></div>').join('')+'</div><small>高优先级缺证时暂停后续入选。网页脱敏只作观察。'+esc(x.errors.join(' / '))+'</small>'+
@@ -126,7 +127,7 @@ function download(){
  save('场边-'+stamp().slice(0,10),['ID,开球北京,主,客,初盘强队P,大2.5,估算大2.5仅研究,主队让球线,皇冠或皇星总盘,平博或平星总盘,证据,状态,方向,采集北京',...filtered.map(x=>[x.id,x.kick,x.home,x.away,x.p,x.o,x.estimate,x.H,x.T,x.U,x.named?'手工全名':'网页脱敏',x.label,[1,2].includes(x.kind)?x.hit:'',x.at].map(v=>'"'+String(v??'').replace(/^[=+@\-]/,s=>typeof v==='number'?s:"'"+s).replaceAll('"','""')+'"').join(','))])
 }
 function template(){
- let x=rows.find(x=>x.id===id);if(!x)return
+ let x=rows.find(x=>x.id===id);if(!x||x.secondary)return
  save('初盘证据-'+id,[header,...[...full.flatMap(b=>[b+',W,',b+',T,2.5']),'Crown,H,','Crown,T,','Pinnacle,T,'].map(s=>[id,x.kick,x.home+' vs '+x.away,s,'','','','',''].join(','))])
 }
 function backup(){save('手工证据',[header,...Object.values(manual).flatMap(x=>x.lines)])}
@@ -135,7 +136,7 @@ function parseCSV(s){
  if(lines.shift()!==header||!lines.length)throw Error('请按模板填写')
  for(const line of lines){
  const [key,kick,name,b,k,l,h,d,a,t,url,...rest]=line.split(','),x=board.rows.find(x=>x.id===key)
- if(!x||kick!==x.kick||name!==x.home+' vs '+x.away||kick<=stamp()||rest.length||!/^https:\/\/[^\s,]+\//.test(url)||!/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(t)||!Number.isFinite(Date.parse(t.replace(' ','T')+'Z'))||new Date(t.replace(' ','T')+'Z').toISOString().slice(0,16).replace('T',' ')!==t||t>=kick||t>stamp())throw Error('对阵、证据网址或赛前时间错误 '+key)
+ if(!x||x.secondary||kick!==x.kick||name!==x.home+' vs '+x.away||kick<=stamp()||rest.length||!/^https:\/\/[^\s,]+\//.test(url)||!/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(t)||!Number.isFinite(Date.parse(t.replace(' ','T')+'Z'))||new Date(t.replace(' ','T')+'Z').toISOString().slice(0,16).replace('T',' ')!==t||t>=kick||t>stamp())throw Error('对阵、证据网址或赛前时间错误 '+key)
  if(!['W','H','T'].includes(k)||!(full.includes(b)||b==='Crown')||![h,a].every(z=>/^\d+(\.\d+)?$/.test(z)&&+z>0&&+z<10000))throw Error('公司、市场或双边水位错误')
  const rec=res[key]??={kick,name,lines:[],raw:{W:{},H:{},T:{}}}
  const g=rec.raw[k][b]??=[]
@@ -155,7 +156,7 @@ async function upload(input){
 }
 function start(){
  el('date').innerHTML='<option value="">全部日期</option>'+[...new Set(board.rows.map(x=>x.kick.slice(0,10)))].map(v=>'<option>'+v+'</option>').join('')
- el('sub').textContent='网页采集 '+board.at+'　·　本轮更新 '+board.ok+' 场　·　无 API 密钥'
+ el('sub').textContent='任务时间 '+board.at+'　·　本轮更新 '+board.ok+' 场　·　无 API 密钥'
  el('log').textContent='懂球帝公开网页 · 本轮 '+board.ok+' / '+board.total+' 场更新。'+board.errors.join('；')
  if(!board.ok||board.errors.length||Date.now()-Date.parse(board.at.replace(' ','T')+'+08:00')>10800000)el('alert').innerHTML='<div class="note">来源异常或快照过期，旧数据仅供查阅。请查看来源日志。</div>'
  if(!location.protocol.startsWith('file')) setInterval(()=>{if(!document.hidden&&!el('help').open&&!el('search').value&&page===0&&tab===0)location.reload()},1800000);

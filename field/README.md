@@ -15,3 +15,7 @@
 ## 回退
 
 V4.7 基线 d8fbe19cd419ef2f96159207bf0491bcb2f653b6。可在新分支恢复该提交的 index.html 和 .github/workflows，再审查并合并。勿强推或覆盖 data、vault。旧调度会重新使用体育 API。
+
+## 断网与备用
+
+若主站不返回双页数据，自动尝试 Football-Data.co.uk 的 fixtures.csv。备用记录只供浏览，未与主站自动合并。无双页更新会在发布诊断后令 health 检查失败。旧快照保留且禁止入选。Windows 在 field/inbox 下保存合法取得的网页源代码，UTF-8，命名 zhishu_daxiao_YYYY-MM-DD.html、peilv_比赛ID.html、yapan_比赛ID.html，备用文件 fixtures.csv。双击 field/import_windows.bat 只读本地文件并重建本地首页，须安装 Python 3.11+。本地记录时间为导入时间，仅作观察。自动网络采集用 python field/collect.py，结束后打开 index.html。旧页面截图不能作为机器核验的原始报价。

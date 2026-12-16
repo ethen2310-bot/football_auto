@@ -14,6 +14,7 @@ def digest(b):return hashlib.sha256(b).hexdigest()
 def get(path):
     if os.getenv('FIELD_CACHE'):
         file=Path(os.environ['FIELD_CACHE'])/path.replace('/','_')
+        if not file.exists():file=file.with_suffix('.html')
         b=file.read_bytes()
     else:
         time.sleep(1)
@@ -61,6 +62,33 @@ def save(path,obj):
     tmp=path.with_suffix('.tmp')
     tmp.write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':')),encoding='utf8')
     tmp.replace(path)
+def secondary():
+    """Independent public download. No Asian opening evidence or strict signals."""
+    import io
+    if os.getenv('FIELD_CACHE'):
+        b=(Path(os.environ['FIELD_CACHE'])/'fixtures.csv').read_bytes()
+    else:
+        with urllib.request.urlopen('https://www.football-data.co.uk/fixtures.csv',timeout=20) as resp:
+            b=resp.read(2000000)
+    games=[]
+    for row in csv.DictReader(io.StringIO(b.decode('utf-8-sig',errors='replace'))):
+        if not row.get('Time'):continue
+        # UK publication time, using the last Sundays in March and October
+        t=dt.datetime.strptime(row['Date']+' '+row['Time'],'%d/%m/%Y %H:%M')
+        def sunday(month):
+            d=dt.datetime(t.year,month,31,1)
+            return d-dt.timedelta(days=(d.weekday()+1)%7)
+        t=t.replace(tzinfo=dt.timezone(dt.timedelta(hours=int(sunday(3)<=t<sunday(10))))).astimezone(TZ)
+        if t<=now() or t>now()+dt.timedelta(days=4):continue
+        home,away=row['HomeTeam'],row['AwayTeam']
+        odds={}
+        for k,label in [('B365','Bet365'),('BV','BetVictor'),('BFD','Betfair')]:
+            z=[row.get(k+i,'') for i in 'HDA']
+            if all(re.fullmatch(r'[0-9.]+',a or '') and float(a)>1 for a in z):
+                odds[label]=[' / '.join(z),'']
+        games.append(dict(kick=t.strftime('%Y-%m-%d %H:%M'),home=home,away=away,league=row['Div'],raw=dict(W=odds),at=stamp(),id='FD'+digest((t.isoformat()+home+away).encode())[:14],active=False,errors=[],secondary=True))
+    return games
+
 def build():
     DATA.mkdir(parents=True,exist_ok=True)
     file=DATA/'board.json'
@@ -96,6 +124,15 @@ def build():
             if not x['raw'] or x['raw']!=r['raw']:
                 with (DATA/(r['kick'][:10]+'.jsonl')).open('a',encoding='utf8') as f:f.write(json.dumps(r,ensure_ascii=False)+'\n')
             x.update(r);count+=1
+    if not count:
+        try:
+            fallback=secondary()
+            if not fallback:errors.append('备用 CSV 无未来赛事')
+            for v in fallback:rows[v['id']]=v
+        except Exception as exc:errors.append('备用 CSV '+str(exc)[:65])
+        errors.append('本轮未取得新双页数据，原记录仅供查阅')
+    else:
+        rows={k:x for k,x in rows.items() if not x.get('secondary')}
     board=dict(at=stamp(),ok=count,total=len(todo),errors=errors,rows=sorted(rows.values(),key=lambda x:x['kick']))
     if not board['rows'] and old['rows']:
         board['rows']=old['rows'];errors.append('显示上次留档')
@@ -104,4 +141,5 @@ def build():
     text=(HERE/'board.html').read_text(encoding='utf8').replace('__BOARD__',json.dumps(board,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
     (ROOT/'index.html').write_text(text,encoding='utf8')
     print(board['at'],count,len(todo),errors)
+    if not count and os.getenv('GITHUB_ACTIONS'):print('::warning::No new paired HTML evidence. Read-only archive retained.')
 if __name__=='__main__':build()

@@ -43,3 +43,13 @@ jobs:
     environment: github-pages
     steps:
       - uses: actions/deploy-pages@v4
+
+  health:
+    runs-on: ubuntu-latest
+    needs: publish
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify new paired odds after publishing diagnostic report
+        run: python -c "import json,sys;sys.exit(0 if json.load(open('data/field/board.json'))['ok'] else 1)"
