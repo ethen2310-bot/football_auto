@@ -1,47 +1,8 @@
-name: Pre-Match Closing Line Refresh (V4.3 + T-15m)
-
-on:
-  schedule:
-    # 每 15 分钟检查一次：仅当有比赛处于 T-15m 窗口时触发单场实时抓取（平时 0 次 API 消耗）
-    - cron: "*/15 * * * *"
-  workflow_dispatch:
-
-permissions:
-  contents: write
-
-concurrency:
-  group: football-auto-main
-  cancel-in-progress: false
-
+name: Field 5 • closing_refresh retired
+on: workflow_dispatch
+permissions: {}
 jobs:
-  closing-refresh:
+  notice:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install openpyxl for Excel export
-        run: pip install --quiet openpyxl
-
-      - name: Refresh Pre-Match T-15m Closing Lines (Full Step Logs)
-        env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
-        run: |
-          python3 -u run_v43_pipeline.py --mode t15 --auto-mode closing
-
-      - name: Commit Updated Closing Evidence, Logs & Dashboard
-        run: |
-          git config user.name "football-auto-bot"
-          git config user.email "football-auto-bot@users.noreply.github.com"
-          git add data/ reports/ logs/ index.html
-          if ! git diff --cached --quiet; then
-            git commit -m "auto: v4.3 refresh T-15m closing line evidence"
-            git pull --rebase origin main
-            git push
-          fi
+      - run: echo 'Use auto_football.yml to collect and deploy. V4 archived.'
